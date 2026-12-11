@@ -1,148 +1,219 @@
-# AUREN Common Computation & Answer Atlas (AUREN-CCA)
+# AUREN Multi-AI Computation-Process Intersection Atlas (AUREN-MACIA) v1
 
-Status: architecture proposal; no production telemetry corpus or runtime implementation is claimed.
+**Status:** design specification. No cross-provider process corpus, measured frequency ranking, or runtime engine is currently claimed.
 
-## Purpose
+## 0. Correct target
 
-Collect recurring computations and answer patterns from participating AI agents, normalize equivalent questions into canonical operations, rank them, verify their outputs, and expose them as a low-latency reusable atlas — analogous to multiplication tables.
+The object to collect is not the final answer. It is the **observable computation process that transforms an input state into an output state**.
 
-The atlas is not a popularity contest and model agreement is not proof of truth. Frequency determines reuse priority; independent verification determines whether an entry may be served as a trusted answer.
+For each task, collect externally available and permitted artifacts:
+- structured solution steps explicitly emitted by a model;
+- tool/function calls and arguments;
+- code, formulas, symbolic expressions and intermediate numeric values;
+- retrieval/search operations and cited evidence;
+- verifier outcomes, corrections and rejected branches;
+- state transitions and dependencies between steps.
 
-## 1. Request path: cheapest safe source first
+Private hidden chain-of-thought is not assumed to be accessible or necessary. A model that does not expose its internal reasoning can still contribute observable tool traces, structured intermediate results, code, and verifiable input/output transitions. Never infer hidden reasoning from a final answer.
 
-1. **Exact deterministic calculator** — evaluate arithmetic, unit conversions, date arithmetic, known formulas and validated domain functions.
-2. **Exact cache** — reuse an answer only when the normalized request, parameters, units, locale, source snapshot and version match.
-3. **Canonical operation atlas** — map paraphrases to a typed operation and execute its stored formula/function with current inputs.
-4. **Semantic answer cache** — reuse a previous answer only when intent, constraints, freshness and evidence requirements match a strict threshold.
-5. **Live model / external evidence** — call an AI or source when no safe hit exists, the facts may have changed, or the question is ambiguous.
-6. **Verification and learning** — append the new request/result/evidence to the candidate pool; promote only after validation.
+## 1. Core concept: computation graph, not answer list
 
-A cache hit must not bypass safety policy, privacy filtering, permissions, or required current-source checks.
+Represent each process as a directed, typed computation graph:
+- **Node:** an operation, observation, decision, transformation, tool call, or verification.
+- **Edge:** data dependency, control dependency, evidence dependency, or state transition.
+- **Input/output ports:** typed values with units, schemas, provenance and constraints.
+- **Invariant:** condition that must remain true across a transformation.
+- **Precondition/postcondition:** when an operation is valid and what it guarantees.
+- **Failure edge:** known invalid result, failed precondition, contradiction or recovery route.
 
-## 2. Canonical operation records
+A process is a graph or a sequence of graph transformations, not merely prose. Preserve both the original trace and its normalized graph.
 
-Each entry contains:
-- stable operation ID and schema version;
-- canonical intent and paraphrase/alias set;
-- typed input schema, units, locale, timezone and assumptions;
-- executable formula or deterministic implementation where possible;
-- canonical result and worked examples;
-- source/evidence links, verifier identity/type, verification date and validity window;
-- frequency count, distinct task count, distinct model/provider count and independent-family count;
-- observed disagreement, known failure cases, confidence/calibration data;
-- privacy class, cache policy, TTL/invalidation rule and provenance chain.
+## 2. How to find the intersection across AI systems
 
-Keep original request/response records immutable and access-controlled. The atlas stores normalized, privacy-filtered derived records with pointers to originals. Never pool private prompts or personal data across users. Cross-user aggregation, if ever enabled, must be opt-in, de-identified and governed by retention controls.
+Given traces T1...Tn for the same task family:
+1. **Task alignment:** group only tasks with equivalent goals, constraints, inputs and expected output semantics.
+2. **Step segmentation:** parse each observable trace into atomic operations.
+3. **Operation normalization:** map synonyms and syntax variants to typed canonical operators (e.g. “split into tens and units” and “rewrite 17 as 10+7”).
+4. **Dependency alignment:** align not only step labels but their input/output dependencies and order constraints.
+5. **Equivalence checking:** prove or test whether two operators/subgraphs preserve the same semantics under the same preconditions.
+6. **Intersection extraction:** identify common nodes, common dependency motifs, and common subgraphs across independent traces.
+7. **Complement extraction:** retain useful steps that appear in only one or a minority of traces; do not discard them by majority vote.
+8. **Verification:** test every candidate step and whole path independently.
+9. **Canonicalization:** produce a reusable process template with parameters, preconditions, invariants, alternatives and checks.
+10. **Ranking:** rank patterns by observed recurrence and verified utility, separately.
 
-## 3. Ranking: frequency is not correctness
+Distinguish:
+- **Exact intersection:** same normalized operator and dependency structure.
+- **Semantic intersection:** different surface forms but equivalent operation under explicit assumptions.
+- **Frequent motif:** recurring partial sequence/subgraph, not necessarily a complete solution.
+- **Complementary branch:** a valid unique step that improves coverage or handles an edge case.
+- **Disagreement motif:** paths diverge; preserve as a decision point with evidence, not flatten to one answer.
 
-Maintain separate rankings rather than one misleading score:
+## 3. Example: multiplication as a reusable process
 
-- **Usage rank:** number of valid invocations, unique tasks and recurrence over time.
-- **Verification rank:** independently verified correctness rate, test coverage and evidence quality.
-- **Reuse rank:** expected latency/cost saved minus lookup/verification overhead.
-- **Risk rank:** volatility, ambiguity, impact of a wrong answer and stale-data exposure.
+Task: calculate 17 × 24.
 
-A candidate composite priority can be estimated from normalized usage, verification, reuse benefit, freshness and risk penalty. Weights must be fitted on held-out AUREN workload data; do not hardcode a universal weighting. Show the component values alongside any composite rank.
+Trace A:
+1. Decompose 24 → 20 + 4.
+2. Distribute multiplication: 17×20 + 17×4.
+3. Evaluate partial products: 340 + 68.
+4. Add: 408.
+5. Verify by an independent equivalent calculation.
 
-Model diversity must be measured by independent model families/providers, not raw number of agents. Correlated models, shared prompts, shared retrieval sources and copied answers count as correlated evidence, not independent votes.
+Trace B:
+1. Decompose 17 → 10 + 7.
+2. Distribute: 10×24 + 7×24.
+3. Evaluate: 240 + 168.
+4. Add: 408.
+5. Verify.
 
-## 4. Evidence classes and promotion rules
+Trace C:
+1. Apply a standard multiplication algorithm.
+2. Produce 408.
+3. Verify with a second method.
 
-| Class | Meaning | Reuse policy |
-|---|---|---|
-| E0 | Deterministic calculation with tested implementation | Execute formula; verify types/units |
-| E1 | Verified stable fact with authoritative source | Reuse until source/version expires |
-| E2 | Multiple independent sources agree | Reuse with citations and freshness |
-| E3 | Cross-model agreement without external verification | Candidate only; never certified by agreement |
-| E4 | Single model answer or unverified synthesis | Search/live generation; do not promote |
-| E5 | Contradicted, stale or failed result | Quarantine; retain negative evidence |
+**What is common?**
+- The exact decomposition is not common.
+- Distribution is semantically common between A and B.
+- Partial evaluation and accumulation are common at a higher abstraction level.
+- Independent verification appears in all three, but the verification operator may differ.
+- The result 408 is only the terminal output, not the principal reusable knowledge.
 
-For arithmetic, validate with an independent implementation/property tests and boundary cases. For factual claims, prefer primary sources and record retrieval date. For volatile values (prices, laws, schedules, weather, exchange rates), cache only with an explicit TTL or source-version invalidation. For high-impact domains, require current evidence and appropriate expert/source review.
+Canonical process template:
+`multiply(a,b) → choose_decomposition → distribute → evaluate_terms → aggregate → verify`
 
-## 5. The multiplication-table interface
+Parameters select the decomposition strategy. The engine may retain several valid strategies and select the lowest-cost path for the actual input.
 
-Expose small, typed lookup tables by operation family:
-- arithmetic and percentages;
-- units, time, storage and physical constants;
-- geometry and common engineering formulas;
-- statistics and probability;
-- finance formulas (not personalized recommendations);
-- nutrition conversions and label calculations;
-- coding/API snippets and validated transformations;
-- recurring AUREN workflow calculations.
+## 4. Operator and process-table format (“like multiplication tables”)
 
-Each table row shows: canonical operation, input pattern, formula, example, verified result, rank, evidence class, last checked date and expansion link to full derivation/source.
+Build a process atlas in layers:
 
-Examples are illustrative only:
-- hours_to_seconds(h) = h × 3,600;
-- minutes_to_seconds(m) = m × 60;
-- km_to_m(km) = km × 1,000;
-- discounted_price(p, r) = p × (1 − r), where r is a decimal fraction;
-- arithmetic_mean(x) = sum(x) / count(x), for non-empty numeric input.
+### P0 — Atomic operator table
+| Operator | Input → output | Preconditions | Invariant/check |
+|---|---|---|---|
+| Decompose | value → equivalent components | exact decomposition | components preserve original value |
+| Normalize units | quantity(unit A) → quantity(unit B) | valid conversion factor | physical quantity preserved |
+| Substitute | variable expression + binding → expression | type/domain compatible | substitution semantics preserved |
+| Distribute | k(x+y) → kx+ky | algebraic domain permits | equivalence test |
+| Aggregate | values → summary | valid collection | defined aggregation rule |
+| Verify | candidate → pass/fail + evidence | independent checker | checker scope recorded |
 
-Never store only a fixed answer when the correct reusable object is a function/formula. Include unit conversion, rounding mode, decimal precision and edge-case behavior in the operation schema.
+### P1 — Frequent operator-pair/triple table
+Examples: normalize → validate; decompose → distribute; retrieve → filter → rank; hypothesize → test → update; calculate → unit-check → independently verify.
 
-## 6. Semantic matching and cache safety
+### P2 — Reusable process motifs
+Parameterized subgraphs that solve a recurring subproblem.
 
-Use a staged matcher:
-1. normalize text without deleting meaningful negation, numbers, units, dates or constraints;
-2. exact key lookup;
-3. typed intent/parameter match;
-4. lexical retrieval (FTS/BM25);
-5. optional embedding similarity;
-6. constraint/freshness/evidence compatibility check.
+### P3 — End-to-end process templates
+Complete verified workflows composed from P0–P2, with branches and recovery routes.
 
-A semantic similarity score alone must never authorize answer reuse. A paraphrase with a changed quantity, jurisdiction, time period, unit, version, or exclusion is a cache miss. If uncertain, ask/compute/search rather than return a nearby answer.
+Each entry stores canonical operator IDs, typed ports, graph edges, frequency, independent provider families, success/failure rates, cost, latency, preconditions, invariants, tests, provenance, version and known counterexamples.
 
-Separate:
-- provider prompt-prefix cache (same input prefix, model still generates);
-- exact response cache (identical canonical request);
-- semantic cache (similar intent, false-hit risk);
-- deterministic operation atlas (re-executes formula for new inputs).
+## 5. Ranking by process recurrence and utility
 
-These layers may coexist but must be measured separately.
+Publish separate leaderboards:
+1. **Node frequency:** how often a canonical operator appears.
+2. **Edge frequency:** how often one operator feeds another.
+3. **Motif frequency:** how often the same ordered subgraph appears.
+4. **Cross-family recurrence:** number of independent model families/providers exhibiting it.
+5. **Verified process success:** proportion of applicable cases where the step/path is correct.
+6. **Transfer utility:** performance on unseen tasks, inputs and domains.
+7. **Efficiency:** wall-clock time, tool calls, tokens, memory and energy per verified solution.
+8. **Robustness:** performance under perturbations, edge cases and adversarial counterexamples.
+9. **Recovery quality:** ability to detect and repair a failed intermediate step.
 
-## 7. Continuous learning and invalidation
+A composite score may be added only after weights are calibrated on a held-out workload. Always expose its component metrics. Count unique tasks, not repeated retries or self-generated copies. Correlated models and shared prompts/sources do not count as independent votes.
 
-On every eligible request:
-- record privacy-safe operation fingerprint and outcome metadata;
-- increment usage only after duplicate/retry filtering;
-- add new paraphrases only after human/automated semantic validation;
-- compare result with independent calculator or authoritative evidence;
-- record disagreement as a first-class negative result;
-- re-rank periodically from observed workload;
-- expire or invalidate volatile entries when TTL/source version changes;
-- never silently replace a prior verified answer: append a new version and preserve the old evidence.
+## 6. The crucial distinction: common does not mean optimal
 
-Do not let the atlas train itself on its own cached outputs as if they were independent new observations. Mark cache-derived responses and prevent recursive frequency inflation.
+Three paths can share a slow or flawed method. A rare path may be faster, more reliable or necessary for an edge case.
 
-## 8. IVS-0R benchmark and acceptance gates
+Maintain:
+- **Common path:** most recurrent verified process.
+- **Best path:** lowest measured cost subject to correctness and safety constraints.
+- **Robust path:** highest reliability across perturbations and boundary cases.
+- **Fallback path:** known recovery strategy.
+- **Minority insight:** valid complementary operation not present in the dominant path.
 
-| Test | Required measurement |
+Select a path by measured objective (correctness, latency, compute, energy, risk), not frequency alone. Preserve alternative equivalent forms and use cost-aware extraction.
+
+## 7. Graph equivalence and optimization
+
+Use a layered representation:
+- typed operator DAG / computation graph for dependencies;
+- canonical operator vocabulary and schemas;
+- equivalence classes for expressions or subgraphs proven equivalent;
+- rewrite rules with explicit domain assumptions;
+- cost model for latency, memory, energy, tool calls and numerical stability.
+
+Equality saturation / e-graphs can retain many equivalent expressions and select a low-cost representative. It is suitable for algebraic/code expression optimization, but not a universal proof of equivalence for arbitrary natural-language or real-world workflows. Use domain-specific validators and formal proof where available.
+
+Do not merge two nodes solely because their text embeddings are similar. Similarity proposes a candidate; typed signature, preconditions, semantics and test evidence decide equivalence.
+
+## 8. Error and disagreement mining
+
+Store failed paths as first-class data:
+- first failing node and all downstream affected nodes;
+- failure type: wrong assumption, bad retrieval, invalid transform, arithmetic error, unit mismatch, tool error, stale evidence, unsupported inference;
+- whether the verifier detected it;
+- minimal counterexample;
+- repair operation and whether repair succeeded.
+
+A process template is not promoted as verified if a required intermediate step is unverified. Evaluate step-level accuracy and path-level correctness; final-answer accuracy alone hides silent process failures.
+
+## 9. AUREN execution architecture
+
+1. **Trace adapters:** provider-neutral ingestion of permitted structured traces, tool events and outputs.
+2. **Privacy gate:** remove personal/private material before shared aggregation; keep source records access-controlled.
+3. **Trace parser:** convert observations into typed operator nodes and dependency edges.
+4. **Canonicalizer:** normalize synonyms, schemas and equivalent expressions.
+5. **Alignment engine:** align steps/subgraphs for comparable task families.
+6. **Intersection/mining engine:** exact graph intersection, semantic equivalence candidates, frequent subgraph mining and minority-complement retention.
+7. **Verifier suite:** deterministic tests, formal checks where possible, independent tools/models and authoritative evidence.
+8. **Process atlas store:** versioned operator, motif and workflow registry.
+9. **Cost-aware planner:** select common/best/robust/fallback process for a new input.
+10. **Runtime monitor:** compare predicted and observed transitions; stop, branch or recover when invariants fail.
+11. **IVS-0R ledger:** append-only provenance, test receipts, negative results, hashes and reproducible ranking snapshots.
+
+## 10. IVS-0R validation
+
+| Dimension | Metric / test |
 |---|---|
-| Canonicalization | paraphrase precision/recall; changed-constraint false-match rate |
-| Exact calculator | property tests, edge cases, numeric tolerance, unit correctness |
-| Cache correctness | false-hit rate, stale-hit rate, answer accuracy |
-| Model diversity | provider/family correlation and duplicate-source detection |
-| Ranking | NDCG/MRR for useful reusable entries; verified correctness by rank |
-| Speed | p50/p95 end-to-end latency, cache lookup overhead, saved model calls |
-| Efficiency | tokens, energy and cost saved net of embeddings/indexing |
-| Safety/privacy | prohibited data never leaves its scope; policy checks on hits |
-| Recovery | deterministic rebuild from immutable event ledger and source records |
+| Trace parsing | node/edge precision and recall against annotated traces |
+| Alignment | correct step alignment; false alignment rate |
+| Intersection | exact and semantic intersection precision/recall |
+| Equivalence | false-equivalence rate; proof/test coverage |
+| Process quality | step accuracy, path success, first-failure localization |
+| Generalization | held-out inputs, paraphrases, domains and model families |
+| Ranking | NDCG/MRR for verified useful motifs; rank vs success correlation |
+| Optimization | speedup and resource use at equal correctness |
+| Robustness | perturbation, boundary and counterexample suites |
+| Recovery | failure detection, rollback and successful repair rate |
+| Privacy | no unauthorized cross-user or private trace aggregation |
+| Reproducibility | deterministic rebuild from trace IDs, versions and hashes |
 
-Acceptance is based on lower end-to-end latency with no unacceptable increase in false hits, stale answers or factual errors. Report confidence intervals and per-domain results. A high cache hit rate alone is not success.
+A successful result must improve held-out task performance or efficiency without increasing unsafe errors. Report confidence intervals and per-task-family results.
 
-## 9. Prior art and cautions
+## 11. Research anchors
 
-- Semantic caching benchmarks show substantial latency/cost gains but also a similarity-threshold/accuracy trade-off; the threshold must be calibrated to the actual workload: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-benchmarks.html
-- AWS reports its own benchmark configuration and warns that semantic cache accuracy depends on threshold, embedding model and workload: https://aws.amazon.com/blogs/database/lower-cost-and-latency-for-ai-using-amazon-elasticache-as-a-semantic-cache-with-amazon-bedrock/
-- Semantic caching architecture distinguishes exact-match caching, semantic response caching and provider prompt caching: https://vercel.com/i/semantic-caching-llm-apps
-- Cross-model agreement is only a conditional confidence signal; correlated errors can make unanimous answers wrong: https://arxiv.org/abs/2607.08065
-- Majority/self-consistency can backfire on difficult reasoning items: https://arxiv.org/abs/2608.18795
+- **Process supervision / PRM800K:** evaluate intermediate steps rather than only final answers. https://arxiv.org/abs/2305.20050
+- **MiPS (Findings EMNLP 2024):** model-induced process supervision and intermediate-step verification. https://aclanthology.org/2024.findings-emnlp.429/
+- **TRACE (EACL 2026):** decomposes reasoning into auxiliary reasoning sets and dependency-aware paths; helps identify first failure steps. https://aclanthology.org/2026.eacl-long.166/
+- **Beyond Consensus: Trace-Level Synthesis in Mixture of Agents (2026 preprint):** argues for trace-level synthesis and preserving complementary minority steps rather than answer voting. https://arxiv.org/abs/2605.29116
+- **Equality Saturation:** e-graphs represent equivalent expressions and support cost-aware extraction. https://www.cs.cornell.edu/~ross/publications/eqsat/
 
-These results support a cache-and-verify architecture, not automatic trust in consensus. Published benchmark figures are workload-specific and are not AUREN measurements.
+These works motivate process-level evaluation and graph-level optimization. Their reported results do not establish that AUREN has already achieved such performance.
 
-## 10. Implementation status
+## 12. Implementation boundary and next experiment
 
-This document specifies the design only. No multi-provider telemetry has been collected, no frequency ranking has been measured, and no atlas runtime, calculator registry, semantic matcher, or cache invalidation worker has been implemented. First build a deterministic local atlas from explicitly available, privacy-safe AUREN records; then evaluate it on a held-out query set before connecting additional model providers.
+This specification does not claim access to hidden internal model thoughts. First create a small opt-in benchmark of observable traces from several independently identified model families on identical tasks. Include arithmetic, unit conversion, code transformation, research synthesis and planning tasks.
+
+For each task:
+- collect structured traces and tool events where available;
+- manually/automatically annotate operation nodes and dependencies;
+- compute exact and semantic intersections;
+- retain minority valid subgraphs;
+- verify each step and complete path independently;
+- compare the common path, best path and baseline model outputs on held-out inputs.
+
+Only after this experiment should AUREN build a production process-atlas runtime. No actual cross-model frequency ranking is available until such traces have been collected.
