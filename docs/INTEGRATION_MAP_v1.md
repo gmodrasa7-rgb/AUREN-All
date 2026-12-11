@@ -79,7 +79,11 @@ A local hash or append-only ledger improves traceability but does not, by itself
 9. Merge only after review of licensing, privacy, security, and test evidence.
 10. Reconcile future upstream changes by diff; never silently replace a public file with an older source version.
 
-## 7. Known unresolved work
+## 7. Bio-inspired research extension (proposal)
+
+AUREN-BIO is tracked as a research proposal in [the seven-day integration record](SEVEN_DAY_AUREN_INTEGRATION_2026-12-12.md). It explores multiscale abstractions from molecules/proteins and cells to synapses/networks, including plasticity, maintenance, resource metabolism, and memory replay. No biological equivalence, implementation, performance gain, or safety benefit is claimed. Promotion requires controlled comparison against simpler baselines, ablations, independent evaluation, and IVS-0R evidence.
+
+## 8. Known unresolved work
 
 - AUREN-9 is private, so public readers cannot inspect its implementation directly.
 - No public source-code mirror was created by this architecture-index change.
