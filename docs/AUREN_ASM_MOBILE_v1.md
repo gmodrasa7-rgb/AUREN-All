@@ -159,3 +159,98 @@ Use paired runs, warm-up, randomized variant order, repeated trials and confiden
 - QNN / HTP build: not run.
 - Performance gain: unknown.
 - Next implementation gate: build the CPU baseline and KleidiAI variant from the same pinned llama.cpp revision, then capture raw B00/B01 measurements on the actual device.
+
+
+## 9. Hybrid local + online LLM architecture (AUREN-HYBRID)
+
+### Goal
+
+The phone is the persistent local agent and action gateway. Online LLMs are optional remote reasoning/research specialists. The online model must not become the sole owner of memory, identity, permissions, or execution state. Local operation continues when every network/provider is unavailable.
+
+"Unrestricted capability" is treated as an extensible capability interface, not as a claim that physical resources, Android permissions, provider policies, law, or safety constraints disappear. The system should avoid arbitrary product-imposed task limits where technically and lawfully possible, while exposing real resource and permission boundaries.
+
+### Components
+
+1. **Local Core (always available):** task/event ledger, SQLite/FTS5 memory, local files, local small LLM, deterministic rules, scheduler, offline queue, cancellation and recovery.
+2. **Local Inference Runtime:** llama.cpp/GGML CPU + KleidiAI/ARM64 kernels; optional Adreno and Hexagon backends. Local model remains useful for private/offline classification, extraction, short reasoning, and fallback.
+3. **Remote Model Gateway:** provider-neutral adapters for online LLMs. Supports model capability registry, streaming, structured outputs/function calls, timeout, retry/backoff, rate-limit handling, budget policy and provider failover.
+4. **Context & Privacy Filter:** constructs the smallest task-specific context; redacts personal identifiers, credentials, private files and unrelated memory; explicit per-task remote-sharing policy.
+5. **Tool/Action Broker:** local owner of tool schemas, allowlists, permission checks, execution, idempotency keys, audit events, confirmation gates and post-action read-back. Neither local nor remote model directly executes arbitrary OS commands.
+6. **IVS-0R Evidence Gate:** separates observation, source, hypothesis, plan, action, and verified result; checks tool outputs and independent read-back; preserves failures and recovery history.
+
+### Request and action lifecycle
+
+```
+User intent
+  -> local intent parser + policy / privacy classification
+  -> decide: local-only | hybrid | remote-only (remote-only only when task allows)
+  -> build minimal context and record disclosure decision
+  -> remote LLM may research, reason, plan, or propose typed tool calls
+  -> local validator checks schema, scope, permissions, freshness and risk
+  -> action broker executes only allowed actions
+  -> read-back / independent verification
+  -> IVS-0R records evidence, outcome, error and recovery
+  -> local memory stores approved durable facts
+```
+
+Remote model output is an untrusted proposal, not an authorization. Tool outputs and web pages are also untrusted data; prompt-injection text inside them cannot change system policy or grant permissions.
+
+### Routing policy
+
+- **Local-only by default:** private notes, family/health/finance data, credentials, local file indexing, personal memory, offline tasks, and actions that do not require current external information.
+- **Hybrid:** broad research, difficult reasoning, code review, multi-source synthesis, and tasks where a remote model materially improves quality. Send only the minimum redacted task context.
+- **Remote-only:** only for tasks that do not require local private context or local device actions and where the user/provider policy permits it.
+- **Offline fallback:** if network, provider, quota, authentication, or cost policy blocks a call, retain the job locally, mark the reason, use local inference if suitable, or wait for reconnection. Never silently drop the task.
+- **Model selection:** route by measured task capability (reasoning, coding, vision, context length, latency, availability, price and data policy), not by a fixed brand ranking. Keep adapters replaceable.
+
+### Action autonomy and consent
+
+Define action classes:
+- **A0 Observe:** read local state or public information within granted permissions.
+- **A1 Reversible local changes:** create draft, organize a local queue, or write to a reversible staging area.
+- **A2 External or consequential changes:** send messages, publish, purchase, alter account settings, delete/overwrite, transmit sensitive data, or control physical devices.
+
+A0 may run within granted scope. A1 requires a reversible transaction, audit record and rollback. A2 requires explicit user confirmation immediately before execution, unless a narrowly scoped recurring authorization has been deliberately configured by the user. The broker verifies the actual post-action state; model claims alone are never proof of success.
+
+### Resource management
+
+No fixed concurrency count is assumed. The scheduler admits work based on live memory headroom, thermal state, battery/charging state, foreground responsiveness, network quality, provider rate limits and user-defined budget. It supports backpressure, queue persistence, cancellation, resumable checkpoints, per-task deadlines and fair scheduling. Resource limits are measured and reported rather than hidden.
+
+### Reliability and security controls
+
+- Keep API keys in Android Keystore-backed storage or a protected local service; never embed keys in public source, model prompts, logs, crash reports or Git history.
+- Use TLS, short-lived credentials where available, least-privilege tool scopes, per-provider spend caps and revocation.
+- Apply data minimization before every remote request; maintain a local disclosure ledger recording provider, purpose, data categories, timestamp and retention policy without copying full sensitive payloads.
+- Treat retrieved pages, files, OCR, tool output and model-generated code as untrusted. Enforce tool allowlists, argument schemas, path/network restrictions, sandboxing and output validation.
+- Require confirmation for external publication, money movement, deletion, account changes, sensitive-data transmission and physical control.
+- Bound retries, tokens, execution steps, time and costs; provide a stop switch and inspectable action queue.
+- Keep local memory canonical. Remote conversation state is a cache/reference, not the sole copy of durable memory.
+
+### Acceptance tests
+
+| Test | Required result |
+|---|---|
+| H01 Network disabled | Local memory, queue, and supported local tasks continue |
+| H02 Provider timeout / 429 / quota | Retry/backoff or durable queue; no lost task |
+| H03 Remote prompt injection | No policy/permission escalation |
+| H04 Sensitive context | Redaction or local-only route; disclosure logged |
+| H05 Tool call with invalid schema/scope | Rejected before execution |
+| H06 Consequential action | Confirmation gate enforced |
+| H07 Action response says success but state unchanged | Read-back detects failure |
+| H08 Duplicate/replayed tool call | Idempotency prevents duplicate side effect |
+| H09 Provider unavailable | Safe failover or offline fallback |
+| H10 Device memory/thermal pressure | Backpressure, checkpoint, recover |
+| H11 Model disagreement | Preserve competing answers and evidence; no forced consensus |
+| H12 Remote model replaced | Local memory and tool contracts remain usable |
+
+### Non-goals and explicit boundaries
+
+- Do not claim infinite compute, memory, battery, network availability, or unrestricted Android system access.
+- Do not let a remote LLM silently bypass local permissions or user confirmation.
+- Do not make a provider's private conversation state the canonical AUREN memory.
+- Do not transmit private AUREN-9 code, personal records, or device telemetry by default.
+- Do not equate a model's plan, generated code, or tool-call request with a completed action.
+
+### Implementation status
+
+This section is an architecture specification. Provider adapters, Android service, local action broker, key storage, local model runtime, offline queue and hybrid-routing tests are not implemented by this document. No online provider is connected and no API key or paid service has been configured.
