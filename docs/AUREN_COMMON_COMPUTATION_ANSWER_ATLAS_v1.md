@@ -1,4 +1,4 @@
-# AUREN Multi-AI Computation-Process Intersection Atlas (AUREN-MACIA) v1
+# AUREN Computation-Graph Instruction Set Architecture (AUREN-CGISA) v1
 
 **Status:** design specification. No cross-provider process corpus, measured frequency ranking, or runtime engine is currently claimed.
 
@@ -84,7 +84,62 @@ Canonical process template:
 
 Parameters select the decomposition strategy. The engine may retain several valid strategies and select the lowest-cost path for the actual input.
 
-## 4. Operator and process-table format (“like multiplication tables”)
+## 4. AUREN-CGISA: executable instruction architecture
+
+The process atlas is compiled into a provider-neutral instruction set. This is an AUREN-defined virtual ISA, not a claim of compatibility with any vendor CPU ISA.
+
+### Instruction record
+
+Each opcode has:
+- stable opcode ID and version;
+- typed input/output operands and memory effects;
+- preconditions, postconditions and invariants;
+- deterministic / nondeterministic execution classification;
+- verifier binding and failure/recovery behavior;
+- cost metadata (latency, memory, energy, tool calls);
+- provenance and evidence tier.
+
+### Instruction classes
+
+| Class | Example opcodes | Purpose |
+|---|---|---|
+| Data movement | `LOAD`, `STORE`, `COPY` | Move typed values and references |
+| Parsing | `PARSE`, `TOKENIZE`, `STRUCT` | Convert input into typed structures |
+| Normalization | `NORM`, `UNIT`, `CANON` | Canonicalize units, schemas and expressions |
+| Graph operations | `SPLIT`, `MAP`, `JOIN`, `MERGE` | Build and transform dependency graphs |
+| Computation | `ADD`, `MUL`, `REDUCE`, `SOLVE` | Execute deterministic or domain-specific operations |
+| Retrieval | `SEARCH`, `FILTER`, `RANK` | Retrieve and order evidence |
+| Control flow | `BRANCH`, `CALL`, `LOOP`, `HALT` | Select and sequence process paths |
+| Verification | `ASSERT`, `CHECK`, `PROVE`, `DIFF` | Validate invariants and outputs |
+| Recovery | `ROLLBACK`, `RETRY`, `REPAIR`, `RESUME` | Recover from failed operations |
+
+These names are provisional opcode identifiers, not a finalized binary encoding.
+
+### Compilation layers
+
+1. **Trace IR:** normalized observable model/tool traces.
+2. **Process Graph IR:** typed nodes, edges, constraints and provenance.
+3. **AUREN-CGISA bytecode:** versioned opcodes, operands, branches and verifier references.
+4. **Execution backends:** deterministic local runtime, domain kernels, or explicit calls to model/tool backends.
+5. **Native lowering:** optional compilation of eligible numeric/vector kernels to ARM64/NEON or other host instructions. Natural-language judgment remains a model/tool operation.
+
+Example:
+```text
+LOAD r0, input
+PARSE r1, r0
+NORM r2, r1
+SPLIT r3, r2
+MUL r4, r3.left, r3.right
+CHECK r5, r4, independent_method
+BRANCH r5 == PASS, commit, recover
+commit: STORE result, r4
+HALT
+recover: ROLLBACK; REPAIR; RESUME
+```
+
+The runtime must not treat an opcode name as proof of correctness. Each instruction is checked against its declared types, preconditions, invariants and verifier.
+
+## 5. Operator and process-table format (“like multiplication tables”)
 
 Build a process atlas in layers:
 
@@ -109,7 +164,7 @@ Complete verified workflows composed from P0–P2, with branches and recovery ro
 
 Each entry stores canonical operator IDs, typed ports, graph edges, frequency, independent provider families, success/failure rates, cost, latency, preconditions, invariants, tests, provenance, version and known counterexamples.
 
-## 5. Ranking by process recurrence and utility
+## 6. Ranking by process recurrence and utility
 
 Publish separate leaderboards:
 1. **Node frequency:** how often a canonical operator appears.
@@ -124,7 +179,7 @@ Publish separate leaderboards:
 
 A composite score may be added only after weights are calibrated on a held-out workload. Always expose its component metrics. Count unique tasks, not repeated retries or self-generated copies. Correlated models and shared prompts/sources do not count as independent votes.
 
-## 6. The crucial distinction: common does not mean optimal
+## 7. The crucial distinction: common does not mean optimal
 
 Three paths can share a slow or flawed method. A rare path may be faster, more reliable or necessary for an edge case.
 
@@ -137,7 +192,7 @@ Maintain:
 
 Select a path by measured objective (correctness, latency, compute, energy, risk), not frequency alone. Preserve alternative equivalent forms and use cost-aware extraction.
 
-## 7. Graph equivalence and optimization
+## 8. Graph equivalence and optimization
 
 Use a layered representation:
 - typed operator DAG / computation graph for dependencies;
@@ -150,7 +205,7 @@ Equality saturation / e-graphs can retain many equivalent expressions and select
 
 Do not merge two nodes solely because their text embeddings are similar. Similarity proposes a candidate; typed signature, preconditions, semantics and test evidence decide equivalence.
 
-## 8. Error and disagreement mining
+## 9. Error and disagreement mining
 
 Store failed paths as first-class data:
 - first failing node and all downstream affected nodes;
@@ -161,7 +216,7 @@ Store failed paths as first-class data:
 
 A process template is not promoted as verified if a required intermediate step is unverified. Evaluate step-level accuracy and path-level correctness; final-answer accuracy alone hides silent process failures.
 
-## 9. AUREN execution architecture
+## 10. AUREN execution architecture
 
 1. **Trace adapters:** provider-neutral ingestion of permitted structured traces, tool events and outputs.
 2. **Privacy gate:** remove personal/private material before shared aggregation; keep source records access-controlled.
@@ -175,7 +230,7 @@ A process template is not promoted as verified if a required intermediate step i
 10. **Runtime monitor:** compare predicted and observed transitions; stop, branch or recover when invariants fail.
 11. **IVS-0R ledger:** append-only provenance, test receipts, negative results, hashes and reproducible ranking snapshots.
 
-## 10. IVS-0R validation
+## 11. IVS-0R validation
 
 | Dimension | Metric / test |
 |---|---|
@@ -194,7 +249,7 @@ A process template is not promoted as verified if a required intermediate step i
 
 A successful result must improve held-out task performance or efficiency without increasing unsafe errors. Report confidence intervals and per-task-family results.
 
-## 11. Research anchors
+## 12. Research anchors
 
 - **Process supervision / PRM800K:** evaluate intermediate steps rather than only final answers. https://arxiv.org/abs/2305.20050
 - **MiPS (Findings EMNLP 2024):** model-induced process supervision and intermediate-step verification. https://aclanthology.org/2024.findings-emnlp.429/
@@ -204,7 +259,7 @@ A successful result must improve held-out task performance or efficiency without
 
 These works motivate process-level evaluation and graph-level optimization. Their reported results do not establish that AUREN has already achieved such performance.
 
-## 12. Implementation boundary and next experiment
+## 13. Implementation boundary and next experiment
 
 This specification does not claim access to hidden internal model thoughts. First create a small opt-in benchmark of observable traces from several independently identified model families on identical tasks. Include arithmetic, unit conversion, code transformation, research synthesis and planning tasks.
 
