@@ -4,8 +4,8 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 ## Current public implementation
 
+- [AUREN-ASM Mobile v1](docs/AUREN_ASM_MOBILE_v1.md): ARM64 local-inference optimization specification covering runtime ISA detection, KleidiAI, phase-aware scheduling, Snapdragon GPU/HTP backends, benchmarking, fallback, and IVS-0R gates. Research specification only; runtime implementation and device performance remain unverified.
 - [Seven-day AUREN integration record (2026-12-12)](docs/SEVEN_DAY_AUREN_INTEGRATION_2026-12-12.md): privacy-safe synthesis of recovered AUREN/AG/IVS-0R work and the bio-inspired research proposal; proposals and unverified work remain explicitly labeled.
-
 - [Privacy-safe core v1](docs/PRIVACY_SAFE_CORE_v1.md): append-only SQLite event ledger, canonical serialization, SHA-256 hash chain, strict data minimization, and independent structural verification.
 - [System integration map](docs/INTEGRATION_MAP_v1.md): component ownership, evidence states, IVS-0R gates, and synchronization protocol.
 - [AG constitution](governance/AG_CONSTITUTION_v1.md): autonomy, consent, non-domination, evidence discipline, and recoverable execution.
@@ -15,10 +15,10 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 | Layer | Responsibility |
 |---|---|
-| AUREN | System integration and cross-project coordination |
+| AUREN | System integration and cross-domain coordination |
 | AG / AUREN GEAR | Research, discovery, knowledge, execution, and evolution framework |
 | AUREN-9 | Private upstream implementation and canonical engineering history |
-| IVS-0R | Evidence quality, structural verification, and audit protocol |
+| IVS-0R | Evidence quality, verification status, and audit protocol |
 | Domain projects | Independent research records and domain-specific experiments |
 
 ## Privacy by design
@@ -39,4 +39,4 @@ python -m unittest discover -s tests -v
 
 Python 3.10+; runtime dependencies: standard library only.
 
-See [privacy-safe core](docs/PRIVACY_SAFE_CORE_v1.md) and [integration map](docs/INTEGRATION_MAP_v1.md).
+See [AUREN-ASM Mobile](docs/AUREN_ASM_MOBILE_v1.md), [privacy-safe core](docs/PRIVACY_SAFE_CORE_v1.md), and [integration map](docs/INTEGRATION_MAP_v1.md).
