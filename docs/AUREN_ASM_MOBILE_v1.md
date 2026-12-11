@@ -254,3 +254,136 @@ No fixed concurrency count is assumed. The scheduler admits work based on live m
 ### Implementation status
 
 This section is an architecture specification. Provider adapters, Android service, local action broker, key storage, local model runtime, offline queue and hybrid-routing tests are not implemented by this document. No online provider is connected and no API key or paid service has been configured.
+
+
+## 10. Bidirectional compression for context windows, KV cache and long-term memory
+
+### Design objective and non-negotiable distinction
+
+A single compressor cannot simultaneously guarantee byte-exact reconstruction, semantic preservation, lower token count, and zero runtime overhead. AUREN uses a tiered pipeline:
+
+1. **Lossless canonical storage and synchronization** — every original event/document remains reconstructable byte-for-byte.
+2. **Derived semantic/context views** — compact, task-specific representations reduce prompt tokens but always retain provenance links to the original source.
+3. **Ephemeral KV-cache compression** — model/runtime-specific memory optimization; never treated as canonical long-term memory.
+
+Compression does not increase a model's native context-window limit. It reduces the tokens or memory required for a given task, allowing more useful information to fit within that limit.
+
+### A. Canonical long-term memory: exact, bidirectional, append-only
+
+Store each memory item as an immutable, versioned record:
+- canonical UTF-8/CBOR or canonical JSON payload;
+- schema version, record ID, timestamp, source/provenance, privacy class and retention class;
+- raw payload SHA-256 and compressed payload SHA-256;
+- codec ID/version, dictionary ID/hash, uncompressed length and checksum;
+- parent/supersedes links for corrections and new observations.
+
+Use **LZ4 frame** for hot, frequently accessed chunks where decode latency dominates. Use **Zstandard** for background archival and network transfer where a better compression ratio justifies encoder cost. Use Zstd seekable frames or independent chunk frames plus a manifest/index so one memory segment can be restored without decompressing the entire archive. Select chunk size from measured access patterns; do not hardcode a universal value.
+
+Compression is applied to each immutable chunk. Decompression must produce the exact original bytes and pass length + checksum + SHA-256 verification before the data is admitted to memory or forwarded to a model.
+
+Never overwrite the only copy of a canonical record with a semantic summary. Corrections append a new event and link to the prior record; the old evidence remains auditable.
+
+### B. Fast bidirectional local ↔ online synchronization
+
+Use a content-addressed chunk protocol:
+1. Canonicalize and split data into independently verifiable chunks.
+2. Hash each uncompressed chunk; compare manifest hashes with the peer.
+3. Transmit only missing/changed chunks (delta sync).
+4. Compress each transmitted chunk with negotiated LZ4 or Zstd codec.
+5. Verify decompressed length and SHA-256 at the receiver.
+6. Acknowledge the manifest only after durable local commit.
+7. Retry idempotently; preserve conflict branches instead of silently overwriting.
+
+The remote LLM should normally receive a task-scoped context package, not a full memory database. Sync metadata and durable memory are distinct from prompt context. Encrypt in transit and at rest; compress before encryption. Never send private records merely because they are present in the local memory store.
+
+For concurrent edits, use immutable event IDs and causal parent/version metadata. Merge independent events; mark conflicting edits for adjudication. Do not use last-write-wins for factual corrections or safety-critical memory.
+
+### C. Context-window compression: query-aware, reversible at the evidence layer
+
+Build context in four stages:
+1. Retrieve candidate memory chunks by exact terms (FTS/BM25), structured filters and semantic search.
+2. Rerank by task relevance, recency, confidence, authority and unresolved status.
+3. Construct a compact context packet containing the minimal facts, explicit uncertainty, contradictions, and source IDs.
+4. Attach source pointers so any compressed claim can be expanded back to its original passage.
+
+Use LLMLingua-2-style extractive/token-selection compression only when a small local compressor is cheaper than the remote prefill work it saves. For exact facts, code, numbers, dates, legal/medical/financial material, user instructions and unresolved disputes, preserve verbatim spans. Summaries are lossy derivatives and must never replace the original source.
+
+Compression ratio is adaptive. Start with no semantic compression for short prompts. Increase compression only when context pressure is high and the task benchmark shows no meaningful recall or answer-quality loss. Do not spend more local CPU time compressing a prompt than the saved network/prefill latency.
+
+### D. KV-cache compression: inference-only and model-specific
+
+Keep KV cache separate from durable memory. It is tied to a particular model, tokenizer, layer/head layout, RoPE configuration and runtime; it is generally not portable between unrelated model/provider sessions.
+
+Candidate policy:
+- recent tokens and high-importance tokens: retain higher precision;
+- older / lower-importance KV blocks: evaluate 4-bit or 3-bit quantization first;
+- 2-bit quantization: experimental, only after task-specific quality and latency validation;
+- keep a lossless spill/checkpoint path where the runtime supports it;
+- use fused dequantization/attention kernels where supported to avoid materializing full-precision cache on every decode step.
+
+Prior art:
+- KIVI (ICML 2024) studies asymmetric 2-bit KV quantization.
+- KVQuant (NeurIPS 2024) studies per-channel/non-uniform quantization and outlier handling.
+- LiteKV (Nov 2026) studies three-zone cache retention for resource-constrained devices.
+- TierKV (Sep 2026 preprint) studies exact, low-rank and flash-offloaded cache tiers for mobile LLMs.
+- SealKV (Dec 2026 preprint) studies sealed-block trellis coding and fused dequantization/attention.
+These are candidates for comparative evaluation, not proof that a given implementation is available or faster on SM8550/Android. Do not port CUDA-only kernels by assumption.
+
+### E. AUREN memory hierarchy
+
+| Tier | Content | Representation | Access policy |
+|---|---|---|---|
+| M0 active context | Current task and recent turns | compact tokens / selected verbatim spans | immediate |
+| M1 working memory | Current project state, pending tasks, decisions | structured records + indexes | low latency |
+| M2 durable memory | Verified facts, events, provenance, corrections | canonical immutable records + LZ4/Zstd chunks | on demand |
+| M3 archive | Old conversations, raw research, artifacts | Zstd seekable chunks + manifest | background / selective restore |
+| M4 derived semantic index | embeddings, summaries, entity links, topic maps | rebuildable indexes with source IDs | retrieval acceleration |
+| K0 inference cache | Model-specific KV tensors | runtime-specific quantized/paged cache | decode path only |
+
+The canonical source is M2/M3. M0/M1/M4 are rebuildable or derived. K0 is disposable and must be regenerated if incompatible.
+
+### F. No-slowdown policy
+
+"Zero slowdown" cannot be guaranteed for compression itself: encoding consumes CPU, and lossy semantic compression can require additional model inference. The engineering target is **no user-visible latency regression and improved end-to-end throughput**.
+
+- Keep LZ4 decompression on the read path for hot chunks; run archival Zstd compression asynchronously at low priority.
+- Use delta sync and content hashes to avoid re-encoding/transmitting unchanged data.
+- Cache decompressed hot chunks with a bounded LRU; never let the cache evict canonical data.
+- Perform semantic compression only under context pressure and off the critical interaction path where possible.
+- Measure end-to-end time including retrieval, decompression, prompt construction, network transfer and remote prefill.
+- Disable a compression strategy automatically if it increases P95 latency or causes quality/recall regression.
+
+### G. IVS-0R benchmark and acceptance gates
+
+| ID | Test | Acceptance evidence |
+|---|---|---|
+| C01 | Lossless round trip | byte-identical output, matching SHA-256 |
+| C02 | Corruption/truncation | checksum/hash failure detected; no partial commit |
+| C03 | Random chunk restore | target chunk restored without full archive decode |
+| C04 | Bidirectional sync | same manifest and hashes after two-way exchange |
+| C05 | Concurrent updates | no silent overwrite; conflicts retained |
+| C06 | Context compression | exact fact/date/number/source recall unchanged on test corpus |
+| C07 | Semantic retrieval | precision, recall, MRR/nDCG and contradiction recall measured |
+| C08 | KV compression | task quality, perplexity where suitable, decode tok/s and memory |
+| C09 | Latency | median/P95 end-to-end no regression against uncompressed baseline |
+| C10 | Mobile sustained run | thermal, battery, peak RSS and recovery measured |
+| C11 | Model/provider switch | canonical memory remains readable and portable |
+| C12 | Privacy boundary | sensitive records excluded from remote package unless explicitly authorized |
+
+Report compression ratio, encode/decode MB/s, random-access latency, CPU time, RAM peak, energy, prompt tokens, end-to-end latency and retrieval quality separately. Never report only the compression ratio.
+
+### Evidence links
+
+- Zstandard lossless streaming format: https://github.com/facebook/zstd/blob/dev/doc/zstd_compression_format.md
+- Zstandard seekable frames: https://github.com/facebook/zstd/tree/dev/contrib/seekable_format
+- LZ4 block/frame format and fast decoder: https://github.com/lz4/lz4 and https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md
+- KIVI, ICML 2024: https://proceedings.mlr.press/v235/liu24bz.html
+- LLMLingua-2, ACL 2024 Findings: https://www.microsoft.com/en-us/research/publication/llmlingua-2-data-distillation-for-efficient-and-faithful-task-agnostic-prompt-compression/
+- MemoryAgentBench, ICLR 2026: https://openreview.net/pdf/d521fe9beb913e6b527dd100f94b0329412ca274.pdf
+- LiteKV, Information Processing & Management, Nov 2026: https://www.sciencedirect.com/science/article/pii/S0306457326002803
+- TierKV, Sep 2026 preprint: https://arxiv.org/abs/2609.21172
+- SealKV, Dec 2026 preprint: https://arxiv.org/abs/2612.02036
+
+### Implementation status
+
+This is a design specification only. No compressor, chunk store, synchronization protocol, semantic compressor, KV-cache backend or mobile benchmark has been implemented by adding this section. Performance and quality remain to be measured on the target Android device and each online provider.
