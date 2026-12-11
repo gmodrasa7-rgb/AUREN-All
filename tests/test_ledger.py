@@ -52,7 +52,7 @@ class EventLedgerTests(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 conn.execute("DELETE FROM auren_events")
             with self.assertRaises(sqlite3.IntegrityError):
-                conn.execute("UPDATE auren_events SET status='failed'")
+                conn.execute("UPDATE auren_events SET event_json='{}'")
 
     def test_hash_chain_detects_tampering(self):
         self.ledger.append(self.event())
