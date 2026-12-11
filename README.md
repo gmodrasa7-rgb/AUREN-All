@@ -1,57 +1,40 @@
 # AUREN — Integrated System
 
-**AUREN-All** is the public integration index and governance entry point for the AUREN ecosystem.
+AUREN is an evidence-led, privacy-preserving research and capability-development system. **AUREN-All** is its public integration repository.
 
-AUREN is a long-running research, knowledge, and assistance system. Its design connects discovery, evidence-grounded research, memory stewardship, authorized execution, independent verification, recovery, and measured improvement.
+## Current public implementation
+
+- [Privacy-safe core v1](docs/PRIVACY_SAFE_CORE_v1.md): append-only SQLite event ledger, canonical serialization, SHA-256 hash chain, strict data minimization, and independent structural verification.
+- [System integration map](docs/INTEGRATION_MAP_v1.md): component ownership, evidence states, IVS-0R gates, and synchronization protocol.
+- [AG constitution](governance/AG_CONSTITUTION_v1.md): autonomy, consent, non-domination, evidence discipline, and recoverable execution.
+- [Publication boundary](governance/PUBLICATION_BOUNDARY_v1.md): public/private data separation.
 
 ## System map
 
-| Layer | Responsibility | Current source / status |
-|---|---|---|
-| AUREN | Integrated system identity and cross-project coordination | System-level architecture |
-| AG (AUREN GEAR) | Research, discovery, evidence, knowledge, execution, and evolution framework | Initial definition recorded; later operating model remains a proposal |
-| AUREN-9 | Core implementation: SQLite knowledge base, discovery, execution ledger, backup/restore, evaluation, CI | Private implementation repository; latest inspected source commit: `7d1e4382277fff5abcba36bdaa0d21ce5667e710` |
-| IVS-0R | Evidence and outcome verification protocol | Audit CLI and verification documentation exist; external identity and remote-state authentication remain outside the local auditor |
-| Independent projects | Domain research with their own goals and canonical records | Remain independently governed; AUREN does not silently take ownership |
+| Layer | Responsibility |
+|---|---|
+| AUREN | System integration and cross-project coordination |
+| AG / AUREN GEAR | Research, discovery, knowledge, execution, and evolution framework |
+| AUREN-9 | Private upstream implementation and canonical engineering history |
+| IVS-0R | Evidence quality, structural verification, and audit protocol |
+| Domain projects | Independent research records and domain-specific experiments |
 
-## Implemented in AUREN-9 (source snapshot inspected 2026-12-12)
+## Privacy by design
 
-- SQLite knowledge base with provenance, atomic claims, evidence relations, five memory classes, discovery candidates, adjudication records, and FTS5 search.
-- Local Python tools for knowledge operations, bounded discovery, backup/restore verification, task lifecycle, and memory-retrieval evaluation.
-- Evidence-gated execution ledger with idempotency, append-only events, receipts, and explicit blocked/failed states.
-- GitHub Actions workflows for unit tests, compilation, discovery, and performance baselines.
-- Android-compatible manual Google Colab / Drive backup workflows; these are not always-on synchronization.
-- IVS-0R structural audit with explicit `FAIL` and `INDETERMINATE` outcomes.
+The public repository contains no raw conversations, personal records, family/health/financial/employment data, account identifiers, live databases, credentials, tokens, OAuth material, or private Drive identifiers. Public code is developed from clean-room specifications; private upstream files are not mirrored automatically.
 
-These are repository-documented capabilities, not a claim that every end-to-end capability has been independently re-executed in this public integration PR.
+The public core accepts only a strict structured event schema. It does not store conversation content or arbitrary free text.
 
-## Not to be represented as implemented
+## Status discipline
 
-- Always-running autonomous agent or automatic external-system repair.
-- Automatic ChatGPT conversation synchronization or hosted/shared database.
-- Automatic GPT/LLM claim extraction or semantic truth verification.
-- Continuous autonomous learning or model-weight modification.
-- AG operating model v0.2 and lifespan-engineering proposal v0.3: research proposals, not canonical implemented capabilities.
+A design document is not an implementation. A passing unit test is not proof of scientific truth or full system security. The current core is a local integrity primitive, not an always-on agent, hosted synchronization service, or authenticated distributed ledger.
 
-## Architecture and governance
+## Development
 
-- [System integration map](docs/INTEGRATION_MAP_v1.md)
-- [AG initial definition](governance/AG_INITIAL_DEFINITION_v0.1.md)
-- [AG operating principles](governance/AG_CONSTITUTION_v1.md)
-- [Publication and privacy boundary](governance/PUBLICATION_BOUNDARY_v1.md)
+```bash
+python -m unittest discover -s tests -v
+```
 
-## Source of truth and publication boundary
+Python 3.10+; runtime dependencies: standard library only.
 
-The AUREN-9 implementation repository is private: https://github.com/gmodrasa7-rgb/AUREN-9  
-AUREN-All is the public architecture/governance entry point. It does not imply that private implementation code or private datasets have been mirrored here.
-
-Never publish conversation exports, private relevance labels, live SQLite databases, family/health/financial records, credentials, tokens, OAuth material, or private Drive identifiers. Publish implementation artifacts only after an explicit scope and secret/data scan.
-
-## Evidence status
-
-- Source repository metadata, default branch, tree, README, AGENTS.md, and latest commit were inspected on 2026-12-12.
-- Latest observed AUREN-9 commit: `7d1e4382277fff5abcba36bdaa0d21ce5667e710`.
-- AUREN-All initially contained only its Unlicense file and an 11-byte README.
-- This integration index does not certify the latest source repository's CI as passing; workflow runs and test results must be checked separately.
-
-See the integration map for ownership, state definitions, and the next synchronization gates.
+See [privacy-safe core](docs/PRIVACY_SAFE_CORE_v1.md) and [integration map](docs/INTEGRATION_MAP_v1.md).
