@@ -4,7 +4,7 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 ## Current public implementation
 
-- [AUREN-ASM Mobile v1](docs/AUREN_ASM_MOBILE_v1.md): ARM64 local-inference optimization specification covering runtime ISA detection, KleidiAI, phase-aware scheduling, Snapdragon GPU/HTP backends, benchmarking, fallback, and IVS-0R gates. Research specification only; runtime implementation and device performance remain unverified.
+- [AUREN-ASM Mobile v1](docs/AUREN_ASM_MOBILE_v1.md): Hybrid local + online LLM architecture and ARM64 local-inference optimization specification: local-first memory and action broker, provider-neutral remote reasoning, privacy routing, permissioned tools, offline continuity, runtime ISA detection, KleidiAI, Snapdragon GPU/HTP backends, benchmarking, fallback, and IVS-0R gates. Architecture specification only; runtime implementation and device performance remain unverified.
 - [Seven-day AUREN integration record (2026-12-12)](docs/SEVEN_DAY_AUREN_INTEGRATION_2026-12-12.md): privacy-safe synthesis of recovered AUREN/AG/IVS-0R work and the bio-inspired research proposal; proposals and unverified work remain explicitly labeled.
 - [Privacy-safe core v1](docs/PRIVACY_SAFE_CORE_v1.md): append-only SQLite event ledger, canonical serialization, SHA-256 hash chain, strict data minimization, and independent structural verification.
 - [System integration map](docs/INTEGRATION_MAP_v1.md): component ownership, evidence states, IVS-0R gates, and synchronization protocol.
