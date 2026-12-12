@@ -90,7 +90,7 @@ class LLMRunnerTests(unittest.TestCase):
             self.assertTrue(all(row["artifact_sha256"] for row in saved))
             # Altering any committed field must be detected before more writes.
             saved[0]["result"] = "FAIL"
-            ledger.write_text("\\n".join(json.dumps(row) for row in saved) + "\\n", encoding="utf-8")
+            ledger.write_text("\n".join(json.dumps(row) for row in saved) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "ledger record hash mismatch"):
                 verify_ledger(ledger)
 
