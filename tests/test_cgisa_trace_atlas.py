@@ -1,0 +1,100 @@
+import unittest
+
+from cgisa_reference_runtime import CGISAError
+from cgisa_trace_atlas import ComputationTraceAtlas, normalize_trace
+
+
+def make_trace(trace_id, source_id, prefix="x"):
+    return {
+        "schema_version": 1,
+        "trace_id": trace_id,
+        "source_id": source_id,
+        "operations": [
+            {
+                "op": "cg.scalar.mul", "version": 1,
+                "inputs": [
+                    {"ref": prefix + "a", "dtype": "i32", "shape": []},
+                    {"ref": prefix + "b", "dtype": "i32", "shape": []}
+                ],
+                "outputs": [{"ref": prefix + "product", "dtype": "i32", "shape": []}],
+                "attrs": {}
+            },
+            {
+                "op": "cg.scalar.add", "version": 1,
+                "inputs": [
+                    {"ref": prefix + "product", "dtype": "i32", "shape": []},
+                    {"ref": prefix + "c", "dtype": "i32", "shape": []}
+                ],
+                "outputs": [{"ref": prefix + "sum", "dtype": "i32", "shape": []}],
+                "attrs": {}
+            }
+        ]
+    }
+
+
+class ComputationTraceAtlasTests(unittest.TestCase):
+    def setUp(self):
+        self.atlas = ComputationTraceAtlas()
+
+    def tearDown(self):
+        self.atlas.close()
+
+    def test_ssa_names_do_not_change_normalized_fingerprint(self):
+        a = normalize_trace(make_trace("trace-id-00000001", "source-id-00000001", "left"))
+        b = normalize_trace(make_trace("trace-id-00000002", "source-id-00000002", "right"))
+        self.assertEqual(a, b)
+
+    def test_trace_values_and_unknown_fields_are_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["values"] = [10, 20]
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
+    def test_prompt_or_raw_output_fields_are_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["prompt"] = "private content"
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
+    def test_unknown_attributes_are_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["attrs"]["user_text"] = "secret"
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
+    def test_ingest_and_operation_frequency(self):
+        self.atlas.ingest(make_trace("trace-id-00000001", "source-id-00000001"))
+        self.atlas.ingest(make_trace("trace-id-00000002", "source-id-00000002", "other"))
+        top = self.atlas.top_operations()
+        self.assertEqual(top[0]["independent_sources"], 2)
+        self.assertEqual(top[0]["occurrences"], 2)
+
+    def test_duplicate_trace_is_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        self.atlas.ingest(trace)
+        with self.assertRaises(CGISAError):
+            self.atlas.ingest(trace)
+
+    def test_ngram_requires_independent_sources(self):
+        self.atlas.ingest(make_trace("trace-id-00000001", "source-id-00000001"))
+        self.assertEqual(self.atlas.mine_ngrams(min_sources=2), [])
+        self.atlas.ingest(make_trace("trace-id-00000002", "source-id-00000002", "other"))
+        patterns = self.atlas.mine_ngrams(min_sources=2, max_n=2)
+        self.assertTrue(patterns)
+        self.assertTrue(all(item["independent_sources"] == 2 for item in patterns))
+        self.assertTrue(all(item["status"] == "candidate" for item in patterns))
+
+    def test_multiple_traces_from_one_source_are_not_independent(self):
+        self.atlas.ingest(make_trace("trace-id-00000001", "source-id-00000001"))
+        self.atlas.ingest(make_trace("trace-id-00000002", "source-id-00000001", "other"))
+        self.assertEqual(self.atlas.mine_ngrams(min_sources=2), [])
+
+    def test_unbounded_or_invalid_limits_rejected(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.top_operations(limit=True)
+        with self.assertRaises(CGISAError):
+            self.atlas.mine_ngrams(min_sources=1)
+
+
+if __name__ == "__main__":
+    unittest.main()
