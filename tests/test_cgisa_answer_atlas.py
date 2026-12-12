@@ -21,9 +21,25 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         first = self.atlas.compute("cg.scalar.mul", args)
         self.assertEqual(first, {"result": 408, "source": "REFERENCE_EXECUTION"})
         stored = self.atlas.put_result("cg.scalar.mul", args, 408, 408, reference_id="oracle:mul-17-24", verification_method="independent integer arithmetic")
-        self.assertEqual(stored["status"], "STORED_VERIFIED")
+        self.assertEqual(stored["status"], "STORED_ORACLE_CHECKED")
+        self.assertEqual(stored["verification_level"], "IMPLEMENTATION_DIVERSE_SAME_TRUST_DOMAIN")
         second = self.atlas.compute("cg.scalar.mul", args)
         self.assertEqual(second, {"result": 408, "source": "EXACT_CACHE"})
+
+    def test_caller_cannot_forge_matching_wrong_reference_pair(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.mul", [6, 7], 41, 41,
+                                  reference_id="claimed-independent-oracle",
+                                  verification_method="claimed independent arithmetic")
+        self.assertIsNone(self.atlas.get_result("cg.scalar.mul", [6, 7]))
+
+    def test_integer_cache_oracle_keeps_large_values_exact(self):
+        value = 2**53 + 1
+        stored = self.atlas.put_result("cg.scalar.mul", [value, 1], value, value,
+                                       reference_id="oracle-label",
+                                       verification_method="integer multiplication")
+        self.assertEqual(stored["status"], "STORED_ORACLE_CHECKED")
+        self.assertEqual(self.atlas.get_result("cg.scalar.mul", [value, 1]), value)
 
     def test_cache_requires_verification_provenance(self):
         with self.assertRaises(CGISAError):
