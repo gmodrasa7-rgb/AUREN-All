@@ -128,12 +128,15 @@ Promotion gates:
 - HAE-RAE Evaluation Toolkit: https://github.com/HAE-RAE/haerae-evaluation-toolkit
 - KMMLU-Pro paper: https://aclanthology.org/2025.findings-emnlp.1038/
 
-## 10. Implemented local pilot runner\n\nThe repository now includes `benchmarks/auren_llm_runner.py`, `benchmarks/auren_llm_analyze.py`, and `benchmarks/LLM_PILOT_RUNNER.md`. It accepts only loopback OpenAI-compatible HTTP endpoints, bypasses proxies, writes one append-only JSONL record per attempt, stores response artifacts separately, hashes prompts/datasets/runner environment, retains failures, blocks paid inference, and requires an explicit flag for holdout execution. The initial grader is strict string exact-match only. The analyzer now computes descriptive per-model/per-track summaries, Wilson intervals, latency percentiles, and exploratory paired task-level McNemar comparisons. GPU/RAM telemetry, TTFT, non-local providers, tool-agent execution, multimodal grading, robust clustered statistical inference, and the full 200-item corpus remain unimplemented.\n\n## 11. Current status
+## 10. Implemented local pilot runner
+
+The repository now includes `benchmarks/auren_llm_runner.py`, `benchmarks/auren_llm_analyze.py`, and `benchmarks/LLM_PILOT_RUNNER.md`. It accepts only loopback OpenAI-compatible HTTP endpoints, bypasses proxies, writes one append-only JSONL record per attempt, stores response artifacts separately, hashes prompts/datasets/runner environment, retains failures, blocks paid inference, and requires an explicit flag for holdout execution. The initial grader is strict string exact-match only. The analyzer now computes descriptive per-model/per-track summaries, Wilson intervals, latency percentiles, and exploratory paired task-level McNemar comparisons. GPU/RAM telemetry, TTFT, non-local providers, tool-agent execution, multimodal grading, robust clustered statistical inference, and the full 200-item corpus remain unimplemented.\n\n## 11. Current status
 
 - Research and protocol design: completed for v1.
+- Local runner/analyzer implementation: tests pass on the current PR head.
+- Dataset provenance gate: implemented; zero tasks approved, no corpus created or downloaded.
 - Model inference runs: NOT RUN.
 - API spend: zero.
-- Dataset downloads: NOT RUN.
 - Local hardware benchmark: NOT RUN.
 - AUREN memory/CGISA integration: specification only.
-- Next gate: implement a provider-neutral runner and JSONL evidence ledger, then run a no-cost local pilot before any paid API comparison.
+- Next gate: resolve dataset source revisions, exact file hashes, licenses, split integrity and answer-key validation; only then create the sealed pilot corpus and run local inference.
