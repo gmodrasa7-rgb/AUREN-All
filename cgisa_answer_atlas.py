@@ -314,7 +314,8 @@ class ComputationAnswerAtlas:
             raise CGISAError("template contracts must contain only inputs and outputs")
         if not set(contracts.get("outputs", {})) <= set(program.get("outputs", [])):
             raise CGISAError("output contracts must refer to declared program outputs")
-        if input_names is not None and set(contracts.get("inputs", {})) != set(input_names):
+        if ("inputs" in contracts and input_names is not None
+                and set(contracts["inputs"]) != set(input_names)):
             raise CGISAError("input contracts must match the declared template inputs")
         for section in ("inputs", "outputs"):
             mapping = contracts.get(section, {})
