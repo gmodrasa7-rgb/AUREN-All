@@ -1,0 +1,205 @@
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+from cgisa_reference_runtime import CGISAError
+from cgisa_answer_atlas import ComputationAnswerAtlas
+
+
+class ComputationAnswerAtlasTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.atlas = ComputationAnswerAtlas(Path(self.tmp.name) / "atlas.sqlite3")
+
+    def tearDown(self):
+        self.atlas.close()
+        self.tmp.cleanup()
+
+    def test_verified_exact_cache_hit(self):
+        args = [17, 24]
+        first = self.atlas.compute("cg.scalar.mul", args)
+        self.assertEqual(first, {"result": 408, "source": "REFERENCE_EXECUTION"})
+        stored = self.atlas.put_result("cg.scalar.mul", args, 408, 408, reference_id="oracle:mul-17-24", verification_method="independent integer arithmetic")
+        self.assertEqual(stored["status"], "STORED_VERIFIED")
+        second = self.atlas.compute("cg.scalar.mul", args)
+        self.assertEqual(second, {"result": 408, "source": "EXACT_CACHE"})
+
+    def test_cache_requires_verification_provenance(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5,
+                                  reference_id="", verification_method="independent check")
+
+    def test_non_finite_ttl_rejected(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5,
+                                  reference_id="oracle:5", verification_method="integer check",
+                                  ttl_seconds=float("nan"))
+
+    def test_cache_key_rejects_invalid_typed_context(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.cache_key("cg.scalar.add", (2, 3))
+        with self.assertRaises(CGISAError):
+            self.atlas.cache_key("cg.scalar.add", [2, 3], attrs=[])
+
+    def test_template_rejects_non_json_runtime_inputs(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        self.atlas.register_template("json-inputs", 1, program, [
+            {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
+        ])
+        with self.assertRaises(CGISAError):
+            self.atlas.run_template("json-inputs", {"a": float("nan"), "b": 2})
+
+    def test_cache_key_includes_opcode_version_attrs_and_profile(self):
+        base = self.atlas.cache_key("cg.scalar.mul", [2, 3])
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], opcode_version=2))
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], {"mode": "strict"}))
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], profile="arm64-v1"))
+
+    def test_independent_reference_failure_refuses_cache(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.mul", [6, 7], 41, 42, reference_id="oracle:42", verification_method="independent integer arithmetic")
+        self.assertIsNone(self.atlas.get_result("cg.scalar.mul", [6, 7]))
+
+    def test_unknown_or_non_cacheable_opcode_rejected(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.verify.compare", [1, 1], {"status": "PASS"},
+                                  {"status": "PASS"}, reference_id="oracle", verification_method="independent check")
+        with self.assertRaises(CGISAError):
+            self.atlas.compute("cg.native.execute", [])
+
+    def test_ttl_expiration(self):
+        self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5, reference_id="oracle:5", verification_method="integer check", ttl_seconds=0.01)
+        time.sleep(0.02)
+        self.assertIsNone(self.atlas.get_result("cg.scalar.add", [2, 3]))
+
+    def test_corrupt_cache_entry_is_removed_and_rejected(self):
+        args = [4, 5]
+        self.atlas.put_result("cg.scalar.mul", args, 20, 20,
+                              reference_id="oracle:20", verification_method="integer check")
+        key = self.atlas.cache_key("cg.scalar.mul", args)
+        self.atlas.db.execute(
+            "UPDATE result_cache SET result_json=? WHERE cache_key=?", ("999", key))
+        self.atlas.db.commit()
+        with self.assertRaises(CGISAError):
+            self.atlas.get_result("cg.scalar.mul", args)
+        remaining = self.atlas.db.execute(
+            "SELECT COUNT(*) FROM result_cache WHERE cache_key=?", (key,)).fetchone()[0]
+        self.assertEqual(remaining, 0)
+
+    def test_invalidate_by_opcode(self):
+        self.atlas.put_result("cg.scalar.add", [1, 2], 3, 3, reference_id="oracle:3", verification_method="integer check")
+        self.atlas.put_result("cg.scalar.mul", [2, 3], 6, 6, reference_id="oracle:6", verification_method="integer check")
+        self.assertEqual(self.atlas.invalidate(opcode="cg.scalar.add"), 1)
+        self.assertIsNone(self.atlas.get_result("cg.scalar.add", [1, 2]))
+        self.assertEqual(self.atlas.get_result("cg.scalar.mul", [2, 3]), 6)
+
+    def test_template_requires_passing_known_answer_vectors(self):
+        program = {
+            "instructions": [
+                {"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}
+            ],
+            "outputs": ["product"]
+        }
+        result = self.atlas.register_template("multiply-v1", 1, program, [
+            {"inputs": {"a": 7, "b": 6}, "expected": {"product": 42}},
+            {"inputs": {"a": 17, "b": 24}, "expected": {"product": 408}},
+        ])
+        self.assertEqual(result["status"], "TEMPLATE_VERIFIED")
+        run = self.atlas.run_template("multiply-v1", {"a": 9, "b": 9})
+        self.assertEqual(run["result"], {"product": 81})
+        self.assertEqual(run["source"], "VERIFIED_TEMPLATE")
+
+    def test_typed_integer_template_rejects_overflow(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["arg0", "arg1"], "out": "v0"}],
+            "outputs": ["v0"],
+            "contracts": {
+                "inputs": {
+                    "arg0": {"dtype": "i8", "shape": []},
+                    "arg1": {"dtype": "i8", "shape": []}
+                },
+                "outputs": {"v0": {"dtype": "i8", "shape": []}}
+            }
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("overflow-i8", 1, program, [
+                {"inputs": {"arg0": 127, "arg1": 1}, "expected": {"v0": 128}}
+            ])
+
+    def test_template_id_is_immutable(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}],
+            "outputs": ["product"]
+        }
+        vectors = [{"inputs": {"a": 2, "b": 3}, "expected": {"product": 6}}]
+        self.atlas.register_template("immutable-v1", 1, program, vectors)
+        changed = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "product"}],
+            "outputs": ["product"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("immutable-v1", 1, changed, [
+                {"inputs": {"a": 2, "b": 3}, "expected": {"product": 5}}
+            ])
+
+    def test_template_failed_vector_or_unsafe_opcode_rejected(self):
+        program = {
+            "instructions": [
+                {"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}
+            ],
+            "outputs": ["product"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("bad", 1, program, [
+                {"inputs": {"a": 7, "b": 6}, "expected": {"product": 41}}
+            ])
+        unsafe = {
+            "instructions": [
+                {"op": "python.eval", "in": ["a"], "out": "x"}
+            ],
+            "outputs": ["x"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("unsafe", 1, unsafe, [
+                {"inputs": {"a": "1+1"}, "expected": {"x": 2}}
+            ])
+
+    def test_ranking_penalizes_tiny_sample_uncertainty(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        vectors = [{"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}]
+        self.atlas.register_template("one-success", 1, program, vectors)
+        self.atlas.register_template("many-successes", 1, program, vectors)
+        self.atlas.record_template_run("one-success", True, 1.0)
+        for _ in range(8):
+            self.atlas.record_template_run("many-successes", True, 1.0)
+        for _ in range(2):
+            self.atlas.record_template_run("many-successes", False, 1.0)
+        ranked = self.atlas.rank_templates()
+        self.assertEqual(ranked[0]["template_id"], "many-successes")
+        self.assertGreater(ranked[0]["wilson_lower_95"], ranked[1]["wilson_lower_95"])
+
+    def test_usage_ranking_keeps_success_and_latency_separate(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        self.atlas.register_template("add", 1, program, [
+            {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
+        ])
+        self.atlas.record_template_run("add", True, 1.2)
+        self.atlas.record_template_run("add", False, 0.8)
+        rank = self.atlas.rank_templates()[0]
+        self.assertEqual(rank["uses"], 2)
+        self.assertEqual(rank["success_rate"], 0.5)
+        self.assertAlmostEqual(rank["mean_latency_ms"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
