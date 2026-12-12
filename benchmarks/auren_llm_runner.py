@@ -23,6 +23,8 @@ from typing import Any
 RUNNER_VERSION = "0.1.0"
 REQUIRED_TASK_FIELDS = {
     "task_id", "track", "split", "dataset_version", "license",
+    "source_url", "source_revision", "source_file_sha256",
+    "license_url", "provenance_status",
     "prompt", "expected", "grader",
 }
 
@@ -71,6 +73,20 @@ def load_tasks(path: str | Path, split: str = "development") -> tuple[list[dict]
         if not all(isinstance(item[k], str) and item[k].strip()
                    for k in ("task_id", "track", "split", "dataset_version", "license", "prompt")):
             raise BenchmarkError(f"line {line_no} has empty/non-string metadata")
+        if item["provenance_status"] != "APPROVED":
+            raise BenchmarkError("dataset provenance/license review is not APPROVED")
+        source_revision = item["source_revision"]
+        source_digest = item["source_file_sha256"]
+        if (len(source_revision) not in (40, 64)
+                or any(ch not in "0123456789abcdef" for ch in source_revision.lower())):
+            raise BenchmarkError("source_revision must be an immutable 40/64-character hex commit")
+        if (len(source_digest) != 64
+                or any(ch not in "0123456789abcdef" for ch in source_digest.lower())):
+            raise BenchmarkError("source_file_sha256 must be a 64-character SHA-256 digest")
+        for field in ("source_url", "license_url"):
+            parsed = urllib.parse.urlsplit(item[field])
+            if parsed.scheme != "https" or not parsed.netloc:
+                raise BenchmarkError(f"{field} must be an HTTPS URL")
         if item["task_id"] in seen:
             raise BenchmarkError(f"duplicate task_id: {item['task_id']}")
         seen.add(item["task_id"])
