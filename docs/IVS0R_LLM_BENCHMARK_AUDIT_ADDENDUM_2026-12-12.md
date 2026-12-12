@@ -38,3 +38,11 @@ Sources:
 2. Audit HRM8K and other candidate datasets at component/subset level, including upstream licensing, exact source bytes, split integrity and answer keys.
 3. Only create a pilot corpus after rights, split integrity and answer-key review are complete.
 4. Execute local inference only after the corpus and runtime are ready; preserve all failures and do not promote model-derived procedures without independent holdout verification.
+
+
+## Cryptographic attestation follow-up
+
+- Created design policy: [IVS0R_SIGNED_DATASET_REVIEW_ATTESTATION_POLICY_v1.md](IVS0R_SIGNED_DATASET_REVIEW_ATTESTATION_POLICY_v1.md).
+- Follow-up tracked in GitHub Issue #8: https://github.com/gmodrasa7-rgb/AUREN-All/issues/8.
+- The policy uses in-toto Statement v1 to bind source/evidence digests and proposes offline Cosign verification with a locally pinned trusted root plus exact certificate identity and OIDC issuer.
+- No signer identity or trusted root has been configured. This is intentionally DESIGN ONLY; do not interpret the structured v1.1 record as cryptographic reviewer authentication.
