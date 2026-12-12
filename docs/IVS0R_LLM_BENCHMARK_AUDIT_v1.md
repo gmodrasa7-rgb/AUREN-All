@@ -46,8 +46,13 @@ Added:
 - `.github/workflows/llm-benchmark-tests.yml`
 
 GitHub Actions:
-- Run `48925180311`, run number 1: passed.
-- Run `48925203835`, run number 3: passed, including compile and runner test steps.
+- Run `48925180311`, run number 1: passed before hash-chain hardening.
+- Run `48925203835`, run number 3: passed before hash-chain hardening.
+- Run `48925315677`, run number 8: failed; first hash-chain implementation encoded the JSONL delimiter as literal backslash-n, joining records into invalid JSON.
+- Run `48925360647`, run number 12: append encoding was fixed; the tamper-test fixture still produced malformed JSON rather than the intended hash mismatch.
+- The test was corrected to mutate a byte in an existing valid record.
+- Run `48925405212`, run number 16: passed after both corrections; compile and all runner tests succeeded.
+- PR #6 was then synchronized with the PR #5 correction by merge commit `d664d3fa03392c0bcbcc846d2b724bb89d22a519`; the branch is now based on PR #5 head `24299eedd8f2141053954d4da4e2957599ef53de`.
 
 Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, response artifact references, and hash-chain tamper detection.
 
