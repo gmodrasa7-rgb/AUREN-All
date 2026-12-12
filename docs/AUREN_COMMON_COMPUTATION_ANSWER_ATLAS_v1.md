@@ -366,3 +366,18 @@ The trace miner can now turn a mined candidate into a **proposal**, not an execu
 The answer atlas enforces those integer ranges during known-answer registration and every template execution. Overflow is rejected rather than silently wrapped. A proposal still requires known-answer vectors and independent IVS-0R review before it can be promoted. Floating-point, tensor, mixed-dtype, asynchronous, side-effecting and control-flow patterns remain non-promotable through this bridge.
 
 This restricted bridge is intentionally conservative: it demonstrates the complete observation → normalization → cross-source candidate → typed proposal → known-answer verification path without claiming a general compiler or unsafe semantic equivalence.
+
+
+## 16. Correctness-gated benchmark harness (implemented)
+
+`cgisa_benchmark.py` provides a standard-library microbenchmark runner for equivalent callable implementations:
+- warm-up and repeated steady-state measurements;
+- interleaved case ordering to reduce systematic order bias;
+- per-sample correctness comparison against a reference output;
+- median, p95, mean, min and max latency;
+- output SHA-256, Python/runtime and target-profile metadata;
+- fail-closed behavior on any incorrect result.
+
+This is a measurement harness, not an optimization. It measures the supplied callable in the current host process. Cold-start, energy, thermal throttling, battery draw and native accelerator behavior require separate device instrumentation. MLPerf Tiny requires reproducibility and public benchmark details; comparisons must hold workload, semantics, accuracy and target conditions constant.
+
+Reference: https://github.com/mlcommons/tiny/blob/master/benchmark/MLPerfTiny_Rules.adoc
