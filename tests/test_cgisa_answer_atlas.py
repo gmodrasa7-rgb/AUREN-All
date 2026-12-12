@@ -20,7 +20,7 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         args = [17, 24]
         first = self.atlas.compute("cg.scalar.mul", args)
         self.assertEqual(first, {"result": 408, "source": "REFERENCE_EXECUTION"})
-        stored = self.atlas.put_result("cg.scalar.mul", args, 408, 408)
+        stored = self.atlas.put_result("cg.scalar.mul", args, 408, 408, reference_id="oracle:mul-17-24", verification_method="independent integer arithmetic")
         self.assertEqual(stored["status"], "STORED_VERIFIED")
         second = self.atlas.compute("cg.scalar.mul", args)
         self.assertEqual(second, {"result": 408, "source": "EXACT_CACHE"})
@@ -33,24 +33,24 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
 
     def test_independent_reference_failure_refuses_cache(self):
         with self.assertRaises(CGISAError):
-            self.atlas.put_result("cg.scalar.mul", [6, 7], 41, 42)
+            self.atlas.put_result("cg.scalar.mul", [6, 7], 41, 42, reference_id="oracle:42", verification_method="independent integer arithmetic")
         self.assertIsNone(self.atlas.get_result("cg.scalar.mul", [6, 7]))
 
     def test_unknown_or_non_cacheable_opcode_rejected(self):
         with self.assertRaises(CGISAError):
             self.atlas.put_result("cg.verify.compare", [1, 1], {"status": "PASS"},
-                                  {"status": "PASS"})
+                                  {"status": "PASS"}, reference_id="oracle", verification_method="independent check")
         with self.assertRaises(CGISAError):
             self.atlas.compute("cg.native.execute", [])
 
     def test_ttl_expiration(self):
-        self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5, ttl_seconds=0.01)
+        self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5, reference_id="oracle:5", verification_method="integer check", ttl_seconds=0.01)
         time.sleep(0.02)
         self.assertIsNone(self.atlas.get_result("cg.scalar.add", [2, 3]))
 
     def test_invalidate_by_opcode(self):
-        self.atlas.put_result("cg.scalar.add", [1, 2], 3, 3)
-        self.atlas.put_result("cg.scalar.mul", [2, 3], 6, 6)
+        self.atlas.put_result("cg.scalar.add", [1, 2], 3, 3, reference_id="oracle:3", verification_method="integer check")
+        self.atlas.put_result("cg.scalar.mul", [2, 3], 6, 6, reference_id="oracle:6", verification_method="integer check")
         self.assertEqual(self.atlas.invalidate(opcode="cg.scalar.add"), 1)
         self.assertIsNone(self.atlas.get_result("cg.scalar.add", [1, 2]))
         self.assertEqual(self.atlas.get_result("cg.scalar.mul", [2, 3]), 6)
