@@ -30,6 +30,29 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
             self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5,
                                   reference_id="", verification_method="independent check")
 
+    def test_non_finite_ttl_rejected(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5,
+                                  reference_id="oracle:5", verification_method="integer check",
+                                  ttl_seconds=float("nan"))
+
+    def test_cache_key_rejects_invalid_typed_context(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.cache_key("cg.scalar.add", (2, 3))
+        with self.assertRaises(CGISAError):
+            self.atlas.cache_key("cg.scalar.add", [2, 3], attrs=[])
+
+    def test_template_rejects_non_json_runtime_inputs(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        self.atlas.register_template("json-inputs", 1, program, [
+            {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
+        ])
+        with self.assertRaises(CGISAError):
+            self.atlas.run_template("json-inputs", {"a": float("nan"), "b": 2})
+
     def test_cache_key_includes_opcode_version_attrs_and_profile(self):
         base = self.atlas.cache_key("cg.scalar.mul", [2, 3])
         self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], opcode_version=2))
