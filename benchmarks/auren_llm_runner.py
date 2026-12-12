@@ -158,7 +158,7 @@ def append_jsonl(path: Path, record: dict[str, Any]) -> dict[str, Any]:
     sealed = dict(record)
     sealed["ledger_prev_sha256"] = verify_ledger(path)
     sealed["ledger_record_sha256"] = sha256_bytes(canonical_json(sealed))
-    encoded = canonical_json(sealed) + b"\\n"
+    encoded = canonical_json(sealed) + b"\n"
     # Single-writer append; fsync makes each completed record durable.
     with path.open("ab") as stream:
         stream.write(encoded)
