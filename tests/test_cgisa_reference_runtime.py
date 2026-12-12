@@ -53,6 +53,12 @@ class CGISAReferenceRuntimeTests(unittest.TestCase):
         self.assertAlmostEqual(sum(result), 1.0)
         self.assertTrue(all(0.0 < x < 1.0 for x in result))
 
+    def test_verifier_rejects_non_finite_tolerances(self):
+        with self.assertRaises(CGISAError):
+            verify_compare(1.0, 1.0, abs_tol=float("nan"))
+        with self.assertRaises(CGISAError):
+            verify_compare(1.0, 1.0, rel_tol=float("inf"))
+
     def test_verifier_tolerance(self):
         self.assertEqual(verify_compare(1.0001, 1.0, abs_tol=0.001)["status"], "PASS")
         self.assertEqual(verify_compare(1.1, 1.0, abs_tol=0.001)["status"], "FAIL")
