@@ -117,4 +117,13 @@ The runner may be used for local development fixtures after review. No model, pr
 - `APPROVED` is a human/legal review flag. The runner validates the presence and shape of evidence; it cannot determine copyright permission or independently verify that a human review occurred.
 - The source registry is triage, not legal advice or a completed license clearance.
 - No dataset was downloaded, copied, transformed or redistributed. No model inference or paid API call was made.
-- New code and tests have not yet been confirmed by a post-change CI run at the time this section was written. CI must pass before the implementation gate can be restored.
+- Initial provenance-test CI run `48926520874` failed because the test fixture wrote a literal escaped newline, producing invalid JSONL. The fixture was corrected; this failed run is retained. Current head CI run `48926554147` completed successfully after the correction.
+
+
+## 8. Post-hardening CI result
+
+- Failed run `48926520874`: runner compilation passed; 8 of 9 tests passed; provenance test failed because its fixture encoded a literal backslash-n instead of a JSONL line terminator.
+- Root cause was test-fixture serialization, not the provenance validator.
+- Corrected the fixture to write a real newline.
+- Current tested commit `ee83fc6b841745886a697b194aebc09d2ab06cf2`; workflow run `48926554147` (run 39): completed successfully.
+- This validates the runner/analyzer Python tests and compilation only. It does not validate a real dataset, legal clearance, model quality, GPU performance or production readiness.
