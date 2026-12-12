@@ -26,6 +26,7 @@ One JSON object per line:
   "license": "CC0-1.0",
   "source_url": "https://example.org/immutable-source",
   "source_revision": "0123456789abcdef0123456789abcdef01234567",
+  "source_file_path": "source-files/original-dataset.csv",
   "source_file_sha256": "<64-character SHA-256 of exact source file>",
   "license_url": "https://example.org/license-terms",
   "provenance_status": "APPROVED",
@@ -47,7 +48,7 @@ One JSON object per line:
 }
 ```
 
-Use unique task IDs. Record the dataset's actual license and version; do not label a dataset CC0 unless that is true. The source revision must be an immutable commit hash and the source file digest must match the exact bytes used. APPROVED requires documented human review of dataset rights and split integrity; the runner validates the evidence fields but cannot perform legal review. See [the IVS-0R dataset provenance gate](../docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md). Keep the sealed holdout file separate from development data and do not expose expected answers in prompts.
+Use unique task IDs. Record the dataset's actual license and version; do not label a dataset CC0 unless that is true. The source revision must be an immutable commit hash; `source_file_path` must identify the exact local source bytes beneath the task JSONL directory, and the runner recomputes the digest before any model call. APPROVED requires documented human review of dataset rights and split integrity; the runner validates the evidence fields but cannot perform legal review. See [the IVS-0R dataset provenance gate](../docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md). Keep the sealed holdout file separate from development data and do not expose expected answers in prompts.
 
 ## Run with a local Ollama OpenAI-compatible endpoint
 
