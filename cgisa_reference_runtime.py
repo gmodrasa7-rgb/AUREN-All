@@ -54,8 +54,29 @@ def _matmul(a: Any, b: Any) -> list[list[float | int]]:
     if len(left[0]) != len(right):
         raise CGISAError("MATMUL inner dimensions do not match")
     cols = list(zip(*right))
+    all_integer = all(isinstance(x, int) and not isinstance(x, bool)
+                      for matrix in (left, right) for row in matrix for x in row)
+    if all_integer:
+        return [[sum(x * y for x, y in zip(row, col))
+                 for col in cols] for row in left]
     return [[math.fsum(float(x) * float(y) for x, y in zip(row, col))
              for col in cols] for row in left]
+
+
+def _typed_equal(candidate: Any, reference: Any) -> bool:
+    if isinstance(candidate, bool) != isinstance(reference, bool):
+        return False
+    if isinstance(candidate, (int, float)) and not isinstance(candidate, bool):
+        if not isinstance(reference, (int, float)) or isinstance(reference, bool):
+            return False
+        return type(candidate) is type(reference) and candidate == reference
+    if isinstance(candidate, (list, tuple)) and isinstance(reference, (list, tuple)):
+        return (type(candidate) is type(reference) and len(candidate) == len(reference)
+                and all(_typed_equal(a, b) for a, b in zip(candidate, reference)))
+    if isinstance(candidate, dict) and isinstance(reference, dict):
+        return (candidate.keys() == reference.keys()
+                and all(_typed_equal(candidate[k], reference[k]) for k in candidate))
+    return type(candidate) is type(reference) and candidate == reference
 
 
 def verify_compare(candidate: Any, reference: Any, *,
@@ -65,27 +86,36 @@ def verify_compare(candidate: Any, reference: Any, *,
             raise CGISAError(f"{name} must be a finite non-negative number")
         if not math.isfinite(float(tolerance)) or tolerance < 0:
             raise CGISAError(f"{name} must be a finite non-negative number")
-    if isinstance(candidate, (int, float)) and not isinstance(candidate, bool):
-        c, r = float(candidate), float(_numeric(reference, "reference"))
-        delta = abs(c - r)
-        passed = delta <= abs_tol + rel_tol * abs(r)
+    if isinstance(candidate, bool) or isinstance(reference, bool):
+        passed = type(candidate) is type(reference) and candidate == reference
+        return {"status": "PASS" if passed else "FAIL", "absolute_error": 0.0 if passed else None}
+    if isinstance(candidate, int) and isinstance(reference, int):
+        delta = abs(candidate - reference)
+        return {"status": "PASS" if delta == 0 else "FAIL", "absolute_error": delta}
+    if isinstance(candidate, float) and isinstance(reference, float):
+        if not math.isfinite(candidate) or not math.isfinite(reference):
+            return {"status": "FAIL", "absolute_error": None}
+        delta = abs(candidate - reference)
+        passed = delta <= abs_tol + rel_tol * abs(reference)
         return {"status": "PASS" if passed else "FAIL", "absolute_error": delta}
     if isinstance(candidate, (list, tuple)) and isinstance(reference, (list, tuple)):
-        if len(candidate) != len(reference):
+        if type(candidate) is not type(reference) or len(candidate) != len(reference):
             return {"status": "FAIL", "absolute_error": None}
         results = [verify_compare(c, r, abs_tol=abs_tol, rel_tol=rel_tol)
                    for c, r in zip(candidate, reference)]
         errors = [x["absolute_error"] for x in results if x["absolute_error"] is not None]
         return {"status": "PASS" if all(x["status"] == "PASS" for x in results) else "FAIL",
                 "absolute_error": max(errors, default=0.0)}
-    return {"status": "PASS" if candidate == reference else "FAIL",
-            "absolute_error": 0.0 if candidate == reference else None}
+    passed = _typed_equal(candidate, reference)
+    return {"status": "PASS" if passed else "FAIL",
+            "absolute_error": 0.0 if passed else None}
 
 
 def execute_instruction(opcode: str, args: Iterable[Any], attrs: dict[str, Any] | None = None) -> Any:
-    """Execute one supported semantic opcode; never evaluates source strings."""
     values = list(args)
     attrs = attrs or {}
+    if not isinstance(attrs, dict):
+        raise CGISAError("instruction attributes must be an object")
     arity = {"cg.scalar.add": 2, "cg.scalar.sub": 2, "cg.scalar.mul": 2,
              "cg.scalar.div": 2, "cg.tensor.matmul": 2, "cg.tensor.softmax": 1,
              "cg.verify.compare": 2}
@@ -110,36 +140,52 @@ def execute_instruction(opcode: str, args: Iterable[Any], attrs: dict[str, Any] 
         return _softmax(values[0])
     if opcode == "cg.verify.compare":
         return verify_compare(values[0], values[1],
-                              abs_tol=float(attrs.get("abs_tol", 0.0)),
-                              rel_tol=float(attrs.get("rel_tol", 0.0)))
+                              abs_tol=attrs.get("abs_tol", 0.0),
+                              rel_tol=attrs.get("rel_tol", 0.0))
     raise CGISAError(f"unsupported opcode: {opcode}")
 
 
 def execute_program(program: dict[str, Any], inputs: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Run a straight-line register program with explicit inputs and outputs."""
+    """Run a straight-line SSA program; every register is defined exactly once."""
     if not isinstance(program, dict) or not isinstance(program.get("instructions"), list):
         raise CGISAError("program must contain an instructions list")
-    registers = dict(inputs or {})
+    if inputs is None:
+        inputs = {}
+    if not isinstance(inputs, dict) or any(not isinstance(k, str) or not k for k in inputs):
+        raise CGISAError("inputs must map non-empty register names to values")
+    registers = dict(inputs)
+    defined = set(registers)
     for index, ins in enumerate(program["instructions"]):
         if not isinstance(ins, dict):
             raise CGISAError(f"instruction {index} must be an object")
         if "const" in ins:
             if set(ins) != {"const", "out"}:
                 raise CGISAError(f"invalid constant instruction at {index}")
-            registers[ins["out"]] = ins["const"]
+            out = ins["out"]
+            if not isinstance(out, str) or not out or out in defined:
+                raise CGISAError(f"SSA register redefinition at instruction {index}")
+            registers[out] = ins["const"]
+            defined.add(out)
             continue
         if not {"op", "in", "out"} <= set(ins) or set(ins) - {"op", "in", "out", "attrs"}:
             raise CGISAError(f"invalid instruction fields at {index}")
-        if not isinstance(ins["in"], list) or not isinstance(ins["out"], str):
+        if not isinstance(ins["in"], list) or not isinstance(ins["out"], str) or not ins["out"]:
             raise CGISAError(f"invalid instruction operands at {index}")
+        if ins["out"] in defined:
+            raise CGISAError(f"SSA register redefinition at instruction {index}")
+        if "attrs" in ins and not isinstance(ins["attrs"], dict):
+            raise CGISAError(f"instruction attributes must be an object at {index}")
         try:
             args = [registers[name] for name in ins["in"]]
         except (KeyError, TypeError) as exc:
             raise CGISAError(f"undefined input register at instruction {index}") from exc
         registers[ins["out"]] = execute_instruction(ins["op"], args, ins.get("attrs"))
+        defined.add(ins["out"])
     output_names = program.get("outputs", [])
-    if not isinstance(output_names, list):
-        raise CGISAError("outputs must be a list")
+    if (not isinstance(output_names, list)
+            or any(not isinstance(name, str) or not name for name in output_names)
+            or len(output_names) != len(set(output_names))):
+        raise CGISAError("outputs must be a unique list of register names")
     missing = [name for name in output_names if name not in registers]
     if missing:
         raise CGISAError(f"undefined output registers: {missing}")
