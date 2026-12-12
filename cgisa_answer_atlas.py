@@ -238,20 +238,26 @@ class ComputationAnswerAtlas:
             if verdict["status"] != "PASS":
                 raise CGISAError(f"template test vector {index} failed")
         raw = _json_bytes(program)
+        digest = _sha256(raw)
+        existing = self.db.execute(
+            "SELECT version,program_sha256 FROM process_templates WHERE template_id=?",
+            (template_id,)).fetchone()
+        if existing is not None:
+            if existing["version"] != version or existing["program_sha256"] != digest:
+                raise CGISAError("template IDs are immutable; use a new ID for changed code/version")
+            return {"status": "TEMPLATE_ALREADY_VERIFIED", "template_id": template_id,
+                    "version": version, "test_count": self.db.execute(\n                        "SELECT test_count FROM process_templates WHERE template_id=?",\n                        (template_id,)).fetchone()["test_count"],
+                    "program_sha256": digest}
         self.db.execute("""
             INSERT INTO process_templates(template_id,version,program_json,program_sha256,
                 verified,test_count,created_at)
             VALUES(?,?,?,?,1,?,?)
-            ON CONFLICT(template_id) DO UPDATE SET
-                version=excluded.version,program_json=excluded.program_json,
-                program_sha256=excluded.program_sha256,verified=1,
-                test_count=excluded.test_count,created_at=excluded.created_at
-        """, (template_id, version, raw.decode("utf-8"), _sha256(raw),
+        """, (template_id, version, raw.decode("utf-8"), digest,
               len(test_vectors), time.time()))
         self.db.commit()
         return {"status": "TEMPLATE_VERIFIED", "template_id": template_id,
                 "version": version, "test_count": len(test_vectors),
-                "program_sha256": _sha256(raw)}
+                "program_sha256": digest}
 
     def run_template(self, template_id: str, inputs: dict[str, Any]) -> dict[str, Any]:
         row = self.db.execute(
