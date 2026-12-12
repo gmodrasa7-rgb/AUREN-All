@@ -319,6 +319,53 @@ class ComputationTraceAtlas:
                                    -x["ngram_size"], x["pattern_fingerprint"]))
         return result
 
+    def candidate_program(self, pattern_fingerprint: str) -> dict[str, Any]:
+        """Convert a mined pattern into a non-executable template proposal.
+
+        Promotion remains a separate operation requiring known-answer vectors
+        through ComputationAnswerAtlas.register_template().
+        """
+        row = self.db.execute(
+            "SELECT pattern_json,status FROM pattern_candidates WHERE pattern_fingerprint=?",
+            (pattern_fingerprint,)).fetchone()
+        if row is None or row["status"] != "candidate":
+            raise CGISAError("pattern is missing or not an unpromoted candidate")
+        pattern = json.loads(row["pattern_json"])
+        instructions = []
+        produced = set()
+        consumed = set()
+        for index, op in enumerate(pattern):
+            if op["op"] not in {
+                "cg.scalar.add", "cg.scalar.sub", "cg.scalar.mul", "cg.scalar.div",
+                "cg.tensor.matmul", "cg.tensor.softmax",
+            }:
+                raise CGISAError(f"candidate operation {index} is not in the executable reference subset")
+            if len(op["outputs"]) != 1:
+                raise CGISAError(f"candidate operation {index} must have exactly one output")
+            inputs = [operand["ref"] for operand in op["inputs"]]
+            output = op["outputs"][0]["ref"]
+            for ref in inputs:
+                if ref not in produced and not re.fullmatch(r"arg[0-9]+", ref):
+                    raise CGISAError(f"candidate operation {index} has unresolved input {ref}")
+                consumed.add(ref)
+            produced.add(output)
+            instructions.append({
+                "op": op["op"], "in": inputs, "out": output, "attrs": op["attrs"]
+            })
+        outputs = sorted(produced - consumed)
+        if not outputs:
+            raise CGISAError("candidate has no externally visible output")
+        return {
+            "status": "PROPOSED_TEMPLATE_NOT_VERIFIED",
+            "pattern_fingerprint": pattern_fingerprint,
+            "program": {"instructions": instructions, "outputs": outputs},
+            "required_inputs": sorted({
+                operand["ref"] for op in pattern for operand in op["inputs"]
+                if re.fullmatch(r"arg[0-9]+", operand["ref"])
+            }),
+            "promotion_gate": "known-answer vectors + IVS-0R independent review",
+        }
+
     def candidate_queue(self, limit: int = 100) -> list[dict[str, Any]]:
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
             raise CGISAError("limit must be an integer from 1 to 1000")
