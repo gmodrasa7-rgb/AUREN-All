@@ -72,6 +72,8 @@ class ComputationAnswerAtlas:
             result_json TEXT NOT NULL,
             result_sha256 TEXT NOT NULL,
             verified INTEGER NOT NULL CHECK(verified=1),
+            reference_id TEXT NOT NULL,
+            verification_method TEXT NOT NULL,
             created_at REAL NOT NULL,
             expires_at REAL
         );
@@ -146,11 +148,16 @@ class ComputationAnswerAtlas:
     def put_result(self, opcode: str, args: list[Any], result: Any,
                    independent_reference: Any, attrs: dict[str, Any] | None = None,
                    opcode_version: int = 1, profile: str = REFERENCE_PROFILE,
+                   reference_id: str, verification_method: str,
                    abs_tol: float = 0.0, rel_tol: float = 0.0,
                    ttl_seconds: float | None = None) -> dict[str, Any]:
         """Store only after comparison with an independently obtained reference."""
         if opcode not in CACHEABLE_OPS:
             raise CGISAError("side-effecting, stochastic, or unapproved opcode cannot be cached")
+        if not isinstance(reference_id, str) or not reference_id.strip():
+            raise CGISAError("reference_id is required for verification provenance")
+        if not isinstance(verification_method, str) or not verification_method.strip():
+            raise CGISAError("verification_method is required")
         verdict = _compare(result, independent_reference, abs_tol, rel_tol)
         if verdict["status"] != "PASS":
             raise CGISAError("result failed independent verification; cache write refused")
@@ -161,15 +168,17 @@ class ComputationAnswerAtlas:
         expires = time.time() + ttl_seconds if ttl_seconds is not None else None
         self.db.execute("""
             INSERT INTO result_cache(cache_key,opcode,opcode_version,profile,result_json,
-                result_sha256,verified,created_at,expires_at)
-            VALUES(?,?,?,?,?,?,1,?,?)
+                result_sha256,verified,reference_id,verification_method,created_at,expires_at)
+            VALUES(?,?,?,?,?,?,1,?,?,?,?)
             ON CONFLICT(cache_key) DO UPDATE SET
                 result_json=excluded.result_json,
                 result_sha256=excluded.result_sha256,
-                verified=1,created_at=excluded.created_at,
-                expires_at=excluded.expires_at
+                verified=1,reference_id=excluded.reference_id,
+                verification_method=excluded.verification_method,
+                created_at=excluded.created_at,expires_at=excluded.expires_at
         """, (key, opcode, opcode_version, profile, result_raw.decode("utf-8"),
-              _sha256(result_raw), time.time(), expires))
+              _sha256(result_raw), reference_id.strip(), verification_method.strip(),
+              time.time(), expires))
         self.db.commit()
         return {"status": "STORED_VERIFIED", "cache_key": key, "verification": verdict}
 
@@ -276,6 +285,8 @@ class ComputationAnswerAtlas:
                 "template_id": template_id, "latency_ms": elapsed_ms}
 
     def record_template_run(self, template_id: str, success: bool, latency_ms: float) -> None:
+        if not isinstance(success, bool):
+            raise CGISAError("success must be boolean")
         if not math.isfinite(latency_ms) or latency_ms < 0:
             raise CGISAError("latency_ms must be finite and non-negative")
         exists = self.db.execute(
