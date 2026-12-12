@@ -330,21 +330,35 @@ class ComputationAnswerAtlas:
         """Rank verified templates by empirical success first, then reuse and latency."""
         rows = self.db.execute("""
             SELECT t.template_id,t.version,t.test_count,COUNT(r.run_id) AS uses,
+                   SUM(r.success) AS successes,
                    AVG(r.success) AS success_rate,AVG(r.latency_ms) AS mean_latency,
                    MIN(r.latency_ms) AS best_latency
             FROM process_templates t LEFT JOIN template_runs r USING(template_id)
             WHERE t.verified=1 GROUP BY t.template_id,t.version,t.test_count
         """).fetchall()
         items = []
+        z = 1.96  # two-sided 95% Wilson score lower bound
         for row in rows:
+            n = row["uses"]
+            p = row["success_rate"]
+            if n:
+                denominator = 1.0 + (z * z / n)
+                center = p + (z * z / (2.0 * n))
+                margin = z * math.sqrt((p * (1.0 - p) / n) + (z * z / (4.0 * n * n)))
+                wilson_lower = max(0.0, (center - margin) / denominator)
+            else:
+                wilson_lower = None
             items.append({
                 "template_id": row["template_id"], "version": row["version"],
                 "verification_vectors": row["test_count"], "uses": row["uses"],
+                "successes": row["successes"] or 0,
                 "success_rate": row["success_rate"],
+                "wilson_lower_95": wilson_lower,
                 "mean_latency_ms": row["mean_latency"],
                 "best_latency_ms": row["best_latency"],
             })
         items.sort(key=lambda x: (
+            -(x["wilson_lower_95"] if x["wilson_lower_95"] is not None else -1.0),
             -(x["success_rate"] if x["success_rate"] is not None else -1.0),
             -x["uses"],
             x["mean_latency_ms"] if x["mean_latency_ms"] is not None else float("inf"),
