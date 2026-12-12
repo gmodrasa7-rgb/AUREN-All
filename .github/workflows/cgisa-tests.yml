@@ -34,5 +34,7 @@ jobs:
         run: |
           python -m json.tool specs/cgisa-op-v1.schema.json > /dev/null
           python -m json.tool specs/cgisa-registry-v1.json > /dev/null
+      - name: Compile CGISA reference modules
+        run: python -m py_compile cgisa_reference_runtime.py cgisa_answer_atlas.py
       - name: Run CGISA reference and atlas tests
         run: python -m unittest discover -s tests -p "test_cgisa*.py" -v
