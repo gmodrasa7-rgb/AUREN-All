@@ -17,7 +17,7 @@ from benchmarks.auren_llm_runner import (
 
 def _write_task_file(path: Path, task: dict, copies: int = 1) -> None:
     import hashlib
-    evidence = b"IVS-0R fixture review evidence; not a real dataset approval.\\n"
+    evidence = b"IVS-0R fixture review evidence; not a real dataset approval.\n"
     (path.parent / "review-evidence.txt").write_bytes(evidence)
     task["provenance_review"] = {
         "schema_version": "1.0.0",
@@ -31,7 +31,7 @@ def _write_task_file(path: Path, task: dict, copies: int = 1) -> None:
         "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
         "source_file_sha256": task["source_file_sha256"],
     }
-    path.write_text((json.dumps(task, ensure_ascii=False) + "\\n") * copies, encoding="utf-8")
+    path.write_text((json.dumps(task, ensure_ascii=False) + "\n") * copies, encoding="utf-8")
 
 
 class LLMRunnerTests(unittest.TestCase):
@@ -114,31 +114,31 @@ _write_task_file(path, task)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record.pop("provenance_review")
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "provenance_review"):
                 load_tasks(path)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record["provenance_review"]["decision"] = "REJECTED"
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "not APPROVED"):
                 load_tasks(path)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record["provenance_review"]["reviewed_at"] = "not-a-date"
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "ISO-8601 UTC"):
                 load_tasks(path)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record["provenance_review"]["evidence_path"] = "../outside.txt"
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "stay within"):
                 load_tasks(path)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record["provenance_review"]["evidence_sha256"] = "0" * 64
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "evidence SHA-256 mismatch"):
                 load_tasks(path)
 
@@ -157,7 +157,7 @@ _write_task_file(path, task)
             _write_task_file(path, task)
             record = json.loads(path.read_text(encoding="utf-8"))
             record["provenance_review"]["source_file_sha256"] = "b" * 64
-            path.write_text(json.dumps(record, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "does not match"):
                 load_tasks(path)
 
