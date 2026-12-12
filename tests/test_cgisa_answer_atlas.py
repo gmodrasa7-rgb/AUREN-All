@@ -151,6 +151,23 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
                 {"inputs": {"a": "1+1"}, "expected": {"x": 2}}
             ])
 
+    def test_ranking_penalizes_tiny_sample_uncertainty(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        vectors = [{"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}]
+        self.atlas.register_template("one-success", 1, program, vectors)
+        self.atlas.register_template("many-successes", 1, program, vectors)
+        self.atlas.record_template_run("one-success", True, 1.0)
+        for _ in range(8):
+            self.atlas.record_template_run("many-successes", True, 1.0)
+        for _ in range(2):
+            self.atlas.record_template_run("many-successes", False, 1.0)
+        ranked = self.atlas.rank_templates()
+        self.assertEqual(ranked[0]["template_id"], "many-successes")
+        self.assertGreater(ranked[0]["wilson_lower_95"], ranked[1]["wilson_lower_95"])
+
     def test_usage_ranking_keeps_success_and_latency_separate(self):
         program = {
             "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
