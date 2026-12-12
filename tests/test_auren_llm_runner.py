@@ -66,11 +66,11 @@ class LLMRunnerTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tasks.jsonl"
-_write_task_file(path, task)
+            _write_task_file(path, task, copies=2)
             with self.assertRaisesRegex(BenchmarkError, "duplicate task_id"):
                 load_tasks(path)
             task["grader"] = "llm_judge"
-_write_task_file(path, task)
+            _write_task_file(path, task)
             with self.assertRaisesRegex(BenchmarkError, "unsupported deterministic grader"):
                 load_tasks(path)
 
@@ -89,12 +89,12 @@ _write_task_file(path, task)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tasks.jsonl"
             task["provenance_status"] = "UNVERIFIED"
-_write_task_file(path, task)
+            _write_task_file(path, task)
             with self.assertRaisesRegex(BenchmarkError, "provenance/license"):
                 load_tasks(path)
             task["provenance_status"] = "APPROVED"
             task["source_revision"] = "main"
-_write_task_file(path, task)
+            _write_task_file(path, task)
             with self.assertRaisesRegex(BenchmarkError, "immutable"):
                 load_tasks(path)
 
@@ -185,7 +185,7 @@ _write_task_file(path, task)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             dataset = root / "tasks.jsonl"
-_write_task_file(dataset, task)
+            _write_task_file(dataset, task)
             ledger = root / "evidence.jsonl"
             with patch("benchmarks.auren_llm_runner.LocalOpenAICompatible.generate",
                        return_value=fake) as generate:
@@ -226,7 +226,7 @@ _write_task_file(dataset, task)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             dataset = root / "tasks.jsonl"
-_write_task_file(dataset, task)
+            _write_task_file(dataset, task)
             with self.assertRaisesRegex(BenchmarkError, "holdout execution"):
                 run_pilot(dataset, root / "ledger.jsonl", root / "artifacts", "model", split="holdout")
             with self.assertRaisesRegex(BenchmarkError, "paid inference is disabled"):
