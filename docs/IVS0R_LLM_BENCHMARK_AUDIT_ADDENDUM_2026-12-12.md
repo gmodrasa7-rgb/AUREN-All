@@ -4,9 +4,9 @@ Date: 2026-12-12
 
 ## Independent code-to-policy audit
 
-The current runner's `load_tasks` checks that `provenance_status` equals the literal string `APPROVED`, and validates HTTPS URLs plus hexadecimal revision and SHA-256 formats. It does not require a review-record identifier, reviewer identity, review timestamp, scope, evidence URL, or digest of the review evidence. Consequently, the runner cannot distinguish a genuinely reviewed approval from a self-asserted field. The existing policy document requires human review, but the executable schema does not require evidence that such review occurred.
+The initial implementation/policy mismatch was confirmed and has now been addressed in code: `provenance_review` is mandatory; the runner checks reviewer identifier, review ID, UTC timestamp, APPROVED decision, non-empty scope, HTTPS evidence URL, safe relative evidence path, evidence-file SHA-256, and equality between reviewed and task source-file digests. Negative tests cover missing records, rejection decisions, malformed timestamps, path traversal, digest mismatch and source-digest mismatch.
 
-**Disposition:** implementation/policy mismatch confirmed. Do not interpret the current provenance gate as proof of legal review or trusted reviewer identity. Track remediation in GitHub issue IVS-0R; require a versioned review record and negative tests. A structured record alone remains self-asserted unless signed or bound to a trusted reviewer identity.
+**Residual assurance limit:** these fields and the evidence file are still self-asserted. The runner does not cryptographically authenticate reviewer identity. A signed in-toto/Sigstore attestation with a trusted identity policy is the stronger follow-up; do not describe the current schema as proof of legal review.
 
 ## HRM8K source triage update
 
