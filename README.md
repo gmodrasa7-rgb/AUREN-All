@@ -4,6 +4,8 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 ## Current public implementation
 
+- [AUREN LLM benchmark and learning protocol](docs/AUREN_LLM_BENCHMARK_LEARNING_PROTOCOL_v1.md), [local pilot runner](benchmarks/LLM_PILOT_RUNNER.md), and [IVS-0R dataset provenance gate](docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md): controlled local-only benchmark harness, hash-chained evidence ledger, and fail-closed license/source provenance. The 200-item corpus is still a target specification; zero items are approved and no model inference has run.
+
 - [IVS-0R CGISA Correctness Foundation (2026-12-12)](docs/IVS0R_CGISA_CORRECTNESS_FOUNDATION_2026-12-12.md): records numeric/SSA defects, implementation-diverse oracle limits, benchmark repeatability, schema CI, regression gates and unverified device claims.
 
 - [CGISA reference interpreter](cgisa_reference_runtime.py), [tests](tests/test_cgisa_reference_runtime.py), and [CI workflow](.github/workflows/cgisa-tests.yml): safe, standard-library-only execution of a small scalar/tensor/verification subset; unknown opcodes fail closed. This is a correctness oracle, not optimized native execution.
