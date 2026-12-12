@@ -14,6 +14,11 @@ Status: implementation checks passed; independent human review and model inferen
 
 The failed run is retained as a negative result; it is not overwritten or represented as a success.
 
+Operational recovery record:
+- An intermediate analyzer-file creation omitted the feature-branch parameter and briefly advanced `main` to commit `8905a606647deae0b8dcd7616ffacddb6ace2468`.
+- The commit was immediately removed using a compare-and-swap ref update with expected head `8905a606647deae0b8dcd7616ffacddb6ace2468`, restoring `main` to its prior head `e1a05316140ed520282ac4de7e9cd458cd40b2d5`.
+- Independent ref readback confirmed `main` remains at `e1a05316140ed520282ac4de7e9cd458cd40b2d5`; no analyzer file remains on main.
+
 ## 2. Root cause and correction
 
 Cause: a nondeterministic timing test mixed a semantic assertion (success/failure aggregation) with the host machine's actual scheduler and execution speed.
