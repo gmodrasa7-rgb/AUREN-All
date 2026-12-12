@@ -113,6 +113,23 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         self.assertEqual(run["result"], {"product": 81})
         self.assertEqual(run["source"], "VERIFIED_TEMPLATE")
 
+    def test_typed_integer_template_rejects_overflow(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["arg0", "arg1"], "out": "v0"}],
+            "outputs": ["v0"],
+            "contracts": {
+                "inputs": {
+                    "arg0": {"dtype": "i8", "shape": []},
+                    "arg1": {"dtype": "i8", "shape": []}
+                },
+                "outputs": {"v0": {"dtype": "i8", "shape": []}}
+            }
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("overflow-i8", 1, program, [
+                {"inputs": {"arg0": 127, "arg1": 1}, "expected": {"v0": 128}}
+            ])
+
     def test_template_id_is_immutable(self):
         program = {
             "instructions": [{"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}],
