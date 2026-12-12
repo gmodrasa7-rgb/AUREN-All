@@ -19,6 +19,10 @@ def _write_task_file(path: Path, task: dict, copies: int = 1) -> None:
     import hashlib
     evidence = b"IVS-0R fixture review evidence; not a real dataset approval.\n"
     (path.parent / "review-evidence.txt").write_bytes(evidence)
+    source_bytes = b"synthetic fixture dataset bytes"
+    (path.parent / "source-dataset.bin").write_bytes(source_bytes)
+    task["source_file_path"] = "source-dataset.bin"
+    task["source_file_sha256"] = hashlib.sha256(source_bytes).hexdigest()
     task["provenance_review"] = {
         "schema_version": "1.0.0",
         "review_id": "fixture-review-001",
@@ -159,6 +163,32 @@ class LLMRunnerTests(unittest.TestCase):
             record["provenance_review"]["source_file_sha256"] = "b" * 64
             path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "does not match"):
+                load_tasks(path)
+
+
+    def test_runner_hashes_exact_source_file_bytes_and_rejects_path_escape(self):
+        task = {
+            "task_id": "source-1", "track": "korean", "split": "development",
+            "dataset_version": "fixture-v1", "license": "CC0-1.0",
+            "source_url": "https://example.org/dataset",
+            "source_revision": "0123456789abcdef0123456789abcdef01234567",
+            "source_file_sha256": "a" * 64, "license_url": "https://example.org/license",
+            "provenance_status": "APPROVED", "prompt": "질문", "expected": "답",
+            "grader": "exact_match",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tasks.jsonl"
+            _write_task_file(path, task)
+            load_tasks(path)
+            source = path.parent / "source-dataset.bin"
+            source.write_bytes(source.read_bytes() + b"tampered")
+            with self.assertRaisesRegex(BenchmarkError, "source dataset file SHA-256 mismatch"):
+                load_tasks(path)
+            _write_task_file(path, task)
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["source_file_path"] = "../outside.bin"
+            path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(BenchmarkError, "source_file_path must stay"):
                 load_tasks(path)
 
     def test_local_pilot_records_each_attempt_and_artifact(self):
