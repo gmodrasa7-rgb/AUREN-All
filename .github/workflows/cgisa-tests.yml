@@ -3,9 +3,13 @@ name: CGISA reference tests
 on:
   push:
     paths:
-      - "cgisa_reference_runtime.py"\n      - "cgisa_answer_atlas.py"
+      - "cgisa_reference_runtime.py"
+      - "cgisa_answer_atlas.py"
+      - "cgisa_answer_atlas.py"
       - "specs/**"
-      - "tests/test_cgisa_reference_runtime.py"\n      - "tests/test_cgisa_answer_atlas.py"
+      - "tests/test_cgisa_reference_runtime.py"
+      - "tests/test_cgisa_answer_atlas.py"
+      - "tests/test_cgisa_answer_atlas.py"
       - ".github/workflows/cgisa-tests.yml"
   pull_request:
     paths:
