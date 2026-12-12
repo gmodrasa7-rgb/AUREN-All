@@ -82,8 +82,8 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
         raise CGISAError("unsupported trace schema version")
     for field in ("trace_id", "source_id"):
         value = trace[field]
-        if not isinstance(value, str) or not 16 <= len(value) <= 128:
-            raise CGISAError(f"{field} must be an opaque token of 16..128 characters")
+        if not isinstance(value, str) or not 16 <= len(value) <= 64:
+            raise CGISAError(f"{field} must be an opaque token of 16..64 characters")
         _identifier(value, field)
     operations = trace["operations"]
     if not isinstance(operations, list) or not operations or len(operations) > MAX_OPERATIONS:
@@ -111,7 +111,7 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             raise CGISAError(f"operation {index} has unknown or missing fields")
         op_id = op["op"]
         version = op["version"]
-        if (not isinstance(op_id, str) or not op_id.startswith("cg.")
+        if (not isinstance(op_id, str) or not re.fullmatch(r"cg\\.[a-z0-9_.]+", op_id)
                 or isinstance(version, bool) or not isinstance(version, int) or version < 1):
             raise CGISAError(f"operation {index} has invalid opcode or version")
         if not isinstance(op["inputs"], list) or not isinstance(op["outputs"], list):
@@ -167,6 +167,15 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             next_value += 1
             produced_refs[ref] = value_ref
             normalized_outputs.append({"ref": value_ref, "dtype": dtype, "shape": shape})
+
+        # Safe canonicalization: integer add/mul are commutative under their
+        # declared integer type. Floating-point and unknown operations preserve order.
+        if (op_id in {"cg.scalar.add", "cg.scalar.mul"}
+                and len(normalized_inputs) == 2
+                and normalized_inputs[0]["dtype"] == normalized_inputs[1]["dtype"]
+                and normalized_inputs[0]["dtype"].startswith(("i", "u"))
+                and normalized_inputs[0]["shape"] == normalized_inputs[1]["shape"] == []):
+            normalized_inputs.sort(key=_canonical)
 
         normalized_ops.append({
             "op": op_id, "version": version,
@@ -311,6 +320,8 @@ class ComputationTraceAtlas:
         return result
 
     def candidate_queue(self, limit: int = 100) -> list[dict[str, Any]]:
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+            raise CGISAError("limit must be an integer from 1 to 1000")
         rows = self.db.execute("""
             SELECT pattern_fingerprint,ngram_size,trace_count,
                    independent_sources,status,pattern_json
