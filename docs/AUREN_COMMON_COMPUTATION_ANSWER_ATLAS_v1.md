@@ -357,3 +357,12 @@ OpenTelemetry's GenAI conventions define spans, inference duration, token usage 
 - MLIR Linalg transformations: https://mlir.llvm.org/docs/Dialects/Linalg/
 - Equality saturation / e-graphs (egg, POPL 2021): https://popl21.sigplan.org/details/POPL-2021-research-papers/23/egg-Fast-and-Extensible-Equality-Saturation
 - MLPerf Tiny reproducibility rules: https://github.com/mlcommons/tiny/blob/master/benchmark/MLPerfTiny_Rules.adoc
+
+
+### Candidate-to-template bridge (implemented, deliberately narrow)
+
+The trace miner can now turn a mined candidate into a **proposal**, not an executable template. The initial bridge accepts only straight-line scalar integer `add`, `sub` and `mul` patterns with matching `i8/i16/i32/i64/u8/u16/u32/u64` scalar contracts and no unsupported attributes. It carries explicit input/output register contracts into the proposal.
+
+The answer atlas enforces those integer ranges during known-answer registration and every template execution. Overflow is rejected rather than silently wrapped. A proposal still requires known-answer vectors and independent IVS-0R review before it can be promoted. Floating-point, tensor, mixed-dtype, asynchronous, side-effecting and control-flow patterns remain non-promotable through this bridge.
+
+This restricted bridge is intentionally conservative: it demonstrates the complete observation → normalization → cross-source candidate → typed proposal → known-answer verification path without claiming a general compiler or unsafe semantic equivalence.
