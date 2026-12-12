@@ -29,6 +29,18 @@ One JSON object per line:
   "source_file_sha256": "<64-character SHA-256 of exact source file>",
   "license_url": "https://example.org/license-terms",
   "provenance_status": "APPROVED",
+  "provenance_review": {
+    "schema_version": "1.0.0",
+    "review_id": "review-001",
+    "reviewer_id": "reviewer-account",
+    "reviewed_at": "2026-12-12T00:00:00Z",
+    "decision": "APPROVED",
+    "scope": ["rights", "source-integrity", "split-integrity", "answer-key"],
+    "evidence_url": "https://example.org/review-evidence",
+    "evidence_path": "review-evidence/review-001.md",
+    "evidence_sha256": "<64-character SHA-256 of local evidence file>",
+    "source_file_sha256": "<same as source_file_sha256 above>"
+  },
   "prompt": "What is 6 times 7? Return only the integer.",
   "expected": "42",
   "grader": "exact_match"
