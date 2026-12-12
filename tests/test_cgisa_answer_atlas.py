@@ -2,6 +2,7 @@ import sqlite3
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from cgisa_reference_runtime import CGISAError
@@ -277,15 +278,19 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         self.atlas.register_template("add", 1, program, [
             {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
         ])
-        self.atlas.run_template("add", {"a": 1, "b": 2})
-        with self.assertRaises(CGISAError):
-            self.atlas.run_template("add", {"a": 1})
+        # A deterministic fake monotonic clock tests aggregation semantics,
+        # not the host runner's scheduler or CPU speed.
+        with patch("cgisa_answer_atlas.time.perf_counter",
+                   side_effect=[10.0, 10.001, 20.0, 20.002]):
+            self.atlas.run_template("add", {"a": 1, "b": 2})
+            with self.assertRaises(CGISAError):
+                self.atlas.run_template("add", {"a": 1})
         rank = self.atlas.rank_templates()[0]
         self.assertEqual(rank["uses"], 2)
         self.assertEqual(rank["success_rate"], 0.5)
         self.assertEqual(rank["execution_success_rate"], 0.5)
         self.assertEqual(rank["ranking_metric"], "execution_completed_without_exception")
-        self.assertAlmostEqual(rank["mean_latency_ms"], 1.0)
+        self.assertAlmostEqual(rank["mean_latency_ms"], 1.5)
 
 
 if __name__ == "__main__":
