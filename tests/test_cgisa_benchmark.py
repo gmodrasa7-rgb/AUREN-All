@@ -8,15 +8,25 @@ class CGISABenchmarkTests(unittest.TestCase):
     def test_correctness_gated_interleaved_benchmark(self):
         result = run_benchmark(
             {"baseline": lambda: 6 * 7, "candidate": lambda: 42},
-            42, warmups=2, iterations=10, target_profile="test-cpu"
+            42, warmups=2, iterations=10, sessions=2, target_profile="test-cpu"
         )
         self.assertEqual(result["measurement"], "steady_state_host_call_latency")
         self.assertEqual(result["results"]["baseline"]["correctness"], "PASS")
-        self.assertEqual(result["results"]["candidate"]["samples"], 10)
+        self.assertEqual(result["results"]["candidate"]["samples"], 20)
+        self.assertEqual(result["sessions"], 2)
+        self.assertIn("between_session_cv", result["results"]["candidate"])
         self.assertEqual(
             result["results"]["baseline"]["output_sha256"],
             result["results"]["candidate"]["output_sha256"]
         )
+
+    def test_seeded_random_interleaving_is_reproducible(self):
+        args = {"cases": {"a": lambda: 1, "b": lambda: 1, "c": lambda: 1},
+                "expected": 1, "warmups": 0, "iterations": 10,
+                "sessions": 2, "random_seed": 77}
+        one = run_benchmark(**args)
+        two = run_benchmark(**args)
+        self.assertEqual(one["execution_order_sha256"], two["execution_order_sha256"])
 
     def test_incorrect_case_fails_closed(self):
         with self.assertRaises(CGISAError):
