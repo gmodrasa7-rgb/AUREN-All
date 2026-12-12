@@ -113,6 +113,12 @@ class ComputationAnswerAtlas:
                   opcode_version: int = 1, profile: str = REFERENCE_PROFILE) -> str:
         if opcode not in CACHEABLE_OPS:
             raise CGISAError("opcode is not approved for exact result caching")
+        if not isinstance(args, list):
+            raise CGISAError("cache arguments must be a list")
+        if attrs is not None and not isinstance(attrs, dict):
+            raise CGISAError("cache attributes must be an object")
+        if not isinstance(profile, str) or not profile:
+            raise CGISAError("execution profile must be a non-empty string")
         if isinstance(opcode_version, bool) or not isinstance(opcode_version, int) or opcode_version < 1:
             raise CGISAError("opcode_version must be a positive integer")
         payload = {
@@ -218,7 +224,7 @@ class ComputationAnswerAtlas:
             if not isinstance(ins, dict):
                 raise CGISAError(f"invalid instruction at index {index}")
             if "const" in ins:
-                if set(ins) != {"const", "out"} or not isinstance(ins["out"], str):
+                if set(ins) != {"const", "out"} or not isinstance(ins["out"], str) or not ins["out"]:
                     raise CGISAError(f"invalid constant at index {index}")
                 _json_bytes(ins["const"])
                 continue
@@ -226,8 +232,12 @@ class ComputationAnswerAtlas:
                 raise CGISAError(f"template opcode not allow-listed at index {index}")
             if set(ins) - {"op", "in", "out", "attrs"}:
                 raise CGISAError(f"unknown instruction fields at index {index}")
-            if not isinstance(ins.get("in"), list) or not isinstance(ins.get("out"), str):
+            if (not isinstance(ins.get("in"), list)
+                    or any(not isinstance(name, str) or not name for name in ins["in"])
+                    or not isinstance(ins.get("out"), str) or not ins["out"]):
                 raise CGISAError(f"invalid instruction operands at index {index}")
+            if not isinstance(ins.get("attrs", {}), dict):
+                raise CGISAError(f"instruction attributes must be an object at index {index}")
             _json_bytes(ins.get("attrs", {}))
         outputs = program.get("outputs", [])
         if (not isinstance(outputs, list) or not outputs
