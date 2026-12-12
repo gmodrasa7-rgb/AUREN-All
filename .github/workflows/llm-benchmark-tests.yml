@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - "benchmarks/auren_llm_runner.py"
+      - "benchmarks/auren_llm_analyze.py"
       - "tests/test_auren_llm_runner.py"
+      - "tests/test_auren_llm_analyze.py"
       - ".github/workflows/llm-benchmark-tests.yml"
   pull_request:
     paths:
@@ -25,6 +27,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile runner
-        run: python -m py_compile benchmarks/auren_llm_runner.py
+        run: python -m py_compile benchmarks/auren_llm_runner.py benchmarks/auren_llm_analyze.py
       - name: Run runner tests
-        run: python -m unittest discover -s tests -p "test_auren_llm_runner.py" -v
+        run: python -m unittest discover -s tests -p "test_auren_llm_*.py" -v
