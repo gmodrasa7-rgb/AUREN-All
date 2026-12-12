@@ -35,6 +35,7 @@ The KMMLU dataset README metadata currently maps the Chemical-Engineering valida
 {
   "source_url": "https://...",
   "source_revision": "<immutable 40/64-char hex commit>",
+  "source_file_path": "source-files/original-dataset.csv",
   "source_file_sha256": "<sha256 of exact upstream file>",
   "license": "<declared SPDX identifier or documented terms>",
   "license_url": "https://...",
@@ -83,7 +84,8 @@ No upstream dataset is currently cleared for inclusion in the AUREN 200-item cor
 ## Executable review-record checks (v1.1 implementation)
 
 - `provenance_review` is mandatory even when `provenance_status` says APPROVED.
-- The evidence file must exist beneath the dataset JSONL directory; absolute paths and parent traversal are rejected.
+- The exact source dataset file and review evidence file must both exist beneath the dataset JSONL directory; absolute paths and parent traversal are rejected.
+- The runner computes SHA-256 over the actual source-file bytes and compares it with `source_file_sha256`.
 - The exact evidence bytes must match `evidence_sha256`.
 - `source_file_sha256` inside the review must equal the task's source digest.
 - Decision must be APPROVED; scope must be a non-empty list; timestamp must be timezone-aware UTC and not materially future-dated.
