@@ -24,13 +24,18 @@ One JSON object per line:
   "split": "development",
   "dataset_version": "auren-private-v1",
   "license": "CC0-1.0",
+  "source_url": "https://example.org/immutable-source",
+  "source_revision": "0123456789abcdef0123456789abcdef01234567",
+  "source_file_sha256": "<64-character SHA-256 of exact source file>",
+  "license_url": "https://example.org/license-terms",
+  "provenance_status": "APPROVED",
   "prompt": "What is 6 times 7? Return only the integer.",
   "expected": "42",
   "grader": "exact_match"
 }
 ```
 
-Use unique task IDs. Record the dataset's actual license and version; do not label a dataset CC0 unless that is true. Keep the sealed holdout file separate from development data and do not expose expected answers in prompts.
+Use unique task IDs. Record the dataset's actual license and version; do not label a dataset CC0 unless that is true. The source revision must be an immutable commit hash and the source file digest must match the exact bytes used. APPROVED requires documented human review of dataset rights and split integrity; the runner validates the evidence fields but cannot perform legal review. See [the IVS-0R dataset provenance gate](../docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md). Keep the sealed holdout file separate from development data and do not expose expected answers in prompts.
 
 ## Run with a local Ollama OpenAI-compatible endpoint
 
