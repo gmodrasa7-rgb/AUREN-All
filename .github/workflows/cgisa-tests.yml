@@ -1,0 +1,34 @@
+name: CGISA reference tests
+
+on:
+  push:
+    paths:
+      - "cgisa_reference_runtime.py"
+      - "specs/**"
+      - "tests/test_cgisa_reference_runtime.py"
+      - ".github/workflows/cgisa-tests.yml"
+  pull_request:
+    paths:
+      - "cgisa_reference_runtime.py"
+      - "specs/**"
+      - "tests/test_cgisa_reference_runtime.py"
+      - ".github/workflows/cgisa-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate JSON documents
+        run: |
+          python -m json.tool specs/cgisa-op-v1.schema.json > /dev/null
+          python -m json.tool specs/cgisa-registry-v1.json > /dev/null
+      - name: Run CGISA reference tests
+        run: python -m unittest discover -s tests -p "test_cgisa_reference_runtime.py" -v
