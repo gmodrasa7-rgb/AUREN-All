@@ -459,7 +459,7 @@ class ComputationAnswerAtlas:
         )
 
     def rank_templates(self) -> list[dict[str, Any]]:
-        """Rank verified templates by empirical success first, then reuse and latency."""
+        """Rank vector-checked templates by measured execution completion, reuse and latency."""
         rows = self.db.execute("""
             SELECT t.template_id,t.version,t.test_count,COUNT(r.run_id) AS uses,
                    SUM(r.success) AS successes,
@@ -486,6 +486,8 @@ class ComputationAnswerAtlas:
                 "verification_vectors": row["test_count"], "uses": row["uses"],
                 "successes": row["successes"] or 0,
                 "success_rate": row["success_rate"],
+                "execution_success_rate": row["success_rate"],
+                "ranking_metric": "execution_completed_without_exception",
                 "wilson_lower_95": wilson_lower,
                 "mean_latency_ms": row["mean_latency"],
                 "best_latency_ms": row["best_latency"],
