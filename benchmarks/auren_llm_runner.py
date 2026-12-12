@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import time
@@ -129,14 +130,41 @@ class LocalOpenAICompatible:
         }
 
 
-def append_jsonl(path: Path, record: dict[str, Any]) -> None:
+def verify_ledger(path: str | Path) -> str:
+    """Verify the complete SHA-256 chain and return the last record hash."""
+    ledger = Path(path)
+    previous = "0" * 64
+    if not ledger.exists():
+        return previous
+    for line_no, line in enumerate(ledger.read_bytes().splitlines(), 1):
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise BenchmarkError(f"ledger JSON corruption at line {line_no}") from exc
+        claimed = record.pop("ledger_record_sha256", None)
+        if record.get("ledger_prev_sha256") != previous:
+            raise BenchmarkError(f"ledger chain break at line {line_no}")
+        actual = sha256_bytes(canonical_json(record))
+        if claimed != actual:
+            raise BenchmarkError(f"ledger record hash mismatch at line {line_no}")
+        previous = claimed
+    return previous
+
+
+def append_jsonl(path: Path, record: dict[str, Any]) -> dict[str, Any]:
     path.parent.mkdir(parents=True, exist_ok=True)
-    encoded = canonical_json(record) + b"\n"
-    # One append write per record; fsync makes a completed record durable.
+    sealed = dict(record)
+    sealed["ledger_prev_sha256"] = verify_ledger(path)
+    sealed["ledger_record_sha256"] = sha256_bytes(canonical_json(sealed))
+    encoded = canonical_json(sealed) + b"\\n"
+    # Single-writer append; fsync makes each completed record durable.
     with path.open("ab") as stream:
         stream.write(encoded)
         stream.flush()
         os.fsync(stream.fileno())
+    return sealed
 
 
 def run_pilot(
@@ -157,9 +185,16 @@ def run_pilot(
         raise BenchmarkError("paid inference is disabled; max_cost_usd must be 0")
     if split == "holdout" and not allow_holdout:
         raise BenchmarkError("holdout execution requires --allow-holdout")
-    if repeats < 1 or max_tokens < 1 or timeout_s <= 0:
-        raise BenchmarkError("repeats, max_tokens and timeout must be positive")
+    if (isinstance(repeats, bool) or not isinstance(repeats, int) or repeats < 1
+            or isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens < 1
+            or not math.isfinite(float(timeout_s)) or timeout_s <= 0
+            or not math.isfinite(float(temperature)) or not 0.0 <= temperature <= 2.0):
+        raise BenchmarkError("repeats/max_tokens must be positive integers; timeout must be positive; temperature must be finite in [0,2]")
+    if not isinstance(model, str) or not model.strip():
+        raise BenchmarkError("model must be a non-empty identifier")
     tasks, dataset_sha = load_tasks(dataset, split=split)
+    if not tasks:
+        raise BenchmarkError(f"no tasks found for split: {split}")
     adapter = LocalOpenAICompatible(base_url, model, timeout_s)
     ledger_path, artifact_dir = Path(ledger), Path(artifacts)
     artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -232,12 +267,14 @@ def run_pilot(
                 verdict = grade_exact_match(generated["text"], task["expected"])
                 artifact_name = f"{run_id}.json"
                 artifact_path = artifact_dir / artifact_name
-                artifact_path.write_bytes(canonical_json({
+                artifact_bytes = canonical_json({
                     "response": body,
                     "response_text": generated["text"],
                     "grader": verdict,
-                }))
+                })
+                artifact_path.write_bytes(artifact_bytes)
                 record["raw_output_ref"] = str(artifact_path)
+                record["artifact_sha256"] = sha256_bytes(artifact_bytes)
                 record["result"] = verdict["status"]
             except Exception as exc:  # retain failures as first-class evidence
                 record["failure_class"] = (
@@ -245,8 +282,7 @@ def run_pilot(
                     else type(exc).__name__
                 )
                 record["error_summary"] = str(exc)[:500]
-            append_jsonl(ledger_path, record)
-            records.append(record)
+            records.append(append_jsonl(ledger_path, record))
     return records
 
 
