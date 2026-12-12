@@ -37,6 +37,11 @@ class LLMRunnerTests(unittest.TestCase):
         task = {
             "task_id": "k1", "track": "korean", "split": "development",
             "dataset_version": "test-v1", "license": "CC0-1.0",
+            "source_url": "https://example.org/dataset",
+            "source_revision": "0123456789abcdef0123456789abcdef01234567",
+            "source_file_sha256": "a".repeat(64),
+            "license_url": "https://example.org/license",
+            "provenance_status": "APPROVED",
             "prompt": "질문", "expected": "답", "grader": "exact_match",
         }
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,11 +55,41 @@ class LLMRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(BenchmarkError, "unsupported deterministic grader"):
                 load_tasks(path)
 
+
+    def test_dataset_requires_approved_immutable_provenance(self):
+        task = {
+            "task_id": "p1", "track": "korean", "split": "development",
+            "dataset_version": "fixture-v1", "license": "CC0-1.0",
+            "source_url": "https://example.org/dataset",
+            "source_revision": "0123456789abcdef0123456789abcdef01234567",
+            "source_file_sha256": "a".repeat(64),
+            "license_url": "https://example.org/license",
+            "provenance_status": "APPROVED",
+            "prompt": "질문", "expected": "답", "grader": "exact_match",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tasks.jsonl"
+            task["provenance_status"] = "UNVERIFIED"
+            path.write_text(json.dumps(task, ensure_ascii=False) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(BenchmarkError, "provenance/license"):
+                load_tasks(path)
+            task["provenance_status"] = "APPROVED"
+            task["source_revision"] = "main"
+            path.write_text(json.dumps(task, ensure_ascii=False) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(BenchmarkError, "immutable"):
+                load_tasks(path)
+
     def test_local_pilot_records_each_attempt_and_artifact(self):
         task = {
             "task_id": "math-1", "track": "reasoning_science",
             "split": "development", "dataset_version": "fixture-v1",
-            "license": "CC0-1.0", "prompt": "What is 6 times 7?",
+            "license": "CC0-1.0",
+            "source_url": "https://example.org/dataset",
+            "source_revision": "0123456789abcdef0123456789abcdef01234567",
+            "source_file_sha256": "a".repeat(64),
+            "license_url": "https://example.org/license",
+            "provenance_status": "APPROVED",
+            "prompt": "What is 6 times 7?",
             "expected": "42", "grader": "exact_match",
         }
         fake = {
@@ -99,6 +134,11 @@ class LLMRunnerTests(unittest.TestCase):
         task = {
             "task_id": "hold-1", "track": "korean", "split": "holdout",
             "dataset_version": "test-v1", "license": "CC0-1.0",
+            "source_url": "https://example.org/dataset",
+            "source_revision": "0123456789abcdef0123456789abcdef01234567",
+            "source_file_sha256": "a".repeat(64),
+            "license_url": "https://example.org/license",
+            "provenance_status": "APPROVED",
             "prompt": "질문", "expected": "답", "grader": "exact_match",
         }
         with tempfile.TemporaryDirectory() as tmp:
