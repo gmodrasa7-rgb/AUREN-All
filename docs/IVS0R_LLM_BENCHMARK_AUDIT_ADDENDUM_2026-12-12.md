@@ -20,16 +20,21 @@ Sources:
 
 ## Updated status
 
-- Current CI at commit `8ab5ea3584921aa3585086410d0a174c72b444fe`: success (run `48926614479`).
-- Existing tests verify the approval string and immutable-looking hash formats, but not the existence or authenticity of a review record.
+- Earlier baseline CI at `8ab5ea3584921aa3585086410d0a174c72b444fe`: success (run `48926614479`).
+- Provenance implementation commit: `c599d3e74cc086d021e840652a3649d5252e8b6a`.
+- Exact source-byte verification commit: `3cedc5beafb2eca91a5b3134c87a5b27c6882d38`.
+- Test fixtures and regression coverage commit: `eecc0de8973e3b62456be4c7f44d08e0294a902c`.
+- CI run `48932690221` failed because it tested the runner commit before the follow-up test fixture commit had landed; the error was missing `source_file_path` in the old fixture. This was a sequencing failure, not a runner regression. The subsequent code+test snapshot passed CI run `48932701128` (compile and all runner/analyzer tests).
+- Latest documentation-only commits: `07e4015208ca7f16adccb000f7fe583ae2f09360` and `0410f0ffcc061d4d913994a243a12fe883b2ef47`.
 - HRM8K is a candidate only; no task has been approved, downloaded, or run.
+- Runner now verifies the exact local source file bytes against `source_file_sha256` and separately verifies review evidence bytes against `evidence_sha256`; both paths are constrained to the dataset directory.
+- Review identity and decision remain self-asserted; no Sigstore/in-toto signature verification is implemented.
 - No model inference, GPU benchmark, paid API use, or promotion to AUREN memory/CGISA occurred.
 - PR #6 remains unmerged; no merge performed.
 
-## Next acceptance gates
+## Remaining gates
 
-1. Add versioned review-record fields and validation to the runner.
-2. Add negative and positive tests; preserve all failures.
-3. Re-run CI and verify the exact commit/run relationship.
-4. Audit HRM8K and other candidate datasets at component/subset level.
-5. Only create a pilot corpus after rights, split integrity and answer-key review are complete.
+1. Add trusted signature verification for reviewer identity (Sigstore/in-toto or an equivalent independently verifiable trust policy).
+2. Audit HRM8K and other candidate datasets at component/subset level, including upstream licensing, exact source bytes, split integrity and answer keys.
+3. Only create a pilot corpus after rights, split integrity and answer-key review are complete.
+4. Execute local inference only after the corpus and runtime are ready; preserve all failures and do not promote model-derived procedures without independent holdout verification.
