@@ -13,8 +13,8 @@ def make_trace(trace_id, source_id, prefix="x"):
             {
                 "op": "cg.scalar.mul", "version": 1,
                 "inputs": [
-                    {"ref": prefix + "a", "dtype": "i32", "shape": []},
-                    {"ref": prefix + "b", "dtype": "i32", "shape": []}
+                    {"ref": "arg0", "dtype": "i32", "shape": []},
+                    {"ref": "arg1", "dtype": "i32", "shape": []}
                 ],
                 "outputs": [{"ref": prefix + "product", "dtype": "i32", "shape": []}],
                 "attrs": {}
@@ -23,7 +23,7 @@ def make_trace(trace_id, source_id, prefix="x"):
                 "op": "cg.scalar.add", "version": 1,
                 "inputs": [
                     {"ref": prefix + "product", "dtype": "i32", "shape": []},
-                    {"ref": prefix + "c", "dtype": "i32", "shape": []}
+                    {"ref": "arg2", "dtype": "i32", "shape": []}
                 ],
                 "outputs": [{"ref": prefix + "sum", "dtype": "i32", "shape": []}],
                 "attrs": {}
