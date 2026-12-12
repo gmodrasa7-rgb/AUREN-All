@@ -1,6 +1,7 @@
 import unittest
 
 from cgisa_reference_runtime import CGISAError
+from cgisa_answer_atlas import ComputationAnswerAtlas
 from cgisa_trace_atlas import ComputationTraceAtlas, normalize_trace
 
 
@@ -98,6 +99,26 @@ class ComputationTraceAtlasTests(unittest.TestCase):
         self.assertTrue(patterns)
         self.assertTrue(all(item["independent_sources"] == 2 for item in patterns))
         self.assertTrue(all(item["status"] == "candidate" for item in patterns))
+
+    def test_candidate_becomes_typed_template_only_after_known_answers(self):
+        self.atlas.ingest(make_trace("trace-id-00000001", "source-id-00000001"))
+        self.atlas.ingest(make_trace("trace-id-00000002", "source-id-00000002", "other"))
+        patterns = self.atlas.mine_ngrams(min_sources=2, max_n=2)
+        proposal = self.atlas.candidate_program(patterns[0]["pattern_fingerprint"])
+        self.assertEqual(proposal["status"], "PROPOSED_TEMPLATE_NOT_VERIFIED")
+        program = proposal["program"]
+        runtime = ComputationAnswerAtlas()
+        try:
+            promoted = runtime.register_template("trace-template-v1", 1, program, [
+                {"inputs": {"arg0": 2, "arg1": 3, "arg2": 4}, "expected": {"v1": 10}}
+            ])
+            self.assertEqual(promoted["status"], "TEMPLATE_VERIFIED")
+            result = runtime.run_template("trace-template-v1", {
+                "arg0": 5, "arg1": 6, "arg2": 7
+            })
+            self.assertEqual(result["result"], {"v1": 37})
+        finally:
+            runtime.close()
 
     def test_multiple_traces_from_one_source_are_not_independent(self):
         self.atlas.ingest(make_trace("trace-id-00000001", "source-id-00000001"))
