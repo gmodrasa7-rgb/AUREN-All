@@ -297,7 +297,7 @@ The repository now includes a small, standard-library-only SQLite reference impl
 - Registration requires at least one known-answer vector; every supplied vector must pass before the template is stored.
 - Template content is SHA-256 checked before execution.
 - Template IDs are immutable: changed program bytes or versions require a new ID, preserving historical identity.
-- Runtime observations record success and latency separately. Ranking exposes recurrence, success rate and latency as separate fields; it does not equate popularity with correctness.
+- Runtime observations record success and latency separately. Ranking exposes recurrence, success rate, 95% Wilson lower bound and latency as separate fields. The lower bound reduces over-ranking of templates with perfect but tiny samples; popularity is not treated as correctness. The Wilson method is a finite-sample binomial interval, not a guarantee about future distribution shift. Reference: Brown, Cai & DasGupta, “Interval Estimation for a Binomial Proportion” (2001): https://pmc.ncbi.nlm.nih.gov/articles/PMC2706447/.
 
 ### C. Explicit non-goals and limits
 
@@ -310,4 +310,4 @@ The repository now includes a small, standard-library-only SQLite reference impl
 
 ### D. Current acceptance tests
 
-The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, known-answer template promotion, unsafe-opcode rejection, immutable template IDs and usage/latency reporting. These are software regression tests, not device benchmarks or proof of production security.
+The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, corruption detection/removal, finite tolerance and TTL checks, JSON-only template inputs, known-answer template promotion, unsafe-opcode rejection, immutable template IDs, and uncertainty-aware usage/success/latency ranking. These are software regression tests, not device benchmarks or proof of production security.
