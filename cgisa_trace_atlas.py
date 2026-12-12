@@ -1,0 +1,263 @@
+"""Privacy-minimized computation trace atlas for AUREN-CGISA.
+
+Accepts structural operation traces only. Tensor values, prompts, outputs,
+file paths, provider names and arbitrary free text are intentionally excluded.
+Trace observations create candidates; they never auto-promote executable code.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+import time
+from collections import defaultdict
+from typing import Any
+
+from cgisa_reference_runtime import CGISAError
+
+TRACE_SCHEMA_VERSION = 1
+ALLOWED_ATTRS = {
+    "axis", "axes", "dtype", "input_dtype", "output_dtype",
+    "accumulator_dtype", "layout", "transpose_a", "transpose_b",
+    "keepdims", "normalized_shape", "epsilon", "quantization",
+    "rounding", "determinism", "shape", "strides",
+}
+MAX_OPERATIONS = 4096
+MAX_TRACE_BYTES = 2_000_000
+
+
+def _canonical(value: Any) -> bytes:
+    try:
+        return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError) as exc:
+        raise CGISAError(f"trace is not strict JSON: {exc}") from exc
+
+
+def _digest(value: Any) -> str:
+    return hashlib.sha256(_canonical(value)).hexdigest()
+
+
+def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
+    """Validate and normalize an opaque structural trace; never accepts tensor values."""
+    if not isinstance(trace, dict) or set(trace) != {
+        "schema_version", "trace_id", "source_id", "operations"
+    }:
+        raise CGISAError("trace must contain only schema_version, trace_id, source_id, operations")
+    if trace["schema_version"] != TRACE_SCHEMA_VERSION:
+        raise CGISAError("unsupported trace schema version")
+    for field in ("trace_id", "source_id"):
+        value = trace[field]
+        if not isinstance(value, str) or not 16 <= len(value) <= 128:
+            raise CGISAError(f"{field} must be an opaque token of 16..128 characters")
+        if any(ch.isspace() for ch in value):
+            raise CGISAError(f"{field} must not contain whitespace")
+    operations = trace["operations"]
+    if not isinstance(operations, list) or not operations or len(operations) > MAX_OPERATIONS:
+        raise CGISAError("operations must be a non-empty bounded list")
+
+    external_refs: dict[str, str] = {}
+    produced_refs: dict[str, str] = {}
+    normalized_ops = []
+    next_value = 0
+    for index, op in enumerate(operations):
+        if not isinstance(op, dict) or set(op) != {
+            "op", "version", "inputs", "outputs", "attrs"
+        }:
+            raise CGISAError(f"operation {index} has unknown or missing fields")
+        op_id = op["op"]
+        version = op["version"]
+        if (not isinstance(op_id, str) or not op_id.startswith("cg.")
+                or isinstance(version, bool) or not isinstance(version, int) or version < 1):
+            raise CGISAError(f"operation {index} has invalid opcode or version")
+        if not isinstance(op["inputs"], list) or not isinstance(op["outputs"], list):
+            raise CGISAError(f"operation {index} inputs/outputs must be lists")
+        if not isinstance(op["attrs"], dict) or set(op["attrs"]) - ALLOWED_ATTRS:
+            raise CGISAError(f"operation {index} contains unapproved attributes")
+        _canonical(op["attrs"])
+
+        normalized_inputs = []
+        for operand in op["inputs"]:
+            if not isinstance(operand, dict) or set(operand) != {"ref", "dtype", "shape"}:
+                raise CGISAError(f"operation {index} input must contain ref, dtype, shape only")
+            ref, dtype, shape = operand["ref"], operand["dtype"], operand["shape"]
+            if not isinstance(ref, str) or not ref or not isinstance(dtype, str) or not dtype:
+                raise CGISAError(f"operation {index} input has invalid ref/dtype")
+            if not isinstance(shape, list) or any(
+                isinstance(dim, bool) or not isinstance(dim, (int, str)) for dim in shape
+            ):
+                raise CGISAError(f"operation {index} input shape is invalid")
+            if ref in produced_refs:
+                value_ref = produced_refs[ref]
+            else:
+                if ref not in external_refs:
+                    external_refs[ref] = f"arg{len(external_refs)}"
+                value_ref = external_refs[ref]
+            normalized_inputs.append({"ref": value_ref, "dtype": dtype, "shape": shape})
+
+        normalized_outputs = []
+        for operand in op["outputs"]:
+            if not isinstance(operand, dict) or set(operand) != {"ref", "dtype", "shape"}:
+                raise CGISAError(f"operation {index} output must contain ref, dtype, shape only")
+            ref, dtype, shape = operand["ref"], operand["dtype"], operand["shape"]
+            if not isinstance(ref, str) or not ref or ref in produced_refs:
+                raise CGISAError(f"operation {index} output ref is invalid or duplicated")
+            if not isinstance(dtype, str) or not dtype or not isinstance(shape, list):
+                raise CGISAError(f"operation {index} output dtype/shape is invalid")
+            if any(isinstance(dim, bool) or not isinstance(dim, (int, str)) for dim in shape):
+                raise CGISAError(f"operation {index} output shape is invalid")
+            value_ref = f"v{next_value}"
+            next_value += 1
+            produced_refs[ref] = value_ref
+            normalized_outputs.append({"ref": value_ref, "dtype": dtype, "shape": shape})
+
+        normalized_ops.append({
+            "op": op_id, "version": version,
+            "inputs": normalized_inputs, "outputs": normalized_outputs,
+            "attrs": op["attrs"],
+        })
+    normalized = {
+        "schema_version": TRACE_SCHEMA_VERSION,
+        "operations": normalized_ops,
+    }
+    if len(_canonical(normalized)) > MAX_TRACE_BYTES:
+        raise CGISAError("normalized trace exceeds size limit")
+    return normalized
+
+
+class ComputationTraceAtlas:
+    """SQLite store for privacy-minimized trace observations and candidate mining."""
+
+    def __init__(self, path: str = ":memory:") -> None:
+        self.db = sqlite3.connect(path, timeout=10.0)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.execute("PRAGMA busy_timeout=10000")
+        if path != ":memory:":
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=FULL")
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS traces(
+            trace_id TEXT PRIMARY KEY, source_id TEXT NOT NULL,
+            trace_fingerprint TEXT NOT NULL, op_count INTEGER NOT NULL,
+            ingested_at REAL NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS observed_ops(
+            trace_id TEXT NOT NULL REFERENCES traces(trace_id) ON DELETE CASCADE,
+            position INTEGER NOT NULL, op TEXT NOT NULL, version INTEGER NOT NULL,
+            op_fingerprint TEXT NOT NULL, op_json TEXT NOT NULL,
+            PRIMARY KEY(trace_id, position)
+        );
+        CREATE INDEX IF NOT EXISTS idx_observed_ops ON observed_ops(op,version);
+        CREATE TABLE IF NOT EXISTS pattern_candidates(
+            pattern_fingerprint TEXT PRIMARY KEY, ngram_size INTEGER NOT NULL,
+            pattern_json TEXT NOT NULL, trace_count INTEGER NOT NULL,
+            independent_sources INTEGER NOT NULL, status TEXT NOT NULL
+                CHECK(status IN ('candidate','rejected','promoted')),
+            updated_at REAL NOT NULL
+        );
+        """)
+        self.db.commit()
+
+    def close(self) -> None:
+        self.db.close()
+
+    def ingest(self, trace: dict[str, Any]) -> dict[str, Any]:
+        normalized = normalize_trace(trace)
+        trace_id, source_id = trace["trace_id"], trace["source_id"]
+        trace_fp = _digest(normalized)
+        now = time.time()
+        try:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute(
+                "INSERT INTO traces VALUES(?,?,?,?,?)",
+                (trace_id, source_id, trace_fp, len(normalized["operations"]), now))
+            for position, op in enumerate(normalized["operations"]):
+                self.db.execute(
+                    "INSERT INTO observed_ops VALUES(?,?,?,?,?,?)",
+                    (trace_id, position, op["op"], op["version"],
+                     _digest(op), _canonical(op).decode("utf-8")))
+            self.db.commit()
+        except sqlite3.IntegrityError as exc:
+            self.db.rollback()
+            if "traces.trace_id" in str(exc):
+                raise CGISAError("duplicate trace_id; duplicate observation rejected") from exc
+            raise
+        return {"status": "OBSERVED_NOT_VERIFIED", "trace_fingerprint": trace_fp,
+                "operation_count": len(normalized["operations"])}
+
+    def top_operations(self, limit: int = 50) -> list[dict[str, Any]]:
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+            raise CGISAError("limit must be an integer from 1 to 1000")
+        rows = self.db.execute("""
+            SELECT o.op,o.version,COUNT(*) AS occurrences,
+                   COUNT(DISTINCT t.trace_id) AS traces,
+                   COUNT(DISTINCT t.source_id) AS independent_sources
+            FROM observed_ops o JOIN traces t USING(trace_id)
+            GROUP BY o.op,o.version
+            ORDER BY independent_sources DESC,traces DESC,occurrences DESC,o.op
+            LIMIT ?
+        """, (limit,)).fetchall()
+        return [dict(row) for row in rows]
+
+    def mine_ngrams(self, min_sources: int = 2, max_n: int = 4) -> list[dict[str, Any]]:
+        if (isinstance(min_sources, bool) or not isinstance(min_sources, int)
+                or min_sources < 2 or isinstance(max_n, bool)
+                or not isinstance(max_n, int) or not 2 <= max_n <= 8):
+            raise CGISAError("min_sources >= 2 and max_n in 2..8 are required")
+        rows = self.db.execute("""
+            SELECT t.trace_id,t.source_id,o.position,o.op_json
+            FROM traces t JOIN observed_ops o USING(trace_id)
+            ORDER BY t.trace_id,o.position
+        """).fetchall()
+        traces: dict[str, dict[str, Any]] = defaultdict(lambda: {"source": "", "ops": []})
+        for row in rows:
+            traces[row["trace_id"]]["source"] = row["source_id"]
+            traces[row["trace_id"]]["ops"].append(json.loads(row["op_json"]))
+        candidates: dict[str, dict[str, Any]] = {}
+        for item in traces.values():
+            ops = item["ops"]
+            for n in range(2, min(max_n, len(ops)) + 1):
+                for start in range(len(ops) - n + 1):
+                    pattern = ops[start:start+n]
+                    fp = _digest(pattern)
+                    entry = candidates.setdefault(fp, {
+                        "pattern": pattern, "traces": set(), "sources": set(), "n": n
+                    })
+                    entry["traces"].add(_digest({"trace": item["source"], "ops": ops}))
+                    entry["sources"].add(item["source"])
+        result = []
+        now = time.time()
+        for fp, item in candidates.items():
+            if len(item["sources"]) < min_sources:
+                continue
+            pattern_json = _canonical(item["pattern"]).decode("utf-8")
+            self.db.execute("""
+                INSERT INTO pattern_candidates VALUES(?,?,?,?,?,'candidate',?)
+                ON CONFLICT(pattern_fingerprint) DO UPDATE SET
+                    trace_count=excluded.trace_count,
+                    independent_sources=excluded.independent_sources,
+                    updated_at=excluded.updated_at
+                WHERE pattern_candidates.status='candidate'
+            """, (fp, item["n"], pattern_json, len(item["traces"]),
+                  len(item["sources"]), now))
+            result.append({
+                "pattern_fingerprint": fp, "ngram_size": item["n"],
+                "trace_count": len(item["traces"]),
+                "independent_sources": len(item["sources"]),
+                "status": "candidate",
+            })
+        self.db.commit()
+        result.sort(key=lambda x: (-x["independent_sources"], -x["trace_count"],
+                                   -x["ngram_size"], x["pattern_fingerprint"]))
+        return result
+
+    def candidate_queue(self, limit: int = 100) -> list[dict[str, Any]]:
+        rows = self.db.execute("""
+            SELECT pattern_fingerprint,ngram_size,trace_count,
+                   independent_sources,status,pattern_json
+            FROM pattern_candidates WHERE status='candidate'
+            ORDER BY independent_sources DESC,trace_count DESC,ngram_size DESC
+            LIMIT ?
+        """, (limit,)).fetchall()
+        return [dict(row) for row in rows]
