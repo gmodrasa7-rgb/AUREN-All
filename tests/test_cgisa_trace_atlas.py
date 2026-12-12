@@ -149,6 +149,12 @@ class ComputationTraceAtlasTests(unittest.TestCase):
         with self.assertRaises(CGISAError):
             normalize_trace(trace)
 
+    def test_negative_dimension_below_dynamic_sentinel_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["inputs"][0]["shape"] = [-2]
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
     def test_unbounded_or_invalid_limits_rejected(self):
         with self.assertRaises(CGISAError):
             self.atlas.top_operations(limit=True)
