@@ -111,7 +111,7 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             raise CGISAError(f"operation {index} has unknown or missing fields")
         op_id = op["op"]
         version = op["version"]
-        if (not isinstance(op_id, str) or not re.fullmatch(r"cg\\.[a-z0-9_.]+", op_id)
+        if (not isinstance(op_id, str) or not re.fullmatch(r"cg\.[a-z0-9_.]+", op_id)
                 or isinstance(version, bool) or not isinstance(version, int) or version < 1):
             raise CGISAError(f"operation {index} has invalid opcode or version")
         if not isinstance(op["inputs"], list) or not isinstance(op["outputs"], list):
