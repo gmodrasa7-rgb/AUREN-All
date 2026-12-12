@@ -89,6 +89,25 @@ class ComputationTraceAtlasTests(unittest.TestCase):
         self.atlas.ingest(make_trace("trace-id-00000002", "source-id-00000001", "other"))
         self.assertEqual(self.atlas.mine_ngrams(min_sources=2), [])
 
+    def test_forward_ssa_reference_is_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["inputs"][0]["ref"] = "later_output"
+        trace["operations"][1]["outputs"][0]["ref"] = "later_output"
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
+    def test_free_form_attribute_string_is_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["attrs"]["layout"] = "private user content"
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
+    def test_non_finite_attribute_is_rejected(self):
+        trace = make_trace("trace-id-00000001", "source-id-00000001")
+        trace["operations"][0]["attrs"]["epsilon"] = float("inf")
+        with self.assertRaises(CGISAError):
+            normalize_trace(trace)
+
     def test_unbounded_or_invalid_limits_rejected(self):
         with self.assertRaises(CGISAError):
             self.atlas.top_operations(limit=True)
