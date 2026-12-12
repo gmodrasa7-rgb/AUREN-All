@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import sqlite3
 import time
@@ -49,7 +50,7 @@ def _safe_attr(value: Any, field: str = "attribute") -> None:
     if isinstance(value, bool) or value is None:
         return
     if isinstance(value, (int, float)):
-        if isinstance(value, float) and not __import__("math").isfinite(value):
+        if isinstance(value, float) and not math.isfinite(value):
             raise CGISAError(f"{field} must be finite")
         return
     if isinstance(value, str):
