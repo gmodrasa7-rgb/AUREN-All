@@ -59,7 +59,7 @@
 - Unit tests: 63 run, 5 errors. All five failures came from an over-strict input-contract condition that incorrectly required optional dtype contracts for ordinary templates.
 - Corrective change: make input dtype contracts optional unless explicitly declared; add a regression test for templates without optional contracts.
 - Additional hardening after that run: template registration is now labeled `TEMPLATE_VECTOR_CHECKED`, not `TEMPLATE_VERIFIED`; caller-supplied success/latency records are rejected; `run_template()` records its own measured successes/failures; legacy run rows migrate as `LEGACY_UNVERIFIED` and are excluded from ranking.
-- The corrective branch head has advanced to `fdeeb5eb092ddbbc7fdc84d7d9d40878187737c1` after the failed run. The latest head has not yet produced a confirmed workflow result; the earlier failure remains part of the evidence record.
+- The corrective branch head has advanced beyond the failed run. The latest head has not yet produced a confirmed workflow result; the earlier failure remains part of the evidence record.
 - A local `git clone` attempt could not resolve `github.com` from the execution container, so no local test result is claimed.
 
 ## Independent verification limits
