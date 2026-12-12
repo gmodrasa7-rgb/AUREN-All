@@ -272,3 +272,42 @@ For each task:
 - compare the common path, best path and baseline model outputs on held-out inputs.
 
 Only after this experiment should AUREN build a production process-atlas runtime. No actual cross-model frequency ranking is available until such traces have been collected.
+
+
+## 14. Implemented reference slice: verified computation answer atlas
+
+The repository now includes a small, standard-library-only SQLite reference implementation in `cgisa_answer_atlas.py`. It separates two kinds of reuse:
+
+### A. Exact result cache
+
+- Cache key binds canonical JSON inputs, opcode ID/version, attributes, atlas schema and execution profile.
+- Only an explicit allow-list of pure deterministic reference operations is eligible; verification, recovery, I/O, stochastic and unknown operations are excluded.
+- A result is stored only after it matches a separately supplied reference value under explicit absolute/relative tolerances.
+- Each entry stores a reference identifier, verification-method label, SHA-256 of the serialized result, creation time and optional TTL.
+- Cache reads re-hash the result; corrupted entries are deleted and raise an error.
+- Opcode/version invalidation is supported. Version/profile changes naturally produce different keys.
+- No TTL is used by default for pure operations; callers can set one when the surrounding data or policy can become stale.
+
+**Important evidence boundary:** `reference_id` and `verification_method` are provenance fields supplied by the caller. The library cannot prove that a reference was genuinely independent. IVS-0R must validate the reference source and independence claim before treating the cache entry as externally certified.
+
+### B. Verified process templates
+
+- A template is a parameterized, straight-line CGISA program, not a stored final answer.
+- It is restricted to an allow-list of safe reference opcodes and JSON constants; no Python evaluation, arbitrary source, native code or plugin execution is accepted.
+- Registration requires at least one known-answer vector; every supplied vector must pass before the template is stored.
+- Template content is SHA-256 checked before execution.
+- Template IDs are immutable: changed program bytes or versions require a new ID, preserving historical identity.
+- Runtime observations record success and latency separately. Ranking exposes recurrence, success rate and latency as separate fields; it does not equate popularity with correctness.
+
+### C. Explicit non-goals and limits
+
+- This is a reference implementation, not yet an AUREN-9 integration, mobile background service, distributed synchronization service, MLIR compiler, ARM64 native backend or GPU/NPU runtime.
+- The initial template interpreter is straight-line and does not yet implement branch/loop control-flow templates.
+- The reference runtime's current numeric operations and verifier are intentionally narrow. Floating-point tolerance handling for nested structured outputs, NaN/Inf policies, dtype/shape contracts and formal proofs need further work.
+- A caller-provided reference value is not itself proof of independent verification. Evidence provenance and reviewer separation remain IVS-0R responsibilities.
+- A cache hit is correct only within the full key scope. Any omitted semantic input, unit, locale, model/runtime version, external state or backend behavior can cause an unsound hit; such operations must not be cached until those inputs are represented.
+- No latency improvement is claimed until repeatable benchmarks compare cold execution, warm cache hits and template execution at equal correctness.
+
+### D. Current acceptance tests
+
+The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, known-answer template promotion, unsafe-opcode rejection, immutable template IDs and usage/latency reporting. These are software regression tests, not device benchmarks or proof of production security.
