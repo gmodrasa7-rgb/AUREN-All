@@ -146,6 +146,27 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
                 {"inputs": {"arg0": 127, "arg1": 1}, "expected": {"v0": 128}}
             ])
 
+    def test_template_rejects_duplicate_and_undefined_ssa_outputs(self):
+        duplicate = {
+            "instructions": [
+                {"const": 1, "out": "x"},
+                {"const": 2, "out": "x"}
+            ],
+            "outputs": ["x"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("duplicate-ssa", 1, duplicate, [
+                {"inputs": {}, "expected": {"x": 2}}
+            ])
+        undefined = {
+            "instructions": [{"const": 1, "out": "x"}],
+            "outputs": ["missing"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("undefined-output", 1, undefined, [
+                {"inputs": {}, "expected": {"missing": 1}}
+            ])
+
     def test_template_id_is_immutable(self):
         program = {
             "instructions": [{"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}],
