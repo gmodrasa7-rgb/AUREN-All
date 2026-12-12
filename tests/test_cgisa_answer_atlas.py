@@ -25,6 +25,11 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         second = self.atlas.compute("cg.scalar.mul", args)
         self.assertEqual(second, {"result": 408, "source": "EXACT_CACHE"})
 
+    def test_cache_requires_verification_provenance(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5,
+                                  reference_id="", verification_method="independent check")
+
     def test_cache_key_includes_opcode_version_attrs_and_profile(self):
         base = self.atlas.cache_key("cg.scalar.mul", [2, 3])
         self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], opcode_version=2))
@@ -70,6 +75,22 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         run = self.atlas.run_template("multiply-v1", {"a": 9, "b": 9})
         self.assertEqual(run["result"], {"product": 81})
         self.assertEqual(run["source"], "VERIFIED_TEMPLATE")
+
+    def test_template_id_is_immutable(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}],
+            "outputs": ["product"]
+        }
+        vectors = [{"inputs": {"a": 2, "b": 3}, "expected": {"product": 6}}]
+        self.atlas.register_template("immutable-v1", 1, program, vectors)
+        changed = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "product"}],
+            "outputs": ["product"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("immutable-v1", 1, changed, [
+                {"inputs": {"a": 2, "b": 3}, "expected": {"product": 5}}
+            ])
 
     def test_template_failed_vector_or_unsafe_opcode_rejected(self):
         program = {
