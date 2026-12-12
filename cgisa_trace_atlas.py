@@ -46,6 +46,12 @@ def _identifier(value: Any, field: str) -> str:
     return value
 
 
+def _opaque_token(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{15,63}", value):
+        raise CGISAError(f"{field} must be a 16..64 character opaque token")
+    return value
+
+
 def _safe_attr(value: Any, field: str = "attribute") -> None:
     if isinstance(value, bool) or value is None:
         return
@@ -82,9 +88,7 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
         raise CGISAError("unsupported trace schema version")
     for field in ("trace_id", "source_id"):
         value = trace[field]
-        if not isinstance(value, str) or not 16 <= len(value) <= 64:
-            raise CGISAError(f"{field} must be an opaque token of 16..64 characters")
-        _identifier(value, field)
+        _opaque_token(value, field)
     operations = trace["operations"]
     if not isinstance(operations, list) or not operations or len(operations) > MAX_OPERATIONS:
         raise CGISAError("operations must be a non-empty bounded list")
