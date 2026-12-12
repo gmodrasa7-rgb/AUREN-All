@@ -5,17 +5,17 @@ on:
     paths:
       - "cgisa_reference_runtime.py"
       - "cgisa_answer_atlas.py"
-      - "cgisa_answer_atlas.py"
       - "specs/**"
       - "tests/test_cgisa_reference_runtime.py"
-      - "tests/test_cgisa_answer_atlas.py"
       - "tests/test_cgisa_answer_atlas.py"
       - ".github/workflows/cgisa-tests.yml"
   pull_request:
     paths:
       - "cgisa_reference_runtime.py"
+      - "cgisa_answer_atlas.py"
       - "specs/**"
       - "tests/test_cgisa_reference_runtime.py"
+      - "tests/test_cgisa_answer_atlas.py"
       - ".github/workflows/cgisa-tests.yml"
   workflow_dispatch:
 
@@ -34,5 +34,5 @@ jobs:
         run: |
           python -m json.tool specs/cgisa-op-v1.schema.json > /dev/null
           python -m json.tool specs/cgisa-registry-v1.json > /dev/null
-      - name: Run CGISA reference tests
+      - name: Run CGISA reference and atlas tests
         run: python -m unittest discover -s tests -p "test_cgisa*.py" -v
