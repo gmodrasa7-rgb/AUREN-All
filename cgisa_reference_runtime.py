@@ -113,7 +113,8 @@ def verify_compare(candidate: Any, reference: Any, *,
 
 def execute_instruction(opcode: str, args: Iterable[Any], attrs: dict[str, Any] | None = None) -> Any:
     values = list(args)
-    attrs = attrs or {}
+    if attrs is None:
+        attrs = {}
     if not isinstance(attrs, dict):
         raise CGISAError("instruction attributes must be an object")
     arity = {"cg.scalar.add": 2, "cg.scalar.sub": 2, "cg.scalar.mul": 2,
