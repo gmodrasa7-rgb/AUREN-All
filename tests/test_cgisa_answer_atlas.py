@@ -1,0 +1,113 @@
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+from cgisa_reference_runtime import CGISAError
+from cgisa_answer_atlas import ComputationAnswerAtlas
+
+
+class ComputationAnswerAtlasTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.atlas = ComputationAnswerAtlas(Path(self.tmp.name) / "atlas.sqlite3")
+
+    def tearDown(self):
+        self.atlas.close()
+        self.tmp.cleanup()
+
+    def test_verified_exact_cache_hit(self):
+        args = [17, 24]
+        first = self.atlas.compute("cg.scalar.mul", args)
+        self.assertEqual(first, {"result": 408, "source": "REFERENCE_EXECUTION"})
+        stored = self.atlas.put_result("cg.scalar.mul", args, 408, 408)
+        self.assertEqual(stored["status"], "STORED_VERIFIED")
+        second = self.atlas.compute("cg.scalar.mul", args)
+        self.assertEqual(second, {"result": 408, "source": "EXACT_CACHE"})
+
+    def test_cache_key_includes_opcode_version_attrs_and_profile(self):
+        base = self.atlas.cache_key("cg.scalar.mul", [2, 3])
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], opcode_version=2))
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], {"mode": "strict"}))
+        self.assertNotEqual(base, self.atlas.cache_key("cg.scalar.mul", [2, 3], profile="arm64-v1"))
+
+    def test_independent_reference_failure_refuses_cache(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.scalar.mul", [6, 7], 41, 42)
+        self.assertIsNone(self.atlas.get_result("cg.scalar.mul", [6, 7]))
+
+    def test_unknown_or_non_cacheable_opcode_rejected(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.put_result("cg.verify.compare", [1, 1], {"status": "PASS"},
+                                  {"status": "PASS"})
+        with self.assertRaises(CGISAError):
+            self.atlas.compute("cg.native.execute", [])
+
+    def test_ttl_expiration(self):
+        self.atlas.put_result("cg.scalar.add", [2, 3], 5, 5, ttl_seconds=0.01)
+        time.sleep(0.02)
+        self.assertIsNone(self.atlas.get_result("cg.scalar.add", [2, 3]))
+
+    def test_invalidate_by_opcode(self):
+        self.atlas.put_result("cg.scalar.add", [1, 2], 3, 3)
+        self.atlas.put_result("cg.scalar.mul", [2, 3], 6, 6)
+        self.assertEqual(self.atlas.invalidate(opcode="cg.scalar.add"), 1)
+        self.assertIsNone(self.atlas.get_result("cg.scalar.add", [1, 2]))
+        self.assertEqual(self.atlas.get_result("cg.scalar.mul", [2, 3]), 6)
+
+    def test_template_requires_passing_known_answer_vectors(self):
+        program = {
+            "instructions": [
+                {"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}
+            ],
+            "outputs": ["product"]
+        }
+        result = self.atlas.register_template("multiply-v1", 1, program, [
+            {"inputs": {"a": 7, "b": 6}, "expected": {"product": 42}},
+            {"inputs": {"a": 17, "b": 24}, "expected": {"product": 408}},
+        ])
+        self.assertEqual(result["status"], "TEMPLATE_VERIFIED")
+        run = self.atlas.run_template("multiply-v1", {"a": 9, "b": 9})
+        self.assertEqual(run["result"], {"product": 81})
+        self.assertEqual(run["source"], "VERIFIED_TEMPLATE")
+
+    def test_template_failed_vector_or_unsafe_opcode_rejected(self):
+        program = {
+            "instructions": [
+                {"op": "cg.scalar.mul", "in": ["a", "b"], "out": "product"}
+            ],
+            "outputs": ["product"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("bad", 1, program, [
+                {"inputs": {"a": 7, "b": 6}, "expected": {"product": 41}}
+            ])
+        unsafe = {
+            "instructions": [
+                {"op": "python.eval", "in": ["a"], "out": "x"}
+            ],
+            "outputs": ["x"]
+        }
+        with self.assertRaises(CGISAError):
+            self.atlas.register_template("unsafe", 1, unsafe, [
+                {"inputs": {"a": "1+1"}, "expected": {"x": 2}}
+            ])
+
+    def test_usage_ranking_keeps_success_and_latency_separate(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["a", "b"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        self.atlas.register_template("add", 1, program, [
+            {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
+        ])
+        self.atlas.record_template_run("add", True, 1.2)
+        self.atlas.record_template_run("add", False, 0.8)
+        rank = self.atlas.rank_templates()[0]
+        self.assertEqual(rank["uses"], 2)
+        self.assertEqual(rank["success_rate"], 0.5)
+        self.assertAlmostEqual(rank["mean_latency_ms"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
