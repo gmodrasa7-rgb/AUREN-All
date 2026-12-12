@@ -1,0 +1,85 @@
+# IVS-0R Audit Record — LLM Benchmark Pilot v1
+
+Date: 2026-12-12
+Scope: AUREN-All PR #5 and PR #6
+Status: implementation checks passed; independent human review and model inference remain pending.
+
+## 1. Recovered state and negative evidence
+
+- PR #5 was open and unmerged at head `5a755a67ef850860a7f2e17dc2dc334a22a9495c`.
+- GitHub Actions run `48924304074` failed: schema validation passed, Python compilation passed, 66/67 unit tests passed.
+- The sole failure was `test_usage_ranking_keeps_success_and_latency_separate`: the test asserted an exact 1.0ms mean while measuring wall-clock execution; observed mean was approximately 0.0158745ms.
+- PR #6 was open and unmerged, stacked on PR #5. No review submissions were present for either PR at the time of audit.
+- No LLM inference, dataset download, hosted API request, paid spend, local GPU benchmark, or promotion into Answer Atlas/CGISA was performed.
+
+The failed run is retained as a negative result; it is not overwritten or represented as a success.
+
+## 2. Root cause and correction
+
+Cause: a nondeterministic timing test mixed a semantic assertion (success/failure aggregation) with the host machine's actual scheduler and execution speed.
+
+Correction on PR #5 branch:
+- Injected a deterministic `time.perf_counter` sequence using `unittest.mock.patch`.
+- Modeled a 1ms successful run and a 2ms failed run.
+- Asserted the aggregate mean is 1.5ms.
+- Kept production timing measurement unchanged.
+
+Commit: `24299eedd8f2141053954d4da4e2957599ef53de`.
+
+## 3. Independent verification evidence
+
+### CGISA
+
+- GitHub Actions run `48925123320`, run number 134: completed successfully.
+- JSON Schema Draft 2020-12 validation: passed.
+- Python compilation: passed.
+- Full CGISA test job: passed after the deterministic-clock correction.
+
+Prior failed run `48924304074` remains part of the audit history.
+
+### LLM pilot runner
+
+Added:
+- `benchmarks/auren_llm_runner.py`
+- `benchmarks/LLM_PILOT_RUNNER.md`
+- `tests/test_auren_llm_runner.py`
+- `.github/workflows/llm-benchmark-tests.yml`
+
+GitHub Actions:
+- Run `48925180311`, run number 1: passed.
+- Run `48925203835`, run number 3: passed, including compile and runner test steps.
+
+Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, response artifact references, and hash-chain tamper detection.
+
+## 4. Runner safety and evidence semantics
+
+- HTTP calls are restricted to localhost, 127.0.0.1, or ::1 over plain HTTP.
+- Proxy use is disabled for the local HTTP client.
+- Hosted endpoints, paid API use, and nonzero cost budgets are rejected.
+- Holdout execution requires explicit opt-in.
+- Every attempt is appended to JSONL, including execution errors.
+- Each ledger record includes the previous record hash and its own SHA-256; the complete chain is verified before append. Tampering, deletion, insertion or reordering is detected. This is tamper-evidence, not a signature or external timestamp attestation.
+- One writer per ledger is required; concurrent writer coordination is not implemented.
+- Prompt, dataset and runner environment hashes are recorded.
+- Raw response artifacts are stored separately and referenced from the ledger with both raw-response and artifact hashes.
+- Unavailable token, TTFT, VRAM and RAM telemetry is null, not zero.
+- The initial grader is exact string match only.
+- A passing answer is not independent proof of a reusable process.
+
+## 5. Remaining gaps / HOLD gates
+
+1. Full 200-item benchmark dataset is not yet authored, licensed, pinned or split.
+2. Only local OpenAI-compatible HTTP is supported; no vLLM-specific, Transformers, llama.cpp CLI or hosted provider adapters.
+3. No streaming TTFT, power, thermal, CPU/RAM/VRAM telemetry.
+4. No code sandbox, tool-agent, multimodal, numeric-tolerance, citation-support or calibrated judge graders.
+5. No paired multi-model scheduler, bootstrap/McNemar analysis or statistical report.
+6. CGISA still needs explicit fixed-width dtype, signedness, overflow and accumulator semantics before native backend certification.
+7. The implementation-diverse oracle remains same-trust-domain, not external independent attestation.
+8. No independent human code review is recorded.
+9. PR #5 and PR #6 remain open and unmerged. No merge was performed.
+
+## 6. Promotion decision
+
+Decision: `IMPLEMENTATION_TESTS_PASS / RESEARCH_ONLY / PROMOTION_HOLD`.
+
+The runner may be used for local development fixtures after review. No model, procedure, benchmark score or generated answer is promoted into AUREN memory or CGISA until licensed task data, independent oracles, sealed holdouts, counterexamples, reproducible local runs and rollback evidence are available.
