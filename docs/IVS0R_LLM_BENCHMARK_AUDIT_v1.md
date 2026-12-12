@@ -96,3 +96,25 @@ Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-i
 Decision: `IMPLEMENTATION_TESTS_PASS / RESEARCH_ONLY / PROMOTION_HOLD`.
 
 The runner may be used for local development fixtures after review. No model, procedure, benchmark score or generated answer is promoted into AUREN memory or CGISA until licensed task data, independent oracles, sealed holdouts, counterexamples, reproducible local runs and rollback evidence are available.
+
+
+## 7. Follow-up IVS-0R dataset and runner hardening (2026-12-12)
+
+### Source review
+- Official KMMLU dataset card declares CC-BY-ND-4.0. The repository README metadata also appears to map Chemical-Engineering dev/test paths to Environmental-Science files. This is a source-integrity warning requiring upstream raw-file and configuration audit; it is not proof that the CSV payloads themselves are wrong.
+- HAE-RAE Evaluation Toolkit is Apache-2.0, but that license applies to the toolkit code and does not automatically license every underlying benchmark dataset.
+- LiveBench's public repository licenses its harness/sandbox/example tasks under Apache-2.0, while its current scored task sets remain private. Public examples cannot be represented as access to the private leaderboard test set.
+- Therefore no public Korean benchmark corpus is presently approved for copying, adapting or redistributing into AUREN's pilot. Dataset rights and source integrity are tracked separately.
+
+### Code change
+- Added fail-closed task provenance requirements to `benchmarks/auren_llm_runner.py`: HTTPS source and license URLs, immutable 40/64-character hexadecimal revision, exact source-file SHA-256, and `provenance_status=APPROVED`.
+- The runner rejects unapproved provenance, floating refs such as `main`, malformed hashes and non-HTTPS source/license URLs before a task is run.
+- Updated runner tests for approved fixture provenance, unapproved provenance rejection and floating-ref rejection.
+- Updated task format documentation and pilot manifest. Manifest now explicitly records `HOLD_NO_DATASET_APPROVED`, approved task count 0, corpus not created/downloaded.
+- Added `docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md` with source findings, rights boundaries and required verification sequence.
+
+### Important limits
+- `APPROVED` is a human/legal review flag. The runner validates the presence and shape of evidence; it cannot determine copyright permission or independently verify that a human review occurred.
+- The source registry is triage, not legal advice or a completed license clearance.
+- No dataset was downloaded, copied, transformed or redistributed. No model inference or paid API call was made.
+- New code and tests have not yet been confirmed by a post-change CI run at the time this section was written. CI must pass before the implementation gate can be restored.
