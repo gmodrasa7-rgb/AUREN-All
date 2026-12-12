@@ -283,6 +283,8 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         rank = self.atlas.rank_templates()[0]
         self.assertEqual(rank["uses"], 2)
         self.assertEqual(rank["success_rate"], 0.5)
+        self.assertEqual(rank["execution_success_rate"], 0.5)
+        self.assertEqual(rank["ranking_metric"], "execution_completed_without_exception")
         self.assertAlmostEqual(rank["mean_latency_ms"], 1.0)
 
 
