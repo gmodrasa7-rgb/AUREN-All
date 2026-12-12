@@ -24,7 +24,7 @@ from typing import Any
 RUNNER_VERSION = "0.1.0"
 REQUIRED_TASK_FIELDS = {
     "task_id", "track", "split", "dataset_version", "license",
-    "source_url", "source_revision", "source_file_sha256",
+    "source_url", "source_revision", "source_file_path", "source_file_sha256",
     "license_url", "provenance_status", "provenance_review",
     "prompt", "expected", "grader",
 }
@@ -85,6 +85,17 @@ def load_tasks(path: str | Path, split: str = "development") -> tuple[list[dict]
         if (not isinstance(source_digest, str) or len(source_digest) != 64
                 or any(ch not in "0123456789abcdef" for ch in source_digest.lower())):
             raise BenchmarkError("source_file_sha256 must be a 64-character SHA-256 digest")
+        if (not isinstance(item["source_file_path"], str) or not item["source_file_path"].strip()):
+            raise BenchmarkError("source_file_path must be a non-empty relative path")
+        source_rel = Path(item["source_file_path"])
+        if source_rel.is_absolute() or ".." in source_rel.parts:
+            raise BenchmarkError("source_file_path must stay within dataset directory")
+        source_file = Path(path).resolve().parent.joinpath(source_rel).resolve()
+        dataset_root = Path(path).resolve().parent
+        if not source_file.is_relative_to(dataset_root) or not source_file.is_file():
+            raise BenchmarkError("source dataset file is missing or outside dataset directory")
+        if sha256_bytes(source_file.read_bytes()) != source_digest.lower():
+            raise BenchmarkError("source dataset file SHA-256 mismatch")
         for field in ("source_url", "license_url"):
             if not isinstance(item[field], str):
                 raise BenchmarkError(f"{field} must be an HTTPS URL")
