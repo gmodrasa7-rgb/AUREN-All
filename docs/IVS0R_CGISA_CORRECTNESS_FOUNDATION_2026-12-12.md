@@ -35,6 +35,9 @@
    - Require both the candidate result and caller-supplied reference to match the oracle before cache insertion.
    - Label evidence as `IMPLEMENTATION_DIVERSE_SAME_TRUST_DOMAIN`; provenance strings remain audit labels, not proof of external independence.
    - Validate SSA definitions and use-before-definition when registering templates.
+- Distinguish caller-supplied known-answer vector checks from independent verification.
+- Record template-run success/latency inside the actual execution path; reject caller-supplied run statistics.
+- Migrate legacy template-run observations as unverified and exclude them from rankings.
 
 3. `cgisa_benchmark.py`
    - Add repeated measurement sessions.
@@ -47,6 +50,15 @@
    - Validate the schema itself and every registry entry against Draft 2020-12.
    - Ensure every `tests/test_cgisa*.py` change triggers CI.
    - Add regression tests for 2^53 integer boundaries, bool/int mismatch, SSA violations, forged matching caller references, schema conformance and seeded benchmark order.
+
+## CI execution record
+
+- Workflow run 48923973987 (push) and run 48923976784 (pull request) executed against the earlier branch head.
+- JSON syntax, Draft 2020-12 schema validation and Python compilation passed.
+- Unit tests: 63 run, 5 errors. All five failures came from an over-strict input-contract condition that incorrectly required optional dtype contracts for ordinary templates.
+- Corrective change: make input dtype contracts optional unless explicitly declared; add a regression test for templates without optional contracts.
+- Additional hardening after that run: template registration is now labeled `TEMPLATE_VECTOR_CHECKED`, not `TEMPLATE_VERIFIED`; caller-supplied success/latency records are rejected; `run_template()` records its own measured successes/failures; legacy run rows migrate as `LEGACY_UNVERIFIED` and are excluded from ranking.
+- The corrective branch head has advanced beyond the failed run. A successful CI run for the latest head has not yet been observed; the earlier failure remains part of the evidence record.
 
 ## Independent verification limits
 
