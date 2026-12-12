@@ -303,13 +303,19 @@ class ComputationAnswerAtlas:
             defined.add(ins["out"])
         outputs = program.get("outputs", [])
         if (not isinstance(outputs, list) or not outputs
-                or any(not isinstance(name, str) or not name for name in outputs)):
-            raise CGISAError("template outputs must be a non-empty list of register names")
+                or any(not isinstance(name, str) or not name for name in outputs)
+                or len(outputs) != len(set(outputs))):
+            raise CGISAError("template outputs must be a unique non-empty list of register names")
+        missing_outputs = [name for name in outputs if name not in defined]
+        if missing_outputs:
+            raise CGISAError(f"template outputs are undefined: {missing_outputs}")
         contracts = program.get("contracts", {})
         if not isinstance(contracts, dict) or set(contracts) - {"inputs", "outputs"}:
             raise CGISAError("template contracts must contain only inputs and outputs")
         if not set(contracts.get("outputs", {})) <= set(program.get("outputs", [])):
             raise CGISAError("output contracts must refer to declared program outputs")
+        if input_names is not None and set(contracts.get("inputs", {})) != set(input_names):
+            raise CGISAError("input contracts must match the declared template inputs")
         for section in ("inputs", "outputs"):
             mapping = contracts.get(section, {})
             if not isinstance(mapping, dict):
