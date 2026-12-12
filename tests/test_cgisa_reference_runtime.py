@@ -31,6 +31,10 @@ class CGISAReferenceRuntimeTests(unittest.TestCase):
         self.assertEqual(execute_instruction("cg.scalar.mul", [6, 7]), 42)
         self.assertEqual(execute_instruction("cg.scalar.div", [9, 3]), 3)
 
+    def test_reject_empty_non_object_attributes(self):
+        with self.assertRaises(CGISAError):
+            execute_instruction("cg.scalar.add", [1, 2], [])
+
     def test_reject_division_by_zero(self):
         with self.assertRaises(CGISAError):
             execute_instruction("cg.scalar.div", [1, 0])
