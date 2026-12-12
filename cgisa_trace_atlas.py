@@ -89,7 +89,6 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(operations, list) or not operations or len(operations) > MAX_OPERATIONS:
         raise CGISAError("operations must be a non-empty bounded list")
 
-    external_refs: dict[str, str] = {}
     produced_refs: dict[str, str] = {}
     all_output_refs = []
     for index, op in enumerate(operations):
@@ -142,9 +141,10 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             else:
                 if ref in all_output_refs:
                     raise CGISAError(f"operation {index} has a forward or cyclic SSA reference")
-                if ref not in external_refs:
-                    external_refs[ref] = f"arg{len(external_refs)}"
-                value_ref = external_refs[ref]
+                if not re.fullmatch(r"arg[0-9]+", ref):
+                    raise CGISAError(
+                        f"operation {index} external inputs must use stable argN slots")
+                value_ref = ref
             normalized_inputs.append({"ref": value_ref, "dtype": dtype, "shape": shape})
 
         normalized_outputs = []
@@ -153,7 +153,7 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
                 raise CGISAError(f"operation {index} output must contain ref, dtype, shape only")
             ref, dtype, shape = operand["ref"], operand["dtype"], operand["shape"]
             _identifier(ref, "output ref")
-            if ref in produced_refs or ref in external_refs:
+            if ref in produced_refs or re.fullmatch(r"arg[0-9]+", ref):
                 raise CGISAError(f"operation {index} output ref is invalid or ambiguous")
             _identifier(dtype, "output dtype")
             if not isinstance(shape, list):
