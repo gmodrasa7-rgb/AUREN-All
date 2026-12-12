@@ -70,12 +70,12 @@ class LLMRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tasks.jsonl"
             task["provenance_status"] = "UNVERIFIED"
-            path.write_text(json.dumps(task, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(task, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "provenance/license"):
                 load_tasks(path)
             task["provenance_status"] = "APPROVED"
             task["source_revision"] = "main"
-            path.write_text(json.dumps(task, ensure_ascii=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(task, ensure_ascii=False) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(BenchmarkError, "immutable"):
                 load_tasks(path)
 
