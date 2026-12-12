@@ -10,6 +10,7 @@ from benchmarks.auren_llm_runner import (
     load_tasks,
     run_pilot,
     validate_local_endpoint,
+    verify_ledger,
 )
 
 
@@ -84,6 +85,14 @@ class LLMRunnerTests(unittest.TestCase):
             saved = [json.loads(line) for line in ledger.read_text().splitlines()]
             self.assertEqual(len(saved), 2)
             self.assertEqual(len({row["run_id"] for row in saved}), 2)
+            self.assertEqual(verify_ledger(ledger), saved[-1]["ledger_record_sha256"])
+            self.assertTrue(all(row["ledger_prev_sha256"] for row in saved))
+            self.assertTrue(all(row["artifact_sha256"] for row in saved))
+            # Altering any committed field must be detected before more writes.
+            saved[0]["result"] = "FAIL"
+            ledger.write_text("\\n".join(json.dumps(row) for row in saved) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(BenchmarkError, "ledger record hash mismatch"):
+                verify_ledger(ledger)
 
     def test_holdout_and_paid_cost_guards(self):
         task = {
