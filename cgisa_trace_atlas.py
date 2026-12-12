@@ -334,35 +334,48 @@ class ComputationTraceAtlas:
         instructions = []
         produced = set()
         consumed = set()
+        input_contracts: dict[str, dict[str, Any]] = {}
+        output_contracts: dict[str, dict[str, Any]] = {}
         for index, op in enumerate(pattern):
-            if op["op"] not in {
-                "cg.scalar.add", "cg.scalar.sub", "cg.scalar.mul", "cg.scalar.div",
-                "cg.tensor.matmul", "cg.tensor.softmax",
-            }:
-                raise CGISAError(f"candidate operation {index} is not in the executable reference subset")
-            if len(op["outputs"]) != 1:
-                raise CGISAError(f"candidate operation {index} must have exactly one output")
+            if op["op"] not in {"cg.scalar.add", "cg.scalar.sub", "cg.scalar.mul"}:
+                raise CGISAError(f"candidate operation {index} is outside the checked integer-scalar subset")
+            if len(op["outputs"]) != 1 or len(op["inputs"]) != 2 or op["attrs"]:
+                raise CGISAError(f"candidate operation {index} has unsupported arity or attributes")
             inputs = [operand["ref"] for operand in op["inputs"]]
             output = op["outputs"][0]["ref"]
-            for ref in inputs:
+            all_operands = op["inputs"] + op["outputs"]
+            for operand in all_operands:
+                if operand["dtype"] not in {"i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64"} or operand["shape"] != []:
+                    raise CGISAError(f"candidate operation {index} is not scalar integer typed")
+            if op["outputs"][0]["dtype"] != op["inputs"][0]["dtype"] or any(
+                operand["dtype"] != op["inputs"][0]["dtype"] for operand in op["inputs"]
+            ):
+                raise CGISAError(f"candidate operation {index} has mixed integer dtypes")
+            contract = {"dtype": op["inputs"][0]["dtype"], "shape": []}
+            for operand in op["inputs"]:
+                ref = operand["ref"]
                 if ref not in produced and not re.fullmatch(r"arg[0-9]+", ref):
                     raise CGISAError(f"candidate operation {index} has unresolved input {ref}")
+                if re.fullmatch(r"arg[0-9]+", ref):
+                    prior = input_contracts.setdefault(ref, contract)
+                    if prior != contract:
+                        raise CGISAError(f"input {ref} has inconsistent type contracts")
                 consumed.add(ref)
             produced.add(output)
-            instructions.append({
-                "op": op["op"], "in": inputs, "out": output, "attrs": op["attrs"]
-            })
+            output_contracts[output] = {"dtype": op["outputs"][0]["dtype"], "shape": []}
+            instructions.append({"op": op["op"], "in": inputs, "out": output})
         outputs = sorted(produced - consumed)
         if not outputs:
             raise CGISAError("candidate has no externally visible output")
         return {
             "status": "PROPOSED_TEMPLATE_NOT_VERIFIED",
             "pattern_fingerprint": pattern_fingerprint,
-            "program": {"instructions": instructions, "outputs": outputs},
-            "required_inputs": sorted({
-                operand["ref"] for op in pattern for operand in op["inputs"]
-                if re.fullmatch(r"arg[0-9]+", operand["ref"])
-            }),
+            "program": {
+                "instructions": instructions, "outputs": outputs,
+                "contracts": {"inputs": input_contracts,
+                              "outputs": {name: output_contracts[name] for name in outputs}},
+            },
+            "required_inputs": sorted(input_contracts),
             "promotion_gate": "known-answer vectors + IVS-0R independent review",
         }
 
