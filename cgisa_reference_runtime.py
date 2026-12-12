@@ -60,8 +60,11 @@ def _matmul(a: Any, b: Any) -> list[list[float | int]]:
 
 def verify_compare(candidate: Any, reference: Any, *,
                    abs_tol: float = 0.0, rel_tol: float = 0.0) -> dict[str, Any]:
-    if abs_tol < 0 or rel_tol < 0:
-        raise CGISAError("tolerances must be non-negative")
+    for tolerance, name in ((abs_tol, "abs_tol"), (rel_tol, "rel_tol")):
+        if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)):
+            raise CGISAError(f"{name} must be a finite non-negative number")
+        if not math.isfinite(float(tolerance)) or tolerance < 0:
+            raise CGISAError(f"{name} must be a finite non-negative number")
     if isinstance(candidate, (int, float)) and not isinstance(candidate, bool):
         c, r = float(candidate), float(_numeric(reference, "reference"))
         delta = abs(c - r)
