@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 from collections import defaultdict
@@ -38,6 +39,38 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(_canonical(value)).hexdigest()
 
 
+def _identifier(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.:-]{0,63}", value):
+        raise CGISAError(f"{field} must be a bounded structural identifier")
+    return value
+
+
+def _safe_attr(value: Any, field: str = "attribute") -> None:
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, (int, float)):
+        if isinstance(value, float) and not __import__("math").isfinite(value):
+            raise CGISAError(f"{field} must be finite")
+        return
+    if isinstance(value, str):
+        _identifier(value, field)
+        return
+    if isinstance(value, list):
+        if len(value) > 256:
+            raise CGISAError(f"{field} list is too long")
+        for item in value:
+            _safe_attr(item, field)
+        return
+    if isinstance(value, dict):
+        if len(value) > 64:
+            raise CGISAError(f"{field} object is too large")
+        for key, item in value.items():
+            _identifier(key, field + " key")
+            _safe_attr(item, field)
+        return
+    raise CGISAError(f"{field} has an unsupported value type")
+
+
 def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
     """Validate and normalize an opaque structural trace; never accepts tensor values."""
     if not isinstance(trace, dict) or set(trace) != {
@@ -50,14 +83,24 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
         value = trace[field]
         if not isinstance(value, str) or not 16 <= len(value) <= 128:
             raise CGISAError(f"{field} must be an opaque token of 16..128 characters")
-        if any(ch.isspace() for ch in value):
-            raise CGISAError(f"{field} must not contain whitespace")
+        _identifier(value, field)
     operations = trace["operations"]
     if not isinstance(operations, list) or not operations or len(operations) > MAX_OPERATIONS:
         raise CGISAError("operations must be a non-empty bounded list")
 
     external_refs: dict[str, str] = {}
     produced_refs: dict[str, str] = {}
+    all_output_refs = []
+    for index, op in enumerate(operations):
+        if not isinstance(op, dict) or not isinstance(op.get("outputs"), list):
+            raise CGISAError(f"operation {index} has invalid outputs")
+        for operand in op["outputs"]:
+            if not isinstance(operand, dict) or not isinstance(operand.get("ref"), str):
+                raise CGISAError(f"operation {index} has invalid output reference")
+            all_output_refs.append(operand["ref"])
+    if len(all_output_refs) != len(set(all_output_refs)):
+        raise CGISAError("SSA output references must be globally unique")
+
     normalized_ops = []
     next_value = 0
     for index, op in enumerate(operations):
@@ -74,22 +117,30 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             raise CGISAError(f"operation {index} inputs/outputs must be lists")
         if not isinstance(op["attrs"], dict) or set(op["attrs"]) - ALLOWED_ATTRS:
             raise CGISAError(f"operation {index} contains unapproved attributes")
-        _canonical(op["attrs"])
+        for key, value in op["attrs"].items():
+            _identifier(key, "attribute key")
+            _safe_attr(value, key)
 
         normalized_inputs = []
         for operand in op["inputs"]:
             if not isinstance(operand, dict) or set(operand) != {"ref", "dtype", "shape"}:
                 raise CGISAError(f"operation {index} input must contain ref, dtype, shape only")
             ref, dtype, shape = operand["ref"], operand["dtype"], operand["shape"]
-            if not isinstance(ref, str) or not ref or not isinstance(dtype, str) or not dtype:
-                raise CGISAError(f"operation {index} input has invalid ref/dtype")
+            _identifier(ref, "input ref")
+            _identifier(dtype, "input dtype")
             if not isinstance(shape, list) or any(
-                isinstance(dim, bool) or not isinstance(dim, (int, str)) for dim in shape
+                isinstance(dim, bool) or not isinstance(dim, int) and not isinstance(dim, str)
+                for dim in shape
             ):
                 raise CGISAError(f"operation {index} input shape is invalid")
+            for dim in shape:
+                if isinstance(dim, str):
+                    _identifier(dim, "symbolic dimension")
             if ref in produced_refs:
                 value_ref = produced_refs[ref]
             else:
+                if ref in all_output_refs:
+                    raise CGISAError(f"operation {index} has a forward or cyclic SSA reference")
                 if ref not in external_refs:
                     external_refs[ref] = f"arg{len(external_refs)}"
                 value_ref = external_refs[ref]
@@ -100,12 +151,17 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
             if not isinstance(operand, dict) or set(operand) != {"ref", "dtype", "shape"}:
                 raise CGISAError(f"operation {index} output must contain ref, dtype, shape only")
             ref, dtype, shape = operand["ref"], operand["dtype"], operand["shape"]
-            if not isinstance(ref, str) or not ref or ref in produced_refs:
-                raise CGISAError(f"operation {index} output ref is invalid or duplicated")
-            if not isinstance(dtype, str) or not dtype or not isinstance(shape, list):
-                raise CGISAError(f"operation {index} output dtype/shape is invalid")
-            if any(isinstance(dim, bool) or not isinstance(dim, (int, str)) for dim in shape):
+            _identifier(ref, "output ref")
+            if ref in produced_refs or ref in external_refs:
+                raise CGISAError(f"operation {index} output ref is invalid or ambiguous")
+            _identifier(dtype, "output dtype")
+            if not isinstance(shape, list):
                 raise CGISAError(f"operation {index} output shape is invalid")
+            if any(isinstance(dim, bool) or not isinstance(dim, int) and not isinstance(dim, str) for dim in shape):
+                raise CGISAError(f"operation {index} output shape is invalid")
+            for dim in shape:
+                if isinstance(dim, str):
+                    _identifier(dim, "symbolic dimension")
             value_ref = f"v{next_value}"
             next_value += 1
             produced_refs[ref] = value_ref
