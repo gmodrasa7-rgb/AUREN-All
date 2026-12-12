@@ -113,6 +113,16 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         self.assertIsNone(self.atlas.get_result("cg.scalar.add", [1, 2]))
         self.assertEqual(self.atlas.get_result("cg.scalar.mul", [2, 3]), 6)
 
+    def test_templates_without_optional_contracts_remain_valid(self):
+        program = {
+            "instructions": [{"op": "cg.scalar.add", "in": ["left", "right"], "out": "sum"}],
+            "outputs": ["sum"]
+        }
+        result = self.atlas.register_template("no-contracts", 1, program, [
+            {"inputs": {"left": 4, "right": 5}, "expected": {"sum": 9}}
+        ])
+        self.assertEqual(result["status"], "TEMPLATE_VERIFIED")
+
     def test_template_requires_passing_known_answer_vectors(self):
         program = {
             "instructions": [
