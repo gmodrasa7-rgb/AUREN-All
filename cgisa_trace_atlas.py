@@ -137,6 +137,8 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
                 for dim in shape
             ):
                 raise CGISAError(f"operation {index} input shape is invalid")
+            if any(isinstance(dim, int) and dim < -1 for dim in shape):
+                raise CGISAError(f"operation {index} input shape contains a dimension below -1")
             for dim in shape:
                 if isinstance(dim, str):
                     _identifier(dim, "symbolic dimension")
@@ -164,6 +166,8 @@ def normalize_trace(trace: dict[str, Any]) -> dict[str, Any]:
                 raise CGISAError(f"operation {index} output shape is invalid")
             if any(isinstance(dim, bool) or not isinstance(dim, int) and not isinstance(dim, str) for dim in shape):
                 raise CGISAError(f"operation {index} output shape is invalid")
+            if any(isinstance(dim, int) and dim < -1 for dim in shape):
+                raise CGISAError(f"operation {index} output shape contains a dimension below -1")
             for dim in shape:
                 if isinstance(dim, str):
                     _identifier(dim, "symbolic dimension")
