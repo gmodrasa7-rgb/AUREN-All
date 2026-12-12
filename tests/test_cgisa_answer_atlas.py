@@ -121,7 +121,7 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         result = self.atlas.register_template("no-contracts", 1, program, [
             {"inputs": {"left": 4, "right": 5}, "expected": {"sum": 9}}
         ])
-        self.assertEqual(result["status"], "TEMPLATE_VERIFIED")
+        self.assertEqual(result["status"], "TEMPLATE_VECTOR_CHECKED")
 
     def test_template_requires_passing_known_answer_vectors(self):
         program = {
@@ -134,10 +134,10 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
             {"inputs": {"a": 7, "b": 6}, "expected": {"product": 42}},
             {"inputs": {"a": 17, "b": 24}, "expected": {"product": 408}},
         ])
-        self.assertEqual(result["status"], "TEMPLATE_VERIFIED")
+        self.assertEqual(result["status"], "TEMPLATE_VECTOR_CHECKED")
         run = self.atlas.run_template("multiply-v1", {"a": 9, "b": 9})
         self.assertEqual(run["result"], {"product": 81})
-        self.assertEqual(run["source"], "VERIFIED_TEMPLATE")
+        self.assertEqual(run["source"], "KNOWN_ANSWER_VECTOR_CHECKED_TEMPLATE")
 
     def test_typed_integer_template_rejects_overflow(self):
         program = {
@@ -223,14 +223,19 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         vectors = [{"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}]
         self.atlas.register_template("one-success", 1, program, vectors)
         self.atlas.register_template("many-successes", 1, program, vectors)
-        self.atlas.record_template_run("one-success", True, 1.0)
+        self.atlas.run_template("one-success", {"a": 1, "b": 2})
         for _ in range(8):
-            self.atlas.record_template_run("many-successes", True, 1.0)
+            self.atlas.run_template("many-successes", {"a": 1, "b": 2})
         for _ in range(2):
-            self.atlas.record_template_run("many-successes", False, 1.0)
+            with self.assertRaises(CGISAError):
+                self.atlas.run_template("many-successes", {"a": 1})
         ranked = self.atlas.rank_templates()
         self.assertEqual(ranked[0]["template_id"], "many-successes")
         self.assertGreater(ranked[0]["wilson_lower_95"], ranked[1]["wilson_lower_95"])
+
+    def test_caller_cannot_forge_template_run_statistics(self):
+        with self.assertRaises(CGISAError):
+            self.atlas.record_template_run("no-such-template", True, 0.1)
 
     def test_usage_ranking_keeps_success_and_latency_separate(self):
         program = {
@@ -240,8 +245,9 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         self.atlas.register_template("add", 1, program, [
             {"inputs": {"a": 1, "b": 2}, "expected": {"sum": 3}}
         ])
-        self.atlas.record_template_run("add", True, 1.2)
-        self.atlas.record_template_run("add", False, 0.8)
+        self.atlas.run_template("add", {"a": 1, "b": 2})
+        with self.assertRaises(CGISAError):
+            self.atlas.run_template("add", {"a": 1})
         rank = self.atlas.rank_templates()[0]
         self.assertEqual(rank["uses"], 2)
         self.assertEqual(rank["success_rate"], 0.5)
