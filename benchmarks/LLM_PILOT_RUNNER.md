@@ -11,6 +11,7 @@
 - Prompts are hashed, not copied into the evidence ledger. The dataset remains local.
 - Memory/VRAM and TTFT are null because this generic HTTP adapter does not measure them. Do not interpret null as zero.
 - The initial grader is strict string exact-match only. Other graders require separately reviewed adapters and tests.
+- The companion analyzer reports descriptive metrics and exploratory paired comparisons; its statistical limitations are explicit.
 
 ## Task JSONL format
 
@@ -49,7 +50,7 @@ python benchmarks/auren_llm_runner.py \
 
 For an OpenAI-compatible local server on another local port, change only the loopback port. Remote IPs and hosted API URLs are rejected.
 
-## Evidence interpretation
+## Analyze a verified ledger\n\nRun the descriptive report (the analyzer verifies the hash chain before reading):\n\n```bash\npython benchmarks/auren_llm_analyze.py --ledger runs/llm-evidence.jsonl --output runs/summary.json\n```\n\nThe report groups results by model and track, reports attempt counts, pass/fail/error rates, Wilson intervals, p50/p95 latency, token throughput and cost fields. If multiple models used the same task IDs, it also reports exploratory task-level majority-vote exact McNemar comparisons. It does not rank models with a single composite score.\n\n## Evidence interpretation
 
 - `PASS` / `FAIL`: exact-match result for the returned text.
 - `ERROR`: execution or response failure; the failure class is retained.
