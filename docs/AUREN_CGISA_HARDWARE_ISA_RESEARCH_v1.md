@@ -277,3 +277,33 @@ Compare at equal correctness and equal workload. Use repeated randomized order, 
 - Whether a custom bytecode offers measurable benefit over MLIR/IREE/ExecuTorch graph execution.
 - Actual cross-model process traces and frequencies; no empirical corpus is yet available.
 
+
+## 15. Additional primary-source verification (2026-12-12)
+
+The current ExecuTorch backend documentation and implementation clarify several previously underspecified constraints:
+
+- Backend delegation is partition-based. The Qualcomm QNN partitioner groups only nodes that pass backend capability checks; unsupported fragments remain eligible for portable CPU fallback. Therefore AUREN dispatch must operate on subgraphs, not assume whole-model accelerator support.
+- HTP support is architecture- and operator-specific. The current partitioner checks HTP architecture gates, dtype support, data-dependent shapes and operation-specific constraints. A generic `supports(opcode)` boolean is insufficient; capability queries must include SoC/HTP generation, SDK/runtime version, dtype, shape, quantization and layout.
+- QNN model artifacts are SDK/runtime sensitive. The SDK used for AOT compilation must be compatible with the deployed runtime; version mismatch can prevent context creation. Record and validate both versions in the artifact manifest.
+- Custom QNN operators require the Qualcomm AI Engine Direct SDK and matching Hexagon SDK/tools. Do not make custom HTP kernels the initial implementation path.
+- ExecuTorch recommends backend-specific exported artifacts for each target. AUREN should keep one canonical semantic graph and generate separately validated backend artifacts, rather than assuming one binary runs optimally everywhere.
+- MLIR Transform and Linalg documentation show that vectorization, tiling, fusion and GPU mapping have legality constraints and can fail for unsupported dynamic shapes or IR forms. Transformations must return explicit success/failure and preserve a legal fallback path.
+
+References:
+- ExecuTorch backend partitioning and CPU fallback: https://docs.pytorch.org/executorch/stable/backends-section.html
+- Qualcomm QNN partitioner, capability checks and HTP backend: https://docs.pytorch.org/executorch/stable/backends-qualcomm.html
+- Qualcomm operator implementation/support matrix: https://github.com/pytorch/executorch/tree/main/backends/qualcomm/builders
+- Qualcomm custom operator requirements: https://github.com/pytorch/executorch/tree/main/examples/qualcomm/custom_op
+- MLIR Transform dialect: https://mlir.llvm.org/docs/Dialects/Transform/
+- MLIR Linalg lowering: https://mlir.llvm.org/docs/Dialects/Linalg/
+
+### Revised execution order
+
+1. Reference interpreter and semantic conformance tests (portable, CPU-only).
+2. Capability-manifest schema and backend compatibility checker.
+3. MLIR lowering for a narrow deterministic tensor subset.
+4. CPU backend baseline and differential tests.
+5. Qualcomm QNN/HTP delegation only for explicitly supported partitions.
+6. GPU backend, then cross-backend scheduler after benchmark data exists.
+
+This order avoids prematurely implementing vendor-specific kernels before the semantic contract and reference behavior are stable.
