@@ -86,7 +86,7 @@ def _independent_reference(opcode: str, args: list[Any], attrs: dict[str, Any] |
 
 
 class ComputationAnswerAtlas:
-    """SQLite-backed exact cache + verified reusable CGISA program templates."""
+    """SQLite-backed exact cache + caller-vector-checked reusable CGISA program templates."""
 
     def __init__(self, path: str | Path = ":memory:") -> None:
         self.path = str(path)
