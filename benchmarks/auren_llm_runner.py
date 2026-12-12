@@ -7,6 +7,7 @@ locally as append-only JSONL plus hashed response artifacts.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import math
@@ -24,7 +25,7 @@ RUNNER_VERSION = "0.1.0"
 REQUIRED_TASK_FIELDS = {
     "task_id", "track", "split", "dataset_version", "license",
     "source_url", "source_revision", "source_file_sha256",
-    "license_url", "provenance_status",
+    "license_url", "provenance_status", "provenance_review",
     "prompt", "expected", "grader",
 }
 
@@ -77,16 +78,69 @@ def load_tasks(path: str | Path, split: str = "development") -> tuple[list[dict]
             raise BenchmarkError("dataset provenance/license review is not APPROVED")
         source_revision = item["source_revision"]
         source_digest = item["source_file_sha256"]
-        if (len(source_revision) not in (40, 64)
+        if (not isinstance(source_revision, str)
+                or len(source_revision) not in (40, 64)
                 or any(ch not in "0123456789abcdef" for ch in source_revision.lower())):
             raise BenchmarkError("source_revision must be an immutable 40/64-character hex commit")
-        if (len(source_digest) != 64
+        if (not isinstance(source_digest, str) or len(source_digest) != 64
                 or any(ch not in "0123456789abcdef" for ch in source_digest.lower())):
             raise BenchmarkError("source_file_sha256 must be a 64-character SHA-256 digest")
         for field in ("source_url", "license_url"):
+            if not isinstance(item[field], str):
+                raise BenchmarkError(f"{field} must be an HTTPS URL")
             parsed = urllib.parse.urlsplit(item[field])
             if parsed.scheme != "https" or not parsed.netloc:
                 raise BenchmarkError(f"{field} must be an HTTPS URL")
+        review = item["provenance_review"]
+        if not isinstance(review, dict):
+            raise BenchmarkError("provenance_review must be a structured review record")
+        required_review = {
+            "schema_version", "review_id", "reviewer_id", "reviewed_at",
+            "decision", "scope", "evidence_url", "evidence_path",
+            "evidence_sha256", "source_file_sha256",
+        }
+        if required_review - set(review):
+            raise BenchmarkError(
+                f"provenance_review missing fields: {sorted(required_review - set(review))}"
+            )
+        if review["schema_version"] != "1.0.0":
+            raise BenchmarkError("unsupported provenance_review schema_version")
+        for field in ("review_id", "reviewer_id", "reviewed_at", "decision",
+                      "evidence_url", "evidence_path", "evidence_sha256",
+                      "source_file_sha256"):
+            if not isinstance(review[field], str) or not review[field].strip():
+                raise BenchmarkError(f"provenance_review.{field} must be a non-empty string")
+        if review["decision"] != "APPROVED":
+            raise BenchmarkError("provenance review decision is not APPROVED")
+        if (not isinstance(review["scope"], list) or not review["scope"]
+                or any(not isinstance(v, str) or not v.strip() for v in review["scope"])):
+            raise BenchmarkError("provenance_review.scope must be a non-empty string list")
+        if review["source_file_sha256"].lower() != source_digest.lower():
+            raise BenchmarkError("reviewed source digest does not match task source_file_sha256")
+        try:
+            reviewed_at = dt.datetime.fromisoformat(review["reviewed_at"].replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise BenchmarkError("provenance_review.reviewed_at must be ISO-8601 UTC") from exc
+        if reviewed_at.tzinfo is None or reviewed_at.utcoffset() != dt.timedelta(0):
+            raise BenchmarkError("provenance_review.reviewed_at must include UTC timezone")
+        if reviewed_at > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+            raise BenchmarkError("provenance_review.reviewed_at cannot be in the future")
+        evidence_url = urllib.parse.urlsplit(review["evidence_url"])
+        if evidence_url.scheme != "https" or not evidence_url.netloc:
+            raise BenchmarkError("provenance_review.evidence_url must be HTTPS")
+        evidence_rel = Path(review["evidence_path"])
+        if evidence_rel.is_absolute() or ".." in evidence_rel.parts:
+            raise BenchmarkError("provenance_review.evidence_path must stay within dataset directory")
+        evidence_file = Path(path).resolve().parent.joinpath(evidence_rel).resolve()
+        dataset_root = Path(path).resolve().parent
+        if not evidence_file.is_relative_to(dataset_root) or not evidence_file.is_file():
+            raise BenchmarkError("provenance review evidence file is missing or outside dataset directory")
+        evidence_digest = review["evidence_sha256"]
+        if (len(evidence_digest) != 64
+                or any(ch not in "0123456789abcdef" for ch in evidence_digest.lower())):
+            raise BenchmarkError("provenance_review.evidence_sha256 must be a SHA-256 digest")
+        if sha256_bytes(evidence_file.read_bytes()) != evidence_digest.lower():
+            raise BenchmarkError("provenance review evidence SHA-256 mismatch")
         if item["task_id"] in seen:
             raise BenchmarkError(f"duplicate task_id: {item['task_id']}")
         seen.add(item["task_id"])
