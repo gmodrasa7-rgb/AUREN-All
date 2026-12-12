@@ -35,9 +35,10 @@
    - Require both the candidate result and caller-supplied reference to match the oracle before cache insertion.
    - Label evidence as `IMPLEMENTATION_DIVERSE_SAME_TRUST_DOMAIN`; provenance strings remain audit labels, not proof of external independence.
    - Validate SSA definitions and use-before-definition when registering templates.
-- Distinguish caller-supplied known-answer vector checks from independent verification.
-- Record template-run success/latency inside the actual execution path; reject caller-supplied run statistics.
-- Migrate legacy template-run observations as unverified and exclude them from rankings.
+   - Distinguish caller-supplied known-answer vector checks from independent verification.
+   - Record template-run success/latency inside the actual execution path; reject caller-supplied run statistics.
+   - Migrate legacy template-run observations as unverified and exclude them from rankings.
+   - Label the ranking statistic as execution completion, not semantic correctness.
 
 3. `cgisa_benchmark.py`
    - Add repeated measurement sessions.
@@ -58,7 +59,8 @@
 - Unit tests: 63 run, 5 errors. All five failures came from an over-strict input-contract condition that incorrectly required optional dtype contracts for ordinary templates.
 - Corrective change: make input dtype contracts optional unless explicitly declared; add a regression test for templates without optional contracts.
 - Additional hardening after that run: template registration is now labeled `TEMPLATE_VECTOR_CHECKED`, not `TEMPLATE_VERIFIED`; caller-supplied success/latency records are rejected; `run_template()` records its own measured successes/failures; legacy run rows migrate as `LEGACY_UNVERIFIED` and are excluded from ranking.
-- The corrective branch head has advanced beyond the failed run. A successful CI run for the latest head has not yet been observed; the earlier failure remains part of the evidence record.
+- The corrective branch head has advanced to `017d3a8226371c9d7125a2d4ad9e33bb8c5c75e6` after the failed run. The latest head has not yet produced a confirmed workflow result; the earlier failure remains part of the evidence record.
+- A local `git clone` attempt could not resolve `github.com` from the execution container, so no local test result is claimed.
 
 ## Independent verification limits
 
