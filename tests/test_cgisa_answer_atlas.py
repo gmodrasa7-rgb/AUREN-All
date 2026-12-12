@@ -53,6 +53,20 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
         time.sleep(0.02)
         self.assertIsNone(self.atlas.get_result("cg.scalar.add", [2, 3]))
 
+    def test_corrupt_cache_entry_is_removed_and_rejected(self):
+        args = [4, 5]
+        self.atlas.put_result("cg.scalar.mul", args, 20, 20,
+                              reference_id="oracle:20", verification_method="integer check")
+        key = self.atlas.cache_key("cg.scalar.mul", args)
+        self.atlas.db.execute(
+            "UPDATE result_cache SET result_json=? WHERE cache_key=?", ("999", key))
+        self.atlas.db.commit()
+        with self.assertRaises(CGISAError):
+            self.atlas.get_result("cg.scalar.mul", args)
+        remaining = self.atlas.db.execute(
+            "SELECT COUNT(*) FROM result_cache WHERE cache_key=?", (key,)).fetchone()[0]
+        self.assertEqual(remaining, 0)
+
     def test_invalidate_by_opcode(self):
         self.atlas.put_result("cg.scalar.add", [1, 2], 3, 3, reference_id="oracle:3", verification_method="integer check")
         self.atlas.put_result("cg.scalar.mul", [2, 3], 6, 6, reference_id="oracle:6", verification_method="integer check")
