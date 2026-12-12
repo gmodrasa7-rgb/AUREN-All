@@ -216,7 +216,7 @@ class ComputationAnswerAtlas:
     @staticmethod
     def _validate_program(program: dict[str, Any]) -> None:
         if (not isinstance(program, dict)
-                or set(program) - {"instructions", "outputs"}
+                or set(program) - {"instructions", "outputs", "contracts"}
                 or not isinstance(program.get("instructions"), list)):
             raise CGISAError("template must contain only an instruction list and outputs")
         allowed = CACHEABLE_OPS | {"cg.verify.compare"}
@@ -243,7 +243,47 @@ class ComputationAnswerAtlas:
         if (not isinstance(outputs, list) or not outputs
                 or any(not isinstance(name, str) or not name for name in outputs)):
             raise CGISAError("template outputs must be a non-empty list of register names")
+        contracts = program.get("contracts", {})
+        if not isinstance(contracts, dict) or set(contracts) - {"inputs", "outputs"}:
+            raise CGISAError("template contracts must contain only inputs and outputs")
+        for section in ("inputs", "outputs"):
+            mapping = contracts.get(section, {})
+            if not isinstance(mapping, dict):
+                raise CGISAError(f"{section} contracts must be an object")
+            for register, contract in mapping.items():
+                if (not isinstance(register, str) or not register
+                        or not isinstance(contract, dict)
+                        or set(contract) != {"dtype", "shape"}):
+                    raise CGISAError(f"invalid {section} contract")
+                dtype, shape = contract["dtype"], contract["shape"]
+                if (dtype not in {"i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64"}
+                        or shape != []):
+                    raise CGISAError("reference template contracts currently support scalar integer dtypes only")
         _json_bytes(program)
+
+    @staticmethod
+    def _execute_template(program: dict[str, Any], inputs: dict[str, Any]) -> dict[str, Any]:
+        contracts = program.get("contracts", {})
+        input_contracts = contracts.get("inputs", {})
+        if input_contracts and set(inputs) != set(input_contracts):
+            raise CGISAError("template inputs do not match the declared contract registers")
+
+        def check(value: Any, contract: dict[str, Any], label: str) -> None:
+            dtype = contract["dtype"]
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise CGISAError(f"{label} must be an integer for {dtype}")
+            bits = int(dtype[1:])
+            lower = 0 if dtype.startswith("u") else -(2 ** (bits - 1))
+            upper = (2 ** bits - 1) if dtype.startswith("u") else (2 ** (bits - 1) - 1)
+            if not lower <= value <= upper:
+                raise CGISAError(f"{label} overflows declared {dtype} range")
+
+        for register, contract in input_contracts.items():
+            check(inputs[register], contract, register)
+        result = execute_program(program, inputs)
+        for register, contract in contracts.get("outputs", {}).items():
+            check(result[register], contract, register)
+        return result
 
     def register_template(self, template_id: str, version: int, program: dict[str, Any],
                           test_vectors: list[dict[str, Any]]) -> dict[str, Any]:
@@ -262,7 +302,7 @@ class ComputationAnswerAtlas:
                 raise CGISAError(f"test vector inputs at index {index} must be an object")
             if set(vector) - {"inputs", "expected", "abs_tol", "rel_tol"}:
                 raise CGISAError(f"unknown test-vector fields at index {index}")
-            actual = execute_program(program, vector.get("inputs", {}))
+            actual = self._execute_template(program, vector.get("inputs", {}))
             verdict = _compare(actual, vector.get("expected"),
                                float(vector.get("abs_tol", 0.0)),
                                float(vector.get("rel_tol", 0.0)))
@@ -306,7 +346,7 @@ class ComputationAnswerAtlas:
             raise CGISAError("template integrity check failed")
         program = json.loads(row["program_json"])
         start = time.perf_counter()
-        result = execute_program(program, inputs)
+        result = self._execute_template(program, inputs)
         elapsed_ms = (time.perf_counter() - start) * 1000.0
         return {"result": result, "source": "VERIFIED_TEMPLATE",
                 "template_id": template_id, "latency_ms": elapsed_ms}
