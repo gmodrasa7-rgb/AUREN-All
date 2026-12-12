@@ -40,6 +40,50 @@ def _sha256(data: bytes) -> str:
 def _compare(candidate: Any, expected: Any, abs_tol: float, rel_tol: float) -> dict[str, Any]:
     return verify_compare(candidate, expected, abs_tol=abs_tol, rel_tol=rel_tol)
 
+def _independent_reference(opcode: str, args: list[Any], attrs: dict[str, Any] | None) -> Any:
+    """Implementation-diverse oracle; intentionally does not call the runtime interpreter."""
+    attrs = attrs or {}
+    if opcode.startswith("cg.scalar."):
+        if len(args) != 2:
+            raise CGISAError("scalar oracle expects two operands")
+        a, b = args
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in (a, b)):
+            raise CGISAError("oracle operands must be numeric and non-boolean")
+        if opcode == "cg.scalar.add":
+            return a + b
+        if opcode == "cg.scalar.sub":
+            return a - b
+        if opcode == "cg.scalar.mul":
+            return a * b
+        if b == 0:
+            raise CGISAError("division by zero")
+        return a / b
+    if opcode == "cg.tensor.matmul":
+        a, b = args
+        if not a or not b or any(len(row) != len(a[0]) for row in a):
+            raise CGISAError("invalid left matrix")
+        if any(len(row) != len(b[0]) for row in b) or len(a[0]) != len(b):
+            raise CGISAError("invalid matrix dimensions")
+        integer = all(isinstance(x, int) and not isinstance(x, bool)
+                      for matrix in (a, b) for row in matrix for x in row)
+        output = []
+        for row in a:
+            out_row = []
+            for j in range(len(b[0])):
+                products = [row[k] * b[k][j] for k in range(len(b))]
+                out_row.append(sum(products) if integer else sum(float(x) for x in products))
+            output.append(out_row)
+        return output
+    if opcode == "cg.tensor.softmax":
+        xs = args[0]
+        if not xs:
+            raise CGISAError("softmax oracle expects a non-empty vector")
+        peak = max(xs)
+        exps = [math.exp(float(x) - float(peak)) for x in xs]
+        denominator = sum(exps)
+        return [x / denominator for x in exps]
+    raise CGISAError("no independent oracle registered for opcode")
+
 
 class ComputationAnswerAtlas:
     """SQLite-backed exact cache + verified reusable CGISA program templates."""
@@ -163,9 +207,15 @@ class ComputationAnswerAtlas:
             raise CGISAError("reference_id is required for verification provenance")
         if not isinstance(verification_method, str) or not verification_method.strip():
             raise CGISAError("verification_method is required")
-        verdict = _compare(result, independent_reference, abs_tol, rel_tol)
-        if verdict["status"] != "PASS":
-            raise CGISAError("result failed independent verification; cache write refused")
+        # Do not trust caller-supplied labels or paired values as proof.
+        # Recompute through a separate implementation and require both supplied
+        # values to agree with that oracle. This is implementation diversity
+        # within one trust domain, not a cryptographic third-party attestation.
+        oracle = _independent_reference(opcode, args, attrs)
+        supplied_verdict = _compare(independent_reference, oracle, abs_tol, rel_tol)
+        verdict = _compare(result, oracle, abs_tol, rel_tol)
+        if supplied_verdict["status"] != "PASS" or verdict["status"] != "PASS":
+            raise CGISAError("result failed implementation-diverse oracle verification; cache write refused")
         if ttl_seconds is not None:
             if isinstance(ttl_seconds, bool) or not isinstance(ttl_seconds, (int, float)):
                 raise CGISAError("ttl_seconds must be finite and positive")
@@ -188,7 +238,9 @@ class ComputationAnswerAtlas:
               _sha256(result_raw), reference_id.strip(), verification_method.strip(),
               time.time(), expires))
         self.db.commit()
-        return {"status": "STORED_VERIFIED", "cache_key": key, "verification": verdict}
+        return {"status": "STORED_ORACLE_CHECKED", "verification_level": "IMPLEMENTATION_DIVERSE_SAME_TRUST_DOMAIN",
+                "cache_key": key, "verification": verdict,
+                "provenance_note": "reference_id and verification_method are audit labels, not proof of external independence"}
 
     def compute(self, opcode: str, args: list[Any], attrs: dict[str, Any] | None = None,
                 opcode_version: int = 1, profile: str = REFERENCE_PROFILE) -> dict[str, Any]:
@@ -214,19 +266,23 @@ class ComputationAnswerAtlas:
         return cur.rowcount
 
     @staticmethod
-    def _validate_program(program: dict[str, Any]) -> None:
+    def _validate_program(program: dict[str, Any], input_names: set[str] | None = None) -> None:
         if (not isinstance(program, dict)
                 or set(program) - {"instructions", "outputs", "contracts"}
                 or not isinstance(program.get("instructions"), list)):
             raise CGISAError("template must contain only an instruction list and outputs")
         allowed = CACHEABLE_OPS | {"cg.verify.compare"}
+        defined = set(input_names or ())
         for index, ins in enumerate(program["instructions"]):
             if not isinstance(ins, dict):
                 raise CGISAError(f"invalid instruction at index {index}")
             if "const" in ins:
                 if set(ins) != {"const", "out"} or not isinstance(ins["out"], str) or not ins["out"]:
                     raise CGISAError(f"invalid constant at index {index}")
+                if ins["out"] in defined:
+                    raise CGISAError(f"SSA register redefinition at instruction {index}")
                 _json_bytes(ins["const"])
+                defined.add(ins["out"])
                 continue
             if ins.get("op") not in allowed:
                 raise CGISAError(f"template opcode not allow-listed at index {index}")
@@ -238,7 +294,13 @@ class ComputationAnswerAtlas:
                 raise CGISAError(f"invalid instruction operands at index {index}")
             if not isinstance(ins.get("attrs", {}), dict):
                 raise CGISAError(f"instruction attributes must be an object at index {index}")
+            if ins["out"] in defined:
+                raise CGISAError(f"SSA register redefinition at instruction {index}")
+            missing = [name for name in ins["in"] if name not in defined]
+            if missing:
+                raise CGISAError(f"use-before-definition at instruction {index}: {missing}")
             _json_bytes(ins.get("attrs", {}))
+            defined.add(ins["out"])
         outputs = program.get("outputs", [])
         if (not isinstance(outputs, list) or not outputs
                 or any(not isinstance(name, str) or not name for name in outputs)):
@@ -296,7 +358,13 @@ class ComputationAnswerAtlas:
             raise CGISAError("template version must be a positive integer")
         if not isinstance(test_vectors, list) or not test_vectors:
             raise CGISAError("at least one independent test vector is required")
-        self._validate_program(program)
+        if any(not isinstance(v, dict) or not isinstance(v.get("inputs"), dict)
+               for v in test_vectors):
+            raise CGISAError("each test vector must provide an input object")
+        input_names = set(test_vectors[0]["inputs"])
+        if any(set(v["inputs"]) != input_names for v in test_vectors):
+            raise CGISAError("all known-answer vectors must use the same input registers")
+        self._validate_program(program, input_names)
         for index, vector in enumerate(test_vectors):
             if not isinstance(vector, dict) or not {"inputs", "expected"} <= set(vector):
                 raise CGISAError(f"test vector {index} must include inputs and expected")
