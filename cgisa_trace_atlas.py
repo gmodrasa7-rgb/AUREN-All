@@ -360,6 +360,8 @@ class ComputationTraceAtlas:
                     prior = input_contracts.setdefault(ref, contract)
                     if prior != contract:
                         raise CGISAError(f"input {ref} has inconsistent type contracts")
+                elif ref in output_contracts and output_contracts[ref] != contract:
+                    raise CGISAError(f"intermediate value {ref} changes its type contract")
                 consumed.add(ref)
             produced.add(output)
             output_contracts[output] = {"dtype": op["outputs"][0]["dtype"], "shape": []}
