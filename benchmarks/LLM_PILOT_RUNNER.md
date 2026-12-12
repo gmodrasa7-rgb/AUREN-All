@@ -6,7 +6,8 @@
 - No hosted API adapter, external network endpoint, API key, paid inference, or cost estimation is implemented.
 - The HTTP client bypasses configured proxies so loopback requests do not transit a proxy.
 - Holdout data is excluded unless the operator explicitly supplies `--split holdout --allow-holdout`.
-- Every attempt, including failures, is appended to a JSONL evidence ledger. Provider response artifacts are stored separately and referenced by path and SHA-256.
+- Every attempt, including failures, is appended to a JSONL evidence ledger. Each record is chained to the previous SHA-256 record hash; the runner verifies the existing chain before appending. Provider response artifacts are stored separately and referenced by path and SHA-256.
+- Use one writer per ledger file. Concurrent multi-process append coordination is not implemented.
 - Prompts are hashed, not copied into the evidence ledger. The dataset remains local.
 - Memory/VRAM and TTFT are null because this generic HTTP adapter does not measure them. Do not interpret null as zero.
 - The initial grader is strict string exact-match only. Other graders require separately reviewed adapters and tests.
@@ -54,7 +55,7 @@ For an OpenAI-compatible local server on another local port, change only the loo
 - `ERROR`: execution or response failure; the failure class is retained.
 - `cost_usd=0`: no hosted API was called; this is not a measured electricity or hardware cost.
 - Missing usage, VRAM, RAM and TTFT values remain null.
-- The ledger is append-only by this tool; back up and hash it before analysis.
+- The ledger is append-only by this tool; its hash chain detects modification, deletion, insertion or reordering. Back it up independently before analysis. The chain is tamper-evident, not a signature or external timestamp attestation.
 - A successful answer is not proof of a reusable reasoning process. Promotion to Answer Atlas/CGISA still requires independent oracle checks, unseen holdouts, counterexamples, and rollback evidence.
 
 ## Not yet implemented
