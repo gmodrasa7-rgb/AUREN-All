@@ -12,7 +12,6 @@ import math
 import sqlite3
 import time
 from pathlib import Path
-from statistics import median
 from typing import Any
 
 from cgisa_reference_runtime import CGISAError, execute_instruction, execute_program, verify_compare
@@ -146,9 +145,9 @@ class ComputationAnswerAtlas:
         return json.loads(row["result_json"])
 
     def put_result(self, opcode: str, args: list[Any], result: Any,
-                   independent_reference: Any, attrs: dict[str, Any] | None = None,
+                   independent_reference: Any, reference_id: str,
+                   verification_method: str, attrs: dict[str, Any] | None = None,
                    opcode_version: int = 1, profile: str = REFERENCE_PROFILE,
-                   reference_id: str, verification_method: str,
                    abs_tol: float = 0.0, rel_tol: float = 0.0,
                    ttl_seconds: float | None = None) -> dict[str, Any]:
         """Store only after comparison with an independently obtained reference."""
@@ -255,7 +254,9 @@ class ComputationAnswerAtlas:
             if existing["version"] != version or existing["program_sha256"] != digest:
                 raise CGISAError("template IDs are immutable; use a new ID for changed code/version")
             return {"status": "TEMPLATE_ALREADY_VERIFIED", "template_id": template_id,
-                    "version": version, "test_count": self.db.execute(\n                        "SELECT test_count FROM process_templates WHERE template_id=?",\n                        (template_id,)).fetchone()["test_count"],
+                    "version": version, "test_count": self.db.execute(
+                        "SELECT test_count FROM process_templates WHERE template_id=?",
+                        (template_id,)).fetchone()["test_count"],
                     "program_sha256": digest}
         self.db.execute("""
             INSERT INTO process_templates(template_id,version,program_json,program_sha256,
