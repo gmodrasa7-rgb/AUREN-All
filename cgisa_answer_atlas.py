@@ -16,7 +16,7 @@ from typing import Any
 
 from cgisa_reference_runtime import CGISAError, execute_instruction, execute_program, verify_compare
 
-ATLAS_SCHEMA_VERSION = 1
+ATLAS_SCHEMA_VERSION = 2
 REFERENCE_PROFILE = "auren-cgisa-reference-v1"
 CACHEABLE_OPS = {
     "cg.scalar.add", "cg.scalar.sub", "cg.scalar.mul", "cg.scalar.div",
@@ -136,17 +136,28 @@ class ComputationAnswerAtlas:
             template_id TEXT NOT NULL REFERENCES process_templates(template_id),
             success INTEGER NOT NULL CHECK(success IN (0,1)),
             latency_ms REAL NOT NULL CHECK(latency_ms >= 0),
-            observed_at REAL NOT NULL
+            observed_at REAL NOT NULL,
+            evidence_kind TEXT NOT NULL DEFAULT 'LEGACY_UNVERIFIED'
         );
         CREATE INDEX IF NOT EXISTS idx_template_runs_template
             ON template_runs(template_id);
         """)
+        columns = {row["name"] for row in self.db.execute("PRAGMA table_info(template_runs)")}
+        if "evidence_kind" not in columns:
+            self.db.execute(
+                "ALTER TABLE template_runs ADD COLUMN evidence_kind TEXT NOT NULL DEFAULT 'LEGACY_UNVERIFIED'"
+            )
         row = self.db.execute(
             "SELECT value FROM atlas_meta WHERE key='schema_version'"
         ).fetchone()
         if row is None:
             self.db.execute(
                 "INSERT INTO atlas_meta(key,value) VALUES('schema_version',?)",
+                (str(ATLAS_SCHEMA_VERSION),))
+        elif int(row["value"]) == 1:
+            # Preserve historic rows but explicitly exclude them from measured rankings.
+            self.db.execute(
+                "UPDATE atlas_meta SET value=? WHERE key='schema_version'",
                 (str(ATLAS_SCHEMA_VERSION),))
         elif int(row["value"]) != ATLAS_SCHEMA_VERSION:
             raise CGISAError("unsupported answer-atlas schema version")
@@ -358,13 +369,13 @@ class ComputationAnswerAtlas:
 
     def register_template(self, template_id: str, version: int, program: dict[str, Any],
                           test_vectors: list[dict[str, Any]]) -> dict[str, Any]:
-        """Promote a parameterized process only after every known-answer vector passes."""
+        """Register a template after caller-supplied known-answer vectors pass; this is not independent verification."""
         if not isinstance(template_id, str) or not template_id.strip():
             raise CGISAError("template_id must be a non-empty string")
         if isinstance(version, bool) or not isinstance(version, int) or version < 1:
             raise CGISAError("template version must be a positive integer")
         if not isinstance(test_vectors, list) or not test_vectors:
-            raise CGISAError("at least one independent test vector is required")
+            raise CGISAError("at least one known-answer test vector is required")
         if any(not isinstance(v, dict) or not isinstance(v.get("inputs"), dict)
                for v in test_vectors):
             raise CGISAError("each test vector must provide an input object")
@@ -393,7 +404,7 @@ class ComputationAnswerAtlas:
         if existing is not None:
             if existing["version"] != version or existing["program_sha256"] != digest:
                 raise CGISAError("template IDs are immutable; use a new ID for changed code/version")
-            return {"status": "TEMPLATE_ALREADY_VERIFIED", "template_id": template_id,
+            return {"status": "TEMPLATE_ALREADY_VECTOR_CHECKED", "verification_level": "CALLER_SUPPLIED_KNOWN_ANSWER_VECTORS_ONLY", "template_id": template_id,
                     "version": version, "test_count": self.db.execute(
                         "SELECT test_count FROM process_templates WHERE template_id=?",
                         (template_id,)).fetchone()["test_count"],
@@ -405,7 +416,7 @@ class ComputationAnswerAtlas:
         """, (template_id, version, raw.decode("utf-8"), digest,
               len(test_vectors), time.time()))
         self.db.commit()
-        return {"status": "TEMPLATE_VERIFIED", "template_id": template_id,
+        return {"status": "TEMPLATE_VECTOR_CHECKED", "verification_level": "CALLER_SUPPLIED_KNOWN_ANSWER_VECTORS_ONLY", "template_id": template_id,
                 "version": version, "test_count": len(test_vectors),
                 "program_sha256": digest}
 
@@ -423,25 +434,29 @@ class ComputationAnswerAtlas:
             raise CGISAError("template integrity check failed")
         program = json.loads(row["program_json"])
         start = time.perf_counter()
-        result = self._execute_template(program, inputs)
+        try:
+            result = self._execute_template(program, inputs)
+        except Exception:
+            elapsed_ms = (time.perf_counter() - start) * 1000.0
+            self._record_measured_run(template_id, False, elapsed_ms)
+            raise
         elapsed_ms = (time.perf_counter() - start) * 1000.0
-        return {"result": result, "source": "VERIFIED_TEMPLATE",
+        self._record_measured_run(template_id, True, elapsed_ms)
+        return {"result": result, "source": "KNOWN_ANSWER_VECTOR_CHECKED_TEMPLATE",
+                "verification_level": "CALLER_SUPPLIED_KNOWN_ANSWER_VECTORS_ONLY",
                 "template_id": template_id, "latency_ms": elapsed_ms}
 
-    def record_template_run(self, template_id: str, success: bool, latency_ms: float) -> None:
-        if not isinstance(success, bool):
-            raise CGISAError("success must be boolean")
-        if not math.isfinite(latency_ms) or latency_ms < 0:
-            raise CGISAError("latency_ms must be finite and non-negative")
-        exists = self.db.execute(
-            "SELECT 1 FROM process_templates WHERE template_id=? AND verified=1",
-            (template_id,)).fetchone()
-        if exists is None:
-            raise CGISAError("only verified templates can be ranked")
+    def _record_measured_run(self, template_id: str, success: bool, latency_ms: float) -> None:
         self.db.execute(
-            "INSERT INTO template_runs(template_id,success,latency_ms,observed_at) VALUES(?,?,?,?)",
-            (template_id, int(bool(success)), latency_ms, time.time()))
+            """INSERT INTO template_runs(template_id,success,latency_ms,observed_at,evidence_kind)
+               VALUES(?,?,?,?, 'MEASURED_EXECUTION')""",
+            (template_id, int(success), latency_ms, time.time()))
         self.db.commit()
+
+    def record_template_run(self, template_id: str, success: bool, latency_ms: float) -> None:
+        raise CGISAError(
+            "caller-supplied success/latency is not an execution receipt; use run_template()"
+        )
 
     def rank_templates(self) -> list[dict[str, Any]]:
         """Rank verified templates by empirical success first, then reuse and latency."""
@@ -450,7 +465,8 @@ class ComputationAnswerAtlas:
                    SUM(r.success) AS successes,
                    AVG(r.success) AS success_rate,AVG(r.latency_ms) AS mean_latency,
                    MIN(r.latency_ms) AS best_latency
-            FROM process_templates t LEFT JOIN template_runs r USING(template_id)
+            FROM process_templates t LEFT JOIN template_runs r
+              ON r.template_id=t.template_id AND r.evidence_kind='MEASURED_EXECUTION'
             WHERE t.verified=1 GROUP BY t.template_id,t.version,t.test_count
         """).fetchall()
         items = []
