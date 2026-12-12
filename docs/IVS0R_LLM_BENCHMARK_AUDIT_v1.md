@@ -49,7 +49,7 @@ GitHub Actions:
 - Run `48925180311`, run number 1: passed.
 - Run `48925203835`, run number 3: passed, including compile and runner test steps.
 
-Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, and response artifact references.
+Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, response artifact references, and hash-chain tamper detection.
 
 ## 4. Runner safety and evidence semantics
 
@@ -58,8 +58,10 @@ Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-i
 - Hosted endpoints, paid API use, and nonzero cost budgets are rejected.
 - Holdout execution requires explicit opt-in.
 - Every attempt is appended to JSONL, including execution errors.
+- Each ledger record includes the previous record hash and its own SHA-256; the complete chain is verified before append. Tampering, deletion, insertion or reordering is detected. This is tamper-evidence, not a signature or external timestamp attestation.
+- One writer per ledger is required; concurrent writer coordination is not implemented.
 - Prompt, dataset and runner environment hashes are recorded.
-- Raw response artifacts are stored separately and referenced from the ledger.
+- Raw response artifacts are stored separately and referenced from the ledger with both raw-response and artifact hashes.
 - Unavailable token, TTFT, VRAM and RAM telemetry is null, not zero.
 - The initial grader is exact string match only.
 - A passing answer is not independent proof of a reusable process.
