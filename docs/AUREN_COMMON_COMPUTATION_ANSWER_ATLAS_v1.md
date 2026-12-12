@@ -311,3 +311,49 @@ The repository now includes a small, standard-library-only SQLite reference impl
 ### D. Current acceptance tests
 
 The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, corruption detection/removal, finite tolerance and TTL checks, JSON-only template inputs, known-answer template promotion, unsafe-opcode rejection, immutable template IDs, and uncertainty-aware usage/success/latency ranking. These are software regression tests, not device benchmarks or proof of production security.
+
+
+## 15. Privacy-minimized computation trace mining (implemented reference slice)
+
+The new `cgisa_trace_atlas.py` module records structural computation traces and mines recurring instruction sequences. It does **not** capture model prompts, responses, tensor values, weights, file paths, provider names or arbitrary free text.
+
+### Trace intake contract
+
+Each trace contains only:
+- opaque `trace_id` and `source_id` tokens;
+- schema version;
+- ordered CGISA operation IDs and versions;
+- input/output references, dtype and shape;
+- a restricted allow-list of structural attributes (axis, layout, dtype, rounding, etc.).
+
+Unknown fields, raw values, free-form strings, unknown attributes, invalid SSA references, non-finite metadata and oversized traces are rejected. Source identifiers are opaque caller-provided tokens; their uniqueness/independence must be checked by the collector and IVS-0R.
+
+### Normalization and mining
+
+- SSA/register names are alpha-renamed to stable `argN` and `vN` references, so irrelevant temporary names do not split equivalent traces.
+- Operand order is canonicalized only for scalar integer addition/multiplication with matching integer dtypes and scalar shapes. Floating-point operand order and all unapproved transformations are preserved.
+- Operation frequency reports occurrences, distinct traces and distinct source tokens separately.
+- Contiguous 2–8 operation patterns are mined. A pattern becomes a candidate only when it appears in at least two distinct source tokens by default.
+- Candidate records are explicitly `candidate`; observation frequency never promotes executable templates. A separate known-answer verification and IVS-0R review gate is required.
+
+### Observability boundary
+
+OpenTelemetry's GenAI conventions define spans, inference duration, token usage and tool operations. These are useful for observing model/API-level activity, but they do not expose every internal matrix, reduction or attention kernel. CGISA operation traces must therefore come from an instrumented compiler/runtime or explicit operator graph; they cannot be reconstructed reliably from natural-language answers alone. Input/output content fields are optional and potentially sensitive, so this atlas does not ingest them.
+
+### Current limitations
+
+- This first miner extracts contiguous operation n-grams, not arbitrary graph isomorphism or full equality saturation.
+- `source_id` is a caller-supplied pseudonymous token, not proof of an independent implementation or provider.
+- The miner does not infer hidden model reasoning or chain-of-thought.
+- No real multi-provider trace corpus has yet been ingested; therefore no empirical cross-model common-operation leaderboard or speedup is claimed.
+- Trace observations do not execute code and cannot be promoted without independent known-answer tests.
+
+### Research references
+
+- OpenTelemetry GenAI inference spans and metrics: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md
+- OpenTelemetry GenAI span content/privacy guidance: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md
+- MLIR canonicalization and CSE: https://mlir.llvm.org/docs/Canonicalization/
+- MLIR Transform Dialect: https://mlir.llvm.org/docs/Dialects/Transform/
+- MLIR Linalg transformations: https://mlir.llvm.org/docs/Dialects/Linalg/
+- Equality saturation / e-graphs (egg, POPL 2021): https://popl21.sigplan.org/details/POPL-2021-research-papers/23/egg-Fast-and-Extensible-Equality-Saturation
+- MLPerf Tiny reproducibility rules: https://github.com/mlcommons/tiny/blob/master/benchmark/MLPerfTiny_Rules.adoc
