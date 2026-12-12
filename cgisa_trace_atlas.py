@@ -210,9 +210,10 @@ class ComputationTraceAtlas:
             FROM traces t JOIN observed_ops o USING(trace_id)
             ORDER BY t.trace_id,o.position
         """).fetchall()
-        traces: dict[str, dict[str, Any]] = defaultdict(lambda: {"source": "", "ops": []})
+        traces: dict[str, dict[str, Any]] = defaultdict(lambda: {"source": "", "trace_id": "", "ops": []})
         for row in rows:
             traces[row["trace_id"]]["source"] = row["source_id"]
+            traces[row["trace_id"]]["trace_id"] = row["trace_id"]
             traces[row["trace_id"]]["ops"].append(json.loads(row["op_json"]))
         candidates: dict[str, dict[str, Any]] = {}
         for item in traces.values():
@@ -224,7 +225,7 @@ class ComputationTraceAtlas:
                     entry = candidates.setdefault(fp, {
                         "pattern": pattern, "traces": set(), "sources": set(), "n": n
                     })
-                    entry["traces"].add(_digest({"trace": item["source"], "ops": ops}))
+                    entry["traces"].add(item["trace_id"])
                     entry["sources"].add(item["source"])
         result = []
         now = time.time()
