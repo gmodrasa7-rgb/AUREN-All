@@ -44,6 +44,21 @@ class ComputationTraceAtlasTests(unittest.TestCase):
         b = normalize_trace(make_trace("trace-id-00000002", "source-id-00000002", "right"))
         self.assertEqual(a, b)
 
+    def test_integer_commutative_ops_normalize_operand_order(self):
+        left = make_trace("trace-id-00000001", "source-id-00000001", "left")
+        right = make_trace("trace-id-00000002", "source-id-00000002", "right")
+        right["operations"][0]["inputs"].reverse()
+        self.assertEqual(normalize_trace(left), normalize_trace(right))
+
+    def test_floating_point_operand_order_is_preserved(self):
+        left = make_trace("trace-id-00000001", "source-id-00000001", "left")
+        right = make_trace("trace-id-00000002", "source-id-00000002", "right")
+        for trace in (left, right):
+            trace["operations"][0]["inputs"][0]["dtype"] = "f32"
+            trace["operations"][0]["inputs"][1]["dtype"] = "f32"
+        right["operations"][0]["inputs"].reverse()
+        self.assertNotEqual(normalize_trace(left), normalize_trace(right))
+
     def test_trace_values_and_unknown_fields_are_rejected(self):
         trace = make_trace("trace-id-00000001", "source-id-00000001")
         trace["operations"][0]["values"] = [10, 20]
