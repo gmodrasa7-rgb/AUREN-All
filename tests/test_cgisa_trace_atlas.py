@@ -40,6 +40,11 @@ class ComputationTraceAtlasTests(unittest.TestCase):
     def tearDown(self):
         self.atlas.close()
 
+    def test_opaque_uuid_tokens_may_start_with_digits(self):
+        trace = make_trace("12345678-1234-1234-1234-123456789abc",
+                           "98765432-1234-1234-1234-123456789abc")
+        self.assertEqual(normalize_trace(trace)["schema_version"], 1)
+
     def test_ssa_names_do_not_change_normalized_fingerprint(self):
         a = normalize_trace(make_trace("trace-id-00000001", "source-id-00000001", "left"))
         b = normalize_trace(make_trace("trace-id-00000002", "source-id-00000002", "right"))
