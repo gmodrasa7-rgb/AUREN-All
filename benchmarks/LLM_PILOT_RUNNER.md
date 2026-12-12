@@ -1,0 +1,68 @@
+# AUREN LLM Pilot Runner v0.1
+
+## Safety model
+
+- Offline-first: only plain-HTTP loopback endpoints (localhost, 127.0.0.1, ::1) are accepted.
+- No hosted API adapter, external network endpoint, API key, paid inference, or cost estimation is implemented.
+- The HTTP client bypasses configured proxies so loopback requests do not transit a proxy.
+- Holdout data is excluded unless the operator explicitly supplies `--split holdout --allow-holdout`.
+- Every attempt, including failures, is appended to a JSONL evidence ledger. Provider response artifacts are stored separately and referenced by path and SHA-256.
+- Prompts are hashed, not copied into the evidence ledger. The dataset remains local.
+- Memory/VRAM and TTFT are null because this generic HTTP adapter does not measure them. Do not interpret null as zero.
+- The initial grader is strict string exact-match only. Other graders require separately reviewed adapters and tests.
+
+## Task JSONL format
+
+One JSON object per line:
+
+```json
+{
+  "task_id": "example-001",
+  "track": "reasoning_science",
+  "split": "development",
+  "dataset_version": "auren-private-v1",
+  "license": "CC0-1.0",
+  "prompt": "What is 6 times 7? Return only the integer.",
+  "expected": "42",
+  "grader": "exact_match"
+}
+```
+
+Use unique task IDs. Record the dataset's actual license and version; do not label a dataset CC0 unless that is true. Keep the sealed holdout file separate from development data and do not expose expected answers in prompts.
+
+## Run with a local Ollama OpenAI-compatible endpoint
+
+1. Start Ollama and make a model available locally.
+2. Create a JSONL task file on the same computer.
+3. Run:
+
+```bash
+python benchmarks/auren_llm_runner.py \
+  --dataset benchmarks/my_tasks.jsonl \
+  --model YOUR_LOCAL_MODEL_ID \
+  --base-url http://127.0.0.1:11434 \
+  --repeats 3 \
+  --ledger runs/llm-evidence.jsonl \
+  --artifacts runs/llm-artifacts
+```
+
+For an OpenAI-compatible local server on another local port, change only the loopback port. Remote IPs and hosted API URLs are rejected.
+
+## Evidence interpretation
+
+- `PASS` / `FAIL`: exact-match result for the returned text.
+- `ERROR`: execution or response failure; the failure class is retained.
+- `cost_usd=0`: no hosted API was called; this is not a measured electricity or hardware cost.
+- Missing usage, VRAM, RAM and TTFT values remain null.
+- The ledger is append-only by this tool; back up and hash it before analysis.
+- A successful answer is not proof of a reusable reasoning process. Promotion to Answer Atlas/CGISA still requires independent oracle checks, unseen holdouts, counterexamples, and rollback evidence.
+
+## Not yet implemented
+
+- Provider adapters beyond local OpenAI-compatible HTTP.
+- Streaming TTFT, GPU/CPU memory telemetry, power/thermal measurement.
+- Multi-choice, numeric-tolerance, code sandbox, tool-agent and multimodal graders.
+- Dataset download/registration and the full 200-item pilot corpus.
+- Cross-model paired scheduling and statistical analysis report.
+
+These are explicit gaps, not completed capabilities.
