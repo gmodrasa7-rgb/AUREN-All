@@ -1,4 +1,5 @@
 name: CGISA reference tests
+# IVS-0R correctness-gate revision 2
 
 on:
   push:
@@ -8,10 +9,7 @@ on:
       - "cgisa_trace_atlas.py"
       - "cgisa_benchmark.py"
       - "specs/**"
-      - "tests/test_cgisa_reference_runtime.py"
-      - "tests/test_cgisa_answer_atlas.py"
-      - "tests/test_cgisa_trace_atlas.py"
-      - "tests/test_cgisa_benchmark.py"
+      - "tests/test_cgisa*.py"
       - ".github/workflows/cgisa-tests.yml"
   pull_request:
     paths:
@@ -20,10 +18,7 @@ on:
       - "cgisa_trace_atlas.py"
       - "cgisa_benchmark.py"
       - "specs/**"
-      - "tests/test_cgisa_reference_runtime.py"
-      - "tests/test_cgisa_answer_atlas.py"
-      - "tests/test_cgisa_trace_atlas.py"
-      - "tests/test_cgisa_benchmark.py"
+      - "tests/test_cgisa*.py"
       - ".github/workflows/cgisa-tests.yml"
   workflow_dispatch:
 
@@ -38,10 +33,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate JSON documents
+      - name: Install schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+      - name: Validate JSON syntax and Draft 2020-12 conformance
         run: |
           python -m json.tool specs/cgisa-op-v1.schema.json > /dev/null
           python -m json.tool specs/cgisa-registry-v1.json > /dev/null
+          python - <<'PY'
+          import json
+          from jsonschema import Draft202012Validator
+          with open("specs/cgisa-op-v1.schema.json", encoding="utf-8") as f:
+              schema = json.load(f)
+          with open("specs/cgisa-registry-v1.json", encoding="utf-8") as f:
+              registry = json.load(f)
+          Draft202012Validator.check_schema(schema)
+          validator = Draft202012Validator(schema)
+          for index, operation in enumerate(registry["operations"]):
+              errors = list(validator.iter_errors(operation))
+              if errors:
+                  raise SystemExit(f"registry operation {index} invalid: {errors[0].message}")
+          PY
       - name: Compile CGISA reference modules
         run: python -m py_compile cgisa_reference_runtime.py cgisa_answer_atlas.py cgisa_trace_atlas.py cgisa_benchmark.py
       - name: Run CGISA reference and atlas tests

@@ -117,7 +117,7 @@ class ComputationTraceAtlasTests(unittest.TestCase):
             promoted = runtime.register_template("trace-template-v1", 1, program, [
                 {"inputs": {"arg0": 2, "arg1": 3, "arg2": 4}, "expected": {"v1": 10}}
             ])
-            self.assertEqual(promoted["status"], "TEMPLATE_VERIFIED")
+            self.assertEqual(promoted["status"], "TEMPLATE_VECTOR_CHECKED")
             result = runtime.run_template("trace-template-v1", {
                 "arg0": 5, "arg1": 6, "arg2": 7
             })

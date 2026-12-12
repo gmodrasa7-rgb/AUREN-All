@@ -274,7 +274,7 @@ For each task:
 Only after this experiment should AUREN build a production process-atlas runtime. No actual cross-model frequency ranking is available until such traces have been collected.
 
 
-## 14. Implemented reference slice: verified computation answer atlas
+## 14. Implemented reference slice: computation answer atlas (caller-vector checked)
 
 The repository now includes a small, standard-library-only SQLite reference implementation in `cgisa_answer_atlas.py`. It separates two kinds of reuse:
 
@@ -290,7 +290,7 @@ The repository now includes a small, standard-library-only SQLite reference impl
 
 **Important evidence boundary:** `reference_id` and `verification_method` are provenance fields supplied by the caller. The library cannot prove that a reference was genuinely independent. IVS-0R must validate the reference source and independence claim before treating the cache entry as externally certified.
 
-### B. Verified process templates
+### B. Known-answer-vector-checked process templates
 
 - A template is a parameterized, straight-line CGISA program, not a stored final answer.
 - It is restricted to an allow-list of safe reference opcodes and JSON constants; no Python evaluation, arbitrary source, native code or plugin execution is accepted.
@@ -310,7 +310,7 @@ The repository now includes a small, standard-library-only SQLite reference impl
 
 ### D. Current acceptance tests
 
-The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, corruption detection/removal, finite tolerance and TTL checks, JSON-only template inputs, known-answer template promotion, unsafe-opcode rejection, immutable template IDs, and uncertainty-aware usage/success/latency ranking. These are software regression tests, not device benchmarks or proof of production security.
+The CI suite now covers exact-cache hit/miss, key separation by version/attributes/profile, rejection of failed or unapproved cache writes, provenance requirement, TTL expiry, invalidation, corruption detection/removal, finite tolerance and TTL checks, JSON-only template inputs, known-answer vector checks and runtime-measured execution records, unsafe-opcode rejection, immutable template IDs, and uncertainty-aware usage/success/latency ranking. These are software regression tests, not external independent verification, device benchmarks or proof of production security.
 
 
 ## 15. Privacy-minimized computation trace mining (implemented reference slice)
@@ -363,7 +363,7 @@ OpenTelemetry's GenAI conventions define spans, inference duration, token usage 
 
 The trace miner can now turn a mined candidate into a **proposal**, not an executable template. The initial bridge accepts only straight-line scalar integer `add`, `sub` and `mul` patterns with matching `i8/i16/i32/i64/u8/u16/u32/u64` scalar contracts and no unsupported attributes. It carries explicit input/output register contracts into the proposal.
 
-The answer atlas enforces those integer ranges during known-answer registration and every template execution. Overflow is rejected rather than silently wrapped. A proposal still requires known-answer vectors and independent IVS-0R review before it can be promoted. Floating-point, tensor, mixed-dtype, asynchronous, side-effecting and control-flow patterns remain non-promotable through this bridge.
+The answer atlas enforces those integer ranges during known-answer registration and every template execution. Overflow is rejected rather than silently wrapped. Registration means only that caller-supplied known-answer vectors passed; it is not independent verification. External independent review and implementation-specific evidence are still required before native/backend promotion. Floating-point, tensor, mixed-dtype, asynchronous, side-effecting and control-flow patterns remain non-promotable through this bridge.
 
 This restricted bridge is intentionally conservative: it demonstrates the complete observation → normalization → cross-source candidate → typed proposal → known-answer verification path without claiming a general compiler or unsafe semantic equivalence.
 

@@ -31,6 +31,10 @@ class CGISAReferenceRuntimeTests(unittest.TestCase):
         self.assertEqual(execute_instruction("cg.scalar.mul", [6, 7]), 42)
         self.assertEqual(execute_instruction("cg.scalar.div", [9, 3]), 3)
 
+    def test_reject_empty_non_object_attributes(self):
+        with self.assertRaises(CGISAError):
+            execute_instruction("cg.scalar.add", [1, 2], [])
+
     def test_reject_division_by_zero(self):
         with self.assertRaises(CGISAError):
             execute_instruction("cg.scalar.div", [1, 0])
@@ -42,7 +46,18 @@ class CGISAReferenceRuntimeTests(unittest.TestCase):
     def test_matmul(self):
         self.assertEqual(execute_instruction("cg.tensor.matmul",
                          [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]),
-                         [[19.0, 22.0], [43.0, 50.0]])
+                         [[19, 22], [43, 50]])
+
+    def test_integer_comparison_is_exact_beyond_float53(self):
+        self.assertEqual(verify_compare(2**53, 2**53 + 1)["status"], "FAIL")
+        self.assertEqual(verify_compare(True, 1)["status"], "FAIL")
+        self.assertEqual(verify_compare(1, True)["status"], "FAIL")
+        self.assertEqual(verify_compare(1, 1.0)["status"], "FAIL")
+
+    def test_integer_matmul_preserves_exact_precision(self):
+        huge = 2**53 + 1
+        self.assertEqual(execute_instruction("cg.tensor.matmul", [[[huge]], [[1]]]),
+                         [[huge]])
 
     def test_matmul_shape_mismatch(self):
         with self.assertRaises(CGISAError):
@@ -77,6 +92,24 @@ class CGISAReferenceRuntimeTests(unittest.TestCase):
     def test_reject_unknown_opcode(self):
         with self.assertRaises(CGISAError):
             execute_instruction("cg.native.execute", [])
+
+    def test_ssa_rejects_duplicate_output(self):
+        with self.assertRaises(CGISAError):
+            execute_program({"instructions": [
+                {"const": 1, "out": "x"},
+                {"const": 2, "out": "x"}
+            ], "outputs": ["x"]})
+
+    def test_ssa_rejects_output_overwriting_input(self):
+        with self.assertRaises(CGISAError):
+            execute_program({"instructions": [
+                {"op": "cg.scalar.add", "in": ["x", "y"], "out": "x"}
+            ], "outputs": ["x"]}, {"x": 1, "y": 2})
+
+    def test_ssa_rejects_duplicate_output_names(self):
+        with self.assertRaises(CGISAError):
+            execute_program({"instructions": [{"const": 1, "out": "x"}],
+                             "outputs": ["x", "x"]})
 
     def test_reject_undefined_register(self):
         with self.assertRaises(CGISAError):
