@@ -3,6 +3,8 @@
 Date: 2026-12-12
 Status: SOURCE TRIAGE ONLY — no benchmark corpus approved or downloaded.
 
+The executable runner requires a versioned review record and verifies the SHA-256 of its local evidence artifact. This proves the evidence bytes match the declared digest, not that the reviewer identity or decision is cryptographically authentic.
+
 ## Decision
 
 The 200-item pilot remains a target allocation, not an available or licensed corpus.
@@ -36,11 +38,23 @@ The KMMLU dataset README metadata currently maps the Chemical-Engineering valida
   "source_file_sha256": "<sha256 of exact upstream file>",
   "license": "<declared SPDX identifier or documented terms>",
   "license_url": "https://...",
-  "provenance_status": "APPROVED"
+  "provenance_status": "APPROVED",
+  "provenance_review": {
+    "schema_version": "1.0.0",
+    "review_id": "review-<unique-id>",
+    "reviewer_id": "<accountable-reviewer-identifier>",
+    "reviewed_at": "2026-12-12T00:00:00Z",
+    "decision": "APPROVED",
+    "scope": ["rights", "source-integrity", "split-integrity", "answer-key"],
+    "evidence_url": "https://<review-evidence-location>",
+    "evidence_path": "review-evidence/<review-id>.md",
+    "evidence_sha256": "<sha256-of-local-evidence-file>",
+    "source_file_sha256": "<same-as-task-source_file_sha256>"
+  }
 }
 ```
 
-`APPROVED` requires a recorded human review of dataset rights, permitted transformations, redistribution, attribution, split integrity and benchmark contamination. The runner enforces the fields and immutable revision/hash formats but cannot perform legal review.
+`APPROVED` requires a recorded human review of dataset rights, permitted transformations, redistribution, attribution, split integrity and benchmark contamination. The runner enforces the structured record, UTC timestamp, non-empty review scope, HTTPS evidence URL, safe relative evidence path, evidence-file digest, and binding between the reviewed source digest and task source digest. It cannot establish reviewer identity or the truth/legal sufficiency of the review. The record remains self-asserted unless independently signed and verified (for example, with a trusted Sigstore/in-toto attestation).
 
 ## Required next verification
 
@@ -64,3 +78,13 @@ The KMMLU dataset README metadata currently maps the Chemical-Engineering valida
 ## Conclusion
 
 No upstream dataset is currently cleared for inclusion in the AUREN 200-item corpus. This is an intentional HOLD, not a failed benchmark run. The runner's new provenance gate prevents unreviewed or floating-reference tasks from entering an experiment.
+
+
+## Executable review-record checks (v1.1 implementation)
+
+- `provenance_review` is mandatory even when `provenance_status` says APPROVED.
+- The evidence file must exist beneath the dataset JSONL directory; absolute paths and parent traversal are rejected.
+- The exact evidence bytes must match `evidence_sha256`.
+- `source_file_sha256` inside the review must equal the task's source digest.
+- Decision must be APPROVED; scope must be a non-empty list; timestamp must be timezone-aware UTC and not materially future-dated.
+- The runner does not claim cryptographic reviewer identity. Signed attestations remain a separate future verification layer.
