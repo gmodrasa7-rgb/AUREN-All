@@ -113,7 +113,7 @@ class ComputationAnswerAtlas:
                   opcode_version: int = 1, profile: str = REFERENCE_PROFILE) -> str:
         if opcode not in CACHEABLE_OPS:
             raise CGISAError("opcode is not approved for exact result caching")
-        if not isinstance(opcode_version, int) or opcode_version < 1:
+        if isinstance(opcode_version, bool) or not isinstance(opcode_version, int) or opcode_version < 1:
             raise CGISAError("opcode_version must be a positive integer")
         payload = {
             "atlas_schema": ATLAS_SCHEMA_VERSION,
@@ -160,8 +160,11 @@ class ComputationAnswerAtlas:
         verdict = _compare(result, independent_reference, abs_tol, rel_tol)
         if verdict["status"] != "PASS":
             raise CGISAError("result failed independent verification; cache write refused")
-        if ttl_seconds is not None and ttl_seconds <= 0:
-            raise CGISAError("ttl_seconds must be positive")
+        if ttl_seconds is not None:
+            if isinstance(ttl_seconds, bool) or not isinstance(ttl_seconds, (int, float)):
+                raise CGISAError("ttl_seconds must be finite and positive")
+            if not math.isfinite(float(ttl_seconds)) or ttl_seconds <= 0:
+                raise CGISAError("ttl_seconds must be finite and positive")
         key = self.cache_key(opcode, args, attrs, opcode_version, profile)
         result_raw = _json_bytes(result)
         expires = time.time() + ttl_seconds if ttl_seconds is not None else None
@@ -206,8 +209,10 @@ class ComputationAnswerAtlas:
 
     @staticmethod
     def _validate_program(program: dict[str, Any]) -> None:
-        if not isinstance(program, dict) or not isinstance(program.get("instructions"), list):
-            raise CGISAError("template must contain an instruction list")
+        if (not isinstance(program, dict)
+                or set(program) - {"instructions", "outputs"}
+                or not isinstance(program.get("instructions"), list)):
+            raise CGISAError("template must contain only an instruction list and outputs")
         allowed = CACHEABLE_OPS | {"cg.verify.compare"}
         for index, ins in enumerate(program["instructions"]):
             if not isinstance(ins, dict):
@@ -224,19 +229,27 @@ class ComputationAnswerAtlas:
             if not isinstance(ins.get("in"), list) or not isinstance(ins.get("out"), str):
                 raise CGISAError(f"invalid instruction operands at index {index}")
             _json_bytes(ins.get("attrs", {}))
-        if not isinstance(program.get("outputs", []), list):
-            raise CGISAError("template outputs must be a list")
+        outputs = program.get("outputs", [])
+        if (not isinstance(outputs, list) or not outputs
+                or any(not isinstance(name, str) or not name for name in outputs)):
+            raise CGISAError("template outputs must be a non-empty list of register names")
         _json_bytes(program)
 
     def register_template(self, template_id: str, version: int, program: dict[str, Any],
                           test_vectors: list[dict[str, Any]]) -> dict[str, Any]:
         """Promote a parameterized process only after every known-answer vector passes."""
-        if not template_id or not isinstance(version, int) or version < 1:
-            raise CGISAError("template_id and positive version are required")
-        if not test_vectors:
+        if not isinstance(template_id, str) or not template_id.strip():
+            raise CGISAError("template_id must be a non-empty string")
+        if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+            raise CGISAError("template version must be a positive integer")
+        if not isinstance(test_vectors, list) or not test_vectors:
             raise CGISAError("at least one independent test vector is required")
         self._validate_program(program)
         for index, vector in enumerate(test_vectors):
+            if not isinstance(vector, dict) or not {"inputs", "expected"} <= set(vector):
+                raise CGISAError(f"test vector {index} must include inputs and expected")
+            if not isinstance(vector["inputs"], dict):
+                raise CGISAError(f"test vector inputs at index {index} must be an object")
             if set(vector) - {"inputs", "expected", "abs_tol", "rel_tol"}:
                 raise CGISAError(f"unknown test-vector fields at index {index}")
             actual = execute_program(program, vector.get("inputs", {}))
@@ -270,6 +283,9 @@ class ComputationAnswerAtlas:
                 "program_sha256": digest}
 
     def run_template(self, template_id: str, inputs: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(inputs, dict):
+            raise CGISAError("template inputs must be an object")
+        _json_bytes(inputs)
         row = self.db.execute(
             "SELECT program_json,program_sha256,verified FROM process_templates WHERE template_id=?",
             (template_id,)).fetchone()
