@@ -1,3 +1,4 @@
+import sqlite3
 import tempfile
 import time
 import unittest
@@ -57,6 +58,37 @@ class ComputationAnswerAtlasTests(unittest.TestCase):
             self.atlas.cache_key("cg.scalar.add", (2, 3))
         with self.assertRaises(CGISAError):
             self.atlas.cache_key("cg.scalar.add", [2, 3], attrs=[])
+
+    def test_v1_database_migrates_legacy_runs_as_unverified(self):
+        path = Path(self.tmp.name) / "legacy.sqlite3"
+        legacy = sqlite3.connect(path)
+        legacy.executescript("""
+            CREATE TABLE atlas_meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            INSERT INTO atlas_meta(key,value) VALUES('schema_version','1');
+            CREATE TABLE template_runs(
+                run_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                template_id TEXT NOT NULL,
+                success INTEGER NOT NULL,
+                latency_ms REAL NOT NULL,
+                observed_at REAL NOT NULL
+            );
+            INSERT INTO template_runs(template_id,success,latency_ms,observed_at)
+            VALUES('legacy',1,0.5,1.0);
+        """)
+        legacy.commit()
+        legacy.close()
+        migrated = ComputationAnswerAtlas(path)
+        try:
+            version = migrated.db.execute(
+                "SELECT value FROM atlas_meta WHERE key='schema_version'"
+            ).fetchone()[0]
+            evidence = migrated.db.execute(
+                "SELECT evidence_kind FROM template_runs WHERE template_id='legacy'"
+            ).fetchone()[0]
+            self.assertEqual(version, "2")
+            self.assertEqual(evidence, "LEGACY_UNVERIFIED")
+        finally:
+            migrated.close()
 
     def test_template_rejects_non_json_runtime_inputs(self):
         program = {
