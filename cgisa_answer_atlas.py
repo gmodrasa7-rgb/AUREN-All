@@ -246,6 +246,8 @@ class ComputationAnswerAtlas:
         contracts = program.get("contracts", {})
         if not isinstance(contracts, dict) or set(contracts) - {"inputs", "outputs"}:
             raise CGISAError("template contracts must contain only inputs and outputs")
+        if not set(contracts.get("outputs", {})) <= set(program.get("outputs", [])):
+            raise CGISAError("output contracts must refer to declared program outputs")
         for section in ("inputs", "outputs"):
             mapping = contracts.get(section, {})
             if not isinstance(mapping, dict):
