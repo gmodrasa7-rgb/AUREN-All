@@ -41,21 +41,24 @@ Prior failed run `48924304074` remains part of the audit history.
 
 Added:
 - `benchmarks/auren_llm_runner.py`
+- `benchmarks/auren_llm_analyze.py`
 - `benchmarks/LLM_PILOT_RUNNER.md`
 - `tests/test_auren_llm_runner.py`
+- `tests/test_auren_llm_analyze.py`
 - `.github/workflows/llm-benchmark-tests.yml`
 
 GitHub Actions:
 - Run `48925180311`, run number 1: passed before hash-chain hardening.
 - Run `48925203835`, run number 3: passed before hash-chain hardening.
 - Run `48925315677`, run number 8: failed; first hash-chain implementation encoded the JSONL delimiter as literal backslash-n, joining records into invalid JSON.
-- Run `48925360647`, run number 12: append encoding was fixed; the tamper-test fixture still produced malformed JSON rather than the intended hash mismatch.
-- The test was corrected to mutate a byte in an existing valid record.
-- Run `48925405212`, run number 16: passed after both corrections; compile and all runner tests succeeded.
-- PR #6 was then synchronized with the PR #5 correction by merge commit `d664d3fa03392c0bcbcc846d2b724bb89d22a519`; the branch is now based on PR #5 head `24299eedd8f2141053954d4da4e2957599ef53de`.
+- Run `48925360647`, run number 12: append encoding was fixed; the tamper-test fixture produced malformed JSON instead of the intended hash mismatch.
+- Correction: the tamper test now mutates a byte in a valid record.
+- Run `48925405212`, run number 16: passed after both corrections; compile and runner tests succeeded.
+- PR #6 synchronized PR #5's correction with merge commit `d664d3fa03392c0bcbcc846d2b724bb89d22a519`; PR #5 head `24299eedd8f2141053954d4da4e2957599ef53de` is an ancestor of PR #6.
+- Added `benchmarks/auren_llm_analyze.py` and its tests for hash-verified summaries, Wilson intervals, latency percentiles and exploratory task-level paired McNemar analysis.
+- Run `48925608828`, run number 23: passed; compile plus all 8 runner/analyzer tests succeeded.
 
-Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, response artifact references, and hash-chain tamper detection.
-
+Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-in, deterministic exact-match scoring, duplicate task rejection, repeated-attempt ledger entries, response artifact references, and hash-chain tamper detection. Analyzer tests cover descriptive statistics, task-level paired comparisons, and rejection of tampered ledgers.
 ## 4. Runner safety and evidence semantics
 
 - HTTP calls are restricted to localhost, 127.0.0.1, or ::1 over plain HTTP.
@@ -77,7 +80,7 @@ Runner tests cover loopback-only endpoint policy, paid-cost guard, holdout opt-i
 2. Only local OpenAI-compatible HTTP is supported; no vLLM-specific, Transformers, llama.cpp CLI or hosted provider adapters.
 3. No streaming TTFT, power, thermal, CPU/RAM/VRAM telemetry.
 4. No code sandbox, tool-agent, multimodal, numeric-tolerance, citation-support or calibrated judge graders.
-5. No paired multi-model scheduler, bootstrap/McNemar analysis or statistical report.
+5. No paired multi-model scheduler, clustered bootstrap or adjusted inferential analysis. Current paired McNemar output is exploratory and unadjusted.
 6. CGISA still needs explicit fixed-width dtype, signedness, overflow and accumulator semantics before native backend certification.
 7. The implementation-diverse oracle remains same-trust-domain, not external independent attestation.
 8. No independent human code review is recorded.
