@@ -12,7 +12,9 @@ on:
   pull_request:
     paths:
       - "benchmarks/auren_llm_runner.py"
+      - "benchmarks/auren_llm_analyze.py"
       - "tests/test_auren_llm_runner.py"
+      - "tests/test_auren_llm_analyze.py"
       - ".github/workflows/llm-benchmark-tests.yml"
   workflow_dispatch:
 
