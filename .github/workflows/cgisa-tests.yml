@@ -13,14 +13,6 @@ on:
       - "tests/test_cgisa*.py"
       - ".github/workflows/cgisa-tests.yml"
   pull_request:
-    paths:
-      - "cgisa_reference_runtime.py"
-      - "cgisa_answer_atlas.py"
-      - "cgisa_trace_atlas.py"
-      - "cgisa_benchmark.py"
-      - "specs/**"
-      - "tests/test_cgisa*.py"
-      - ".github/workflows/cgisa-tests.yml"
   workflow_dispatch:
 
 permissions:
