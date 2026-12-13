@@ -2,6 +2,7 @@ name: AUREN LLM benchmark runner tests
 
 on:
   push:
+    branches: [main]
     paths:
       - "benchmarks/auren_llm_runner.py"
       - "benchmarks/auren_llm_analyze.py"
