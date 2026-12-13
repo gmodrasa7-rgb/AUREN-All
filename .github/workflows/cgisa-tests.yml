@@ -2,6 +2,7 @@ name: CGISA reference tests
 
 on:
   push:
+    branches: [main]
     paths:
       - "cgisa_reference_runtime.py"
       - "cgisa_answer_atlas.py"
