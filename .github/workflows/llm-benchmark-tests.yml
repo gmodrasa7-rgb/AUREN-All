@@ -1,0 +1,29 @@
+name: AUREN LLM benchmark runner tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/auren_llm_runner.py"
+      - "benchmarks/auren_llm_analyze.py"
+      - "tests/test_auren_llm_runner.py"
+      - "tests/test_auren_llm_analyze.py"
+      - ".github/workflows/llm-benchmark-tests.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-runner-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Compile runner
+        run: python -m py_compile benchmarks/auren_llm_runner.py benchmarks/auren_llm_analyze.py
+      - name: Run runner tests
+        run: python -m unittest discover -s tests -p "test_auren_llm_*.py" -v

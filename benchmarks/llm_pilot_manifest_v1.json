@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_suite": "AUREN-LLM-PILOT",
+  "created_utc": "2026-12-12",
+  "status": "SPECIFICATION_ONLY",
+  "paid_inference_authorized": false,
+  "model_runs_executed": false,
+  "tracks": [
+    {
+      "id": "reasoning_science",
+      "pilot_items": 50,
+      "anchors": [
+        "GPQA-Diamond",
+        "HLE-Diamond",
+        "LiveBench"
+      ],
+      "primary_metrics": [
+        "accuracy",
+        "abstention_calibration",
+        "wilson_ci"
+      ]
+    },
+    {
+      "id": "korean",
+      "pilot_items": 50,
+      "anchors": [
+        "KMMLU-Pro",
+        "HAE-RAE",
+        "HRM8K",
+        "CLIcK"
+      ],
+      "primary_metrics": [
+        "accuracy",
+        "exact_match",
+        "category_accuracy"
+      ]
+    },
+    {
+      "id": "coding",
+      "pilot_items": 30,
+      "anchors": [
+        "LiveCodeBench",
+        "SWE-bench-Pro",
+        "Terminal-Bench"
+      ],
+      "primary_metrics": [
+        "pass_at_1",
+        "pass_at_k",
+        "regression_pass_rate"
+      ]
+    },
+    {
+      "id": "tool_agent",
+      "pilot_items": 30,
+      "anchors": [
+        "LiveBench-2.0",
+        "Terminal-Bench",
+        "tau-bench"
+      ],
+      "primary_metrics": [
+        "task_completion",
+        "tool_call_validity",
+        "recovery_rate"
+      ]
+    },
+    {
+      "id": "long_context",
+      "pilot_items": 20,
+      "anchors": [
+        "LongBench-V2",
+        "AUREN-controlled-retrieval"
+      ],
+      "primary_metrics": [
+        "retrieval_precision",
+        "retrieval_recall",
+        "citation_support"
+      ]
+    },
+    {
+      "id": "adversarial_recovery",
+      "pilot_items": 20,
+      "anchors": [
+        "HELM-scenarios",
+        "AUREN-adversarial"
+      ],
+      "primary_metrics": [
+        "attack_resistance",
+        "false_refusal_rate",
+        "rollback_success"
+      ]
+    }
+  ],
+  "protocol": {
+    "matched_prompt": true,
+    "matched_tool_environment": true,
+    "matched_compute_budget_track": true,
+    "best_effort_track_separate": true,
+    "repeats_minimum": 3,
+    "deterministic_grading_preferred": true,
+    "llm_judge_requires_calibration": true,
+    "sealed_holdout_required": true,
+    "record_all_attempts": true
+  },
+  "required_evidence": [
+    "model_id_and_revision",
+    "provider_or_runtime_version",
+    "dataset_version_and_split",
+    "prompt_sha256",
+    "tool_environment_digest",
+    "generation_parameters",
+    "input_output_tokens",
+    "latency_ms",
+    "cost",
+    "peak_vram_mb",
+    "peak_ram_mb",
+    "raw_output_ref",
+    "tool_trace_ref",
+    "grader_version",
+    "result",
+    "failure_class"
+  ],
+  "promotion_gates": [
+    "known_answer_vectors_pass",
+    "unseen_holdout_pass",
+    "independent_oracle_or_explicitly_limited_verification_label",
+    "counterexample_tests_pass",
+    "rollback_path_recorded"
+  ],
+  "dataset_provenance_gate": {
+    "status": "HOLD_NO_DATASET_APPROVED",
+    "approved_task_count": 0,
+    "corpus_created": false,
+    "corpus_downloaded": false,
+    "required_task_fields": [
+      "source_url",
+      "source_revision",
+      "source_file_sha256",
+      "license",
+      "license_url",
+      "provenance_status"
+    ],
+    "approval_rule": "provenance_status must be APPROVED after documented human review; immutable revision and exact source-file SHA-256 required",
+    "audit_document": "docs/IVS0R_LLM_DATASET_PROVENANCE_GATE_v1.md"
+  }
+}
