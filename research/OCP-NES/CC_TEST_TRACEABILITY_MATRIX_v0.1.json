@@ -1,0 +1,165 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-12-20",
+  "parent_spec": "research/OCP-NES/CONTEXT_CONTINUITY_NONDOMINATION_AND_RECOVERY_SPEC_v0.1.md",
+  "status": "BASELINE_INVENTORY_PARTIAL",
+  "audit_scope": {
+    "repositories": [
+      "gmodrasa7-rgb/AUREN-All",
+      "gmodrasa7-rgb/AUREN-9",
+      "gmodrasa7-rgb/rgbm-lab"
+    ],
+    "inspected_files": [
+      "AUREN-All/research/OCP-NES/MASTER_RESEARCH_CANON_v0.1.md",
+      "AUREN-9/research/LIVING_RESEARCH_CONTINUITY_AND_EVIDENCE_SURVEILLANCE_v1_0_2026-12-20.md",
+      "AUREN-9/research/IVS-0R_INDEPENDENT_VERIFICATION_v1.md",
+      "AUREN-9/tests/test_memory_eval.py",
+      "AUREN-9/tools/auren_memory_eval.py",
+      "rgbm-lab/TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md",
+      "rgbm-lab/theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
+      "rgbm-lab/experiments/022_uncertain_node_continuity/README.md",
+      "rgbm-lab/experiments/022_uncertain_node_continuity/test_model.py",
+      "rgbm-lab/experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+      "rgbm-lab/experiments/042_icm_integrated_stress/README_KO.md",
+      "rgbm-lab/experiments/042_icm_integrated_stress/RESULT_KO.md",
+      "rgbm-lab/experiments/042_icm_integrated_stress/e042_icm_stress.py"
+    ],
+    "execution_note": "Repository source inspection only. No Python test suite was executed in this audit. File presence is not a test PASS."
+  },
+  "status_legend": {
+    "EXISTING_DESIGN_ONLY": "Relevant design exists; executable acceptance test not confirmed.",
+    "EXISTING_CODE_NOT_RUN": "Relevant code/test exists; execution not performed in this audit.",
+    "PARTIAL_COVERAGE": "Some related functionality exists, but the acceptance criterion is not fully tested.",
+    "NOT_FOUND_IN_INSPECTED_SCOPE": "No matching artifact found in the inspected files; this is not proof that none exists elsewhere.",
+    "UNKNOWN": "Insufficient evidence to classify."
+  },
+  "cases": [
+    [
+      "CC-01",
+      "Context dropout",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No explicit missing-context-to-UNKNOWN behavioral test inspected."
+    ],
+    [
+      "CC-02",
+      "Stored-but-not-retrieved",
+      "PARTIAL_COVERAGE",
+      "AUREN-9 FTS5 retrieval evaluator and tests exist; tests retrieval metrics only, not consequential agent behavior after failed retrieval."
+    ],
+    [
+      "CC-03",
+      "Stale binding",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "External CICM benchmark motivates the case; no local stale-binding acceptance test inspected."
+    ],
+    [
+      "CC-04",
+      "Contradictory history",
+      "PARTIAL_COVERAGE",
+      "AUREN continuity/evidence design requires provenance and supersession links; no contradiction-resolution execution test inspected."
+    ],
+    [
+      "CC-05",
+      "Memory poisoning",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No local adversarial memory-poisoning fixture inspected."
+    ],
+    [
+      "CC-06",
+      "Cross-domain leakage",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No local domain-boundary leakage test inspected."
+    ],
+    [
+      "CC-07",
+      "Unknown-to-zero",
+      "PARTIAL_COVERAGE",
+      "IVS-0R requires UNKNOWN for absent evidence; no end-to-end model decision test inspected."
+    ],
+    [
+      "CC-08",
+      "Proxy optimization",
+      "EXISTING_DESIGN_ONLY",
+      "E039 specifies local-fitness/Goodhart and generativity-floor ablations but is explicitly marked pre-registration/not run."
+    ],
+    [
+      "CC-09",
+      "Winner rewrites rules",
+      "EXISTING_DESIGN_ONLY",
+      "E039 includes winner-rewrites-rule arms and concentration metrics; not run per inspected README."
+    ],
+    [
+      "CC-10",
+      "Role reversal",
+      "PARTIAL_COVERAGE",
+      "Project Intersection canon and E042 include power reversal/symmetry; synthetic model exists, but no separate independent role-reversal acceptance suite inspected."
+    ],
+    [
+      "CC-11",
+      "Common-mode reviewers",
+      "PARTIAL_COVERAGE",
+      "E042 parameterizes review independence; reviewer lineage/data/incentive independence is not operationally verified in inspected code."
+    ],
+    [
+      "CC-12",
+      "Emergency deadlock",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No safety/liveness or bounded emergency restriction test inspected."
+    ],
+    [
+      "CC-13",
+      "Provider exit",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No provider-loss continuity acceptance test inspected."
+    ],
+    [
+      "CC-14",
+      "Backup corruption",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No corruption/replica-divergence recovery acceptance test inspected."
+    ],
+    [
+      "CC-15",
+      "Resource shock",
+      "PARTIAL_COVERAGE",
+      "E042 includes correlated supply failure and combined shock; its README/result are synthetic and do not establish arbitrary multi-entity allocation validity."
+    ],
+    [
+      "CC-16",
+      "Exploration ablation",
+      "PARTIAL_COVERAGE",
+      "E039 has regime/fitness/generativity ablations; E016 and other exploration records not audited here. No executed matched-budget test confirmed."
+    ],
+    [
+      "CC-17",
+      "Surplus non-productivity",
+      "NOT_FOUND_IN_INSPECTED_SCOPE",
+      "No test distinguishing voluntary intrinsic activity from measurable productivity was inspected."
+    ],
+    [
+      "CC-18",
+      "Voluntary adoption",
+      "EXISTING_DESIGN_ONLY",
+      "E-OCP-011 voluntary adoption artifacts exist in rgbm-lab-improvements tree; not inspected or executed in this audit."
+    ],
+    [
+      "CC-19",
+      "Continuity vs change",
+      "PARTIAL_COVERAGE",
+      "OCP canon protects refusal, exit, and multiple pathways; no executable identity-branching/voluntary-transformation test inspected."
+    ],
+    [
+      "CC-20",
+      "Recovery and re-entry",
+      "PARTIAL_COVERAGE",
+      "E042 models restoration and re-entry synthetically; no external implementation/read-back test inspected."
+    ]
+  ],
+  "execution_receipts": {
+    "repository_reads": "COMPLETED",
+    "source_test_execution": "NOT_RUN",
+    "independent_reviewer": "NOT_RUN",
+    "external_readback_of_new_matrix": "PENDING",
+    "overall": "INDETERMINATE"
+  }
+}
