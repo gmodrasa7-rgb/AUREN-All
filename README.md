@@ -4,8 +4,8 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 ## Current public implementation
 
+- [Seven-day research record (2026-12-21)](docs/WEEKLY_RESEARCH_RECORD_2026-12-21.md): recovered research from 2026-12-14 through 2026-12-21, with partial-coverage disclosure, evidence labels, COEXIST observations, high-intelligence constitution, OCP-NES, intelligence measurement, and infrastructure-economy proposals.
 - [Seven-day AUREN integration record (2026-12-12)](docs/SEVEN_DAY_AUREN_INTEGRATION_2026-12-12.md): privacy-safe synthesis of recovered AUREN/AG/IVS-0R work and the bio-inspired research proposal; proposals and unverified work remain explicitly labeled.
-
 - [Privacy-safe core v1](docs/PRIVACY_SAFE_CORE_v1.md): append-only SQLite event ledger, canonical serialization, SHA-256 hash chain, strict data minimization, and independent structural verification.
 - [System integration map](docs/INTEGRATION_MAP_v1.md): component ownership, evidence states, IVS-0R gates, and synchronization protocol.
 - [AG constitution](governance/AG_CONSTITUTION_v1.md): autonomy, consent, non-domination, evidence discipline, and recoverable execution.
