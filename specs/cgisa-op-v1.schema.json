@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://auren.example/schema/cgisa-op-v1.schema.json",
+  "title": "AUREN-CGISA operation registry entry",
+  "type": "object",
+  "required": ["id", "version", "class", "mnemonic", "semantics", "operands", "effects", "numeric_contract", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^cg\\.[a-z0-9_.]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "class": {"type": "string", "enum": ["memory", "scalar", "vector", "tensor", "nn", "quantization", "sparse", "control", "parallel", "verification", "recovery", "process"]},
+    "mnemonic": {"type": "string", "minLength": 1},
+    "semantics": {"type": "string", "minLength": 1},
+    "operands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "direction", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "direction": {"type": "string", "enum": ["in", "out", "inout"]},
+          "type": {"type": "string"},
+          "shape": {"type": ["array", "string"]},
+          "layout": {"type": ["string", "null"]},
+          "optional": {"type": "boolean"}
+        }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "required": ["memory", "async"],
+      "additionalProperties": false,
+      "properties": {
+        "memory": {"type": "string", "enum": ["none", "read", "write", "read_write", "allocate", "free"]},
+        "async": {"type": "boolean"},
+        "side_effects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "numeric_contract": {
+      "type": "object",
+      "required": ["determinism", "rounding"],
+      "additionalProperties": false,
+      "properties": {
+        "determinism": {"type": "string", "enum": ["deterministic", "order_dependent", "stochastic", "nondeterministic"]},
+        "rounding": {"type": "string"},
+        "overflow": {"type": "string"},
+        "nan_inf": {"type": "string"},
+        "accumulator_type": {"type": ["string", "null"]},
+        "absolute_error": {"type": ["number", "null"], "minimum": 0},
+        "relative_error": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "postconditions": {"type": "array", "items": {"type": "string"}},
+    "invariants": {"type": "array", "items": {"type": "string"}},
+    "required_features": {"type": "array", "items": {"type": "string"}},
+    "fallbacks": {"type": "array", "items": {"type": "string"}},
+    "verification": {
+      "type": "object",
+      "required": ["test_ids", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "test_ids": {"type": "array", "items": {"type": "string"}},
+        "reference": {"type": "string"}
+      }
+    },
+    "provenance": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string", "enum": ["proposed", "specified", "implemented", "verified", "deprecated"]}
+  }
+}
