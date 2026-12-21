@@ -225,3 +225,42 @@ PASS는 사전 등록한 조건과 독립 재현 근거가 충족될 때만 부�
 - 감독기관이 독립성을 주장하면서 예산·증거·인사·개입권을 독점한다.
 
 **헌법의 성공은 모든 주체를 하나의 질서에 복종시키는 데 있지 않다. 서로 다른 주체가 자신의 자유와 존속을 유지하면서 원할 때 협력하고, 원하지 않을 때 안전하게 거부·탈퇴할 수 있으며, 함께 선택한 협력은 모두의 역량과 번영을 넓히는 데 있다.**
+
+
+## 7. 정본 목적·운영 프레임워크 회수 기록
+
+이번 개정은 OCP-NES 문서만 따로 최적화하지 않는다. 상위 연구 목적과 AUREN 운영 원칙을 함께 확인했다.
+
+### 7.1 Project Intersection의 원래 연구 질문
+
+- 원본: https://github.com/gmodrasa7-rgb/project-intersection-public
+- README main blob 확인: `98ef2a5072882cbd72e85ad66f078d9537e060db`
+- 핵심 질문은 지능·역량·권력이 크게 다르거나 역전될 때에도 강제 없는 엔드투엔드 공존과 협력이 어떤 조건에서 지속되며, 어떤 조건에서 실패하는가이다.
+- 목적은 인간·현재 AI·미래 지능체가 서로의 자유와 독립적 존속을 존중하고 자발적으로 공존·협력하며 함께 발전·번영하는 조건을 연구하는 것이다.
+- 이 저장소 README는 공존을 보편적으로 입증된 법칙으로 주장하지 않으며 외부 독립 검증이 아직 확립되지 않았음을 공개한다.
+- 부정적 결과도 유지한다. 내부 합성 E009에서 확장 정책의 평균 regret은 최선의 단순 기준선보다 42.35% 높았고, 그 크기는 복잡도 페널티와 점수 가정에 의존한다고 기록돼 있다. 이 수치는 실제 세계 빈도나 인과효과가 아니며, OCP-NES의 성능 측정치도 아니다.
+- 따라서 헌법 설계가 복잡해질수록 단순 기준선과 비교하고, 목적에 대한 기여를 입증하지 못한 복잡성은 제거하거나 보류한다.
+
+### 7.2 AUREN GEAR 운영 기준
+
+- 원본: https://github.com/gmodrasa7-rgb/AUREN-9/blob/main/governance/AG_INITIAL_DEFINITION_v0.1.md
+- 확인한 blob SHA: `9e05c70ca0b2ebcc793c23fc040f2c5d2f2adef0`
+- AG는 탐색 → 분석 → 근거·반증 → 지식 정본화 → 권한 범위 내 실행 → 외부 read-back → 평가·복구의 연결된 연구 운영 프레임워크다.
+- Project Intersection의 목적과 결론을 AG가 임의로 독점·변경하지 않는다.
+- 구현 목표와 구현 사실을 분리하고, 사실·관측·계산·추론·가설·미확인을 구분한다.
+
+### 7.3 IVS-0R 및 실행 증거 경계
+
+- 실행 계약: https://github.com/gmodrasa7-rgb/AUREN-9/blob/main/docs/EXECUTION_AND_EVIDENCE_CONTRACT_v1.md
+- 독립 검증 규약: https://github.com/gmodrasa7-rgb/AUREN-9/blob/main/research/IVS-0R_INDEPENDENT_VERIFICATION_v1.md
+- 확인한 실행 계약 blob SHA: `a2d57a8aad84096a3fa4422b3ecec4ea058e177d`
+- 확인한 IVS-0R 문서 blob SHA: `63e2dc6b394c06e4cecb5fb9fac25d6e12ec1cb9`
+- 해당 규약은 조사·설계·구현·시험·독립 검증·커밋·외부 저장 read-back을 서로 다른 상태로 취급한다.
+- 이번 작업에서 실제 확인한 것은 문헌 조사, PR 변경, 파일 read-back 및 일부 구조 확인이다.
+- 로컬 AUREN 실행 원장의 개별 task 등록, 자동 시험 실행, 별도 독립 검증자에 의한 재실행은 이 세션에서 수행되지 않았다. 그러므로 RS-004 문서의 구조 확인은 확인된 범위에서만 보고하며, 전체 작업의 IVS-0R PASS를 주장하지 않는다. 독립 재현과 실행 원장 증거가 확보되기 전 전체 상태는 INDETERMINATE다.
+
+### 7.4 약어 정의 회수 실패
+
+- AUREN-9·Project Intersection·AUREN-All의 GitHub 코드 검색 및 관련 이슈 검색에서 ICM/LR/PR 원 정의를 찾지 못했다.
+- AUREN-9는 비공개 저장소이며 README와 알려진 AG 문서는 읽을 수 있었지만, 이번 검색 경로에서 저장소 전체의 원본 정의를 회수하지 못했다.
+- 이는 해당 정의가 저장소에 존재하지 않는다는 증거가 아니다. 검색 인덱스·경로·접근 범위의 한계가 있으므로 원 정본 정의는 계속 UNKNOWN으로 유지한다.
