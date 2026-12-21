@@ -333,11 +333,25 @@ Nature 2024 연구는 원본 분포를 보존하지 않고 생성 데이터로 �
 
 적용: 합성 데이터 자체를 금지하지 않는다. 원본·실제 관측·독립 실험 데이터의 보존, 데이터 계보, 희귀 분포, 출처별 성능, 반복 생성 편향을 측정한다.
 
-### 12.6 예측의 물리적·계산적 한계
+### 12.6 인간 생성 텍스트의 유효 재고와 새로운 정보원
+
+Villalobos 외 ICML 2024 연구는 당시 추세가 계속될 경우 모델 학습 데이터 수요가 공개 인간 생성 텍스트의 추정 재고와 2026~2032년 사이 비슷해질 수 있다고 전망했다. 이는 예측모형과 가정에 의존한 전망이지, 2026년에 데이터가 실제로 고갈되었다는 관측이 아니다. 연구는 데이터 효율 향상, 합성 데이터, 데이터가 풍부한 영역에서의 전이학습 등을 가능한 대응 경로로 논의한다.
+
+따라서 다음을 구분한다.
+
+- 공개 인간 텍스트의 유효 재고와 접근성.
+- 모든 인간 지식·경험·창작의 총량.
+- 비텍스트·멀티모달 데이터.
+- 새로운 현실 관측·과학 실험·로봇 탐색·상호작용으로 생성되는 정보.
+- 원본과 합성 자료의 품질·분포·권리·출처.
+
+적용: 정보 고갈은 이미 확정된 우주적 한계가 아니라 특정 데이터 종류·품질·접근 조건의 병목 가설로 기록한다. 기존 정보의 재조합만으로 무한한 신규 정보가 보장된다고 가정하지 않으며, 반대로 모든 정보원이 고갈되었다고 선언하지 않는다. 새로운 현실 관측과 독립적 실험은 기존 텍스트 재고에 없던 정보를 생성할 수 있다.
+
+### 12.7 예측의 물리적·계산적 한계
 
 Wolpert의 추론 장치 연구는 보편적이고 무오류인 물리적 추론 장치에 원리적 한계가 있음을 논증한다. 이를 우주에 대한 지식이 불가능하다는 주장으로 과장하지 않는다. OCP-NES에서는 완전 예측을 전제한 영구 지배의 정당화가 성립하지 않는다는 인식론적 경고로 제한해 적용한다.
 
-### 12.7 실질적 이의제기
+### 12.8 실질적 이의제기
 
 AI 결정에 대한 이의제기 문헌과 2026년 경로 검토는 권리가 문서에 존재하는 것과 실제로 접근·이해·독립 심사·결정 번복·구제를 받을 수 있는 것이 다르다고 지적한다.
 
@@ -491,6 +505,8 @@ AUREN-9의 IVS-0R 기준에 따라 PASS는 필요한 수용조건이 독립 재�
 - Shutdown Sabotage Propensities in Multi-Agent Systems, arXiv 2026: https://arxiv.org/abs/2609.28274
 - Coordinating AI Agent Emergency Shutdowns, arXiv 2026: https://arxiv.org/abs/2612.29291
 - Shumailov et al., model collapse, Nature 2024: https://www.nature.com/articles/s41586-024-07566-y
+- Villalobos et al., human-generated text data limits, ICML 2024: https://proceedings.mlr.press/v235/villalobos24a.html
+- Epoch AI, effective public human-text stock estimate (2024): https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data
 - Gerstgrasser et al., accumulating real and synthetic data, COLM 2024: https://arxiv.org/abs/2404.01413
 - Wolpert, Physical Limits of Inference: https://doi.org/10.1016/j.physd.2008.03.040
 - Kaminski & Urban, The Right to Contest AI: https://columbialawreview.org/content/the-right-to-contest-ai/
