@@ -299,7 +299,7 @@ Ostrom의 공동자원 거버넌스 연구는 참여적 규칙 제정, 현장 �
 
 ### 12.1 다중심 거버넌스
 
-Carlyle & Gruby의 체계적 검토는 다중심 거버넌스가 유연성·실험·학습·충격 복원력을 제공할 수 있지만, 조정 실패·외부효과·문맥 의존성도 존재하며 장기 변화와 피드백에 관한 실증 연구가 부족하다고 정리한다.
+Baldwin, Thiel, McGinnis, Kellner의 다중심 거버넌스 체계적 검토(2024)는 다중심 구조가 긍정적·부정적 결과 모두와 연결되며, 맥락·운영·결과·피드백과 장기 변화의 분석이 부족하다고 정리한다. 저자들은 Context–Operations–Outcomes–Feedbacks(COOF) 분석틀을 제안한다.
 
 적용: 연합을 단순한 기관 수가 아니라 실제 독립성·상호운용성·조정·책임·장기 피드백으로 평가한다.
 
@@ -483,7 +483,7 @@ AUREN-9의 IVS-0R 기준에 따라 PASS는 필요한 수용조건이 독립 재�
 
 ### 외부 선행연구
 - Ostrom, Nobel Lecture, Beyond Markets and States: https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf
-- Carlyle & Gruby, empirical research on polycentric governance: https://onlinelibrary.wiley.com/doi/full/10.1111/psj.12518
+- Baldwin, Thiel, McGinnis & Kellner, Empirical research on polycentric governance (Policy Studies Journal, 2024): https://onlinelibrary.wiley.com/doi/full/10.1111/psj.12518
 - Sociotechnical ecology of AI, power and governance: https://link.springer.com/article/10.1007/s43681-025-00902-6
 - Complex systems perspective in assessing risks in AI: https://pmc.ncbi.nlm.nih.gov/articles/PMC11558246/
 - MAFE, ICML 2026: https://proceedings.mlr.press/v306/lazri26a.html
