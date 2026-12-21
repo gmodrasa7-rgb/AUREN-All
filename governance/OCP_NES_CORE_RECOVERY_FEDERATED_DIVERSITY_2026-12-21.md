@@ -471,6 +471,6 @@ AUREN-9의 IVS-0R 기준에 따라 PASS는 필요한 수용조건이 독립 재�
 - Shutdown Sabotage Propensities in Multi-Agent Systems, arXiv 2026: https://arxiv.org/abs/2609.28274
 - Coordinating AI Agent Emergency Shutdowns, arXiv 2026: https://arxiv.org/abs/2612.29291
 - Shumailov et al., model collapse, Nature 2024: https://www.nature.com/articles/s41586-024-07566-y
-- Gerstgrasser et al., accumulating real and synthetic data, COLM 2024: https://proceedings.mlr.press/v306/lazri26a.html
+- Gerstgrasser et al., accumulating real and synthetic data, COLM 2024: https://arxiv.org/abs/2404.01413
 - Wolpert, Physical Limits of Inference: https://doi.org/10.1016/j.physd.2008.03.040
 - Kaminski & Urban, The Right to Contest AI: https://columbialawreview.org/content/the-right-to-contest-ai/
