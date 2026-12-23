@@ -25,8 +25,8 @@ def validate_record(record: Any) -> list[str]:
     if missing: return errors
     if not isinstance(record["record_id"], str) or not ID.fullmatch(record["record_id"]): errors.append("record_id must be an opaque stable identifier")
     if not isinstance(record["claim"], str) or not record["claim"].strip(): errors.append("claim must be non-empty")
-    if record["claim_kind"] not in CLAIM_KINDS: errors.append("unsupported claim_kind")
-    if record["status"] not in STATUSES: errors.append("unsupported status")
+    if not isinstance(record["claim_kind"], str) or record["claim_kind"] not in CLAIM_KINDS: errors.append("unsupported claim_kind")
+    if not isinstance(record["status"], str) or record["status"] not in STATUSES: errors.append("unsupported status")
     if not isinstance(record["author_role"], str) or not record["author_role"].strip(): errors.append("author_role must be non-empty")
     if not isinstance(record["created_at"], str) or "T" not in record["created_at"]: errors.append("created_at must be an ISO-8601 timestamp")
     if not isinstance(record["scope"], dict) or not record["scope"].get("conditions") or not record["scope"].get("limitations"):
@@ -42,7 +42,7 @@ def validate_record(record: Any) -> list[str]:
             if not isinstance(sid, str) or not ID.fullmatch(sid): errors.append(f"evidence[{i}].source_id invalid")
             if sid in seen: errors.append(f"duplicate evidence source_id: {sid}")
             seen.add(sid)
-            if item["source_type"] not in {"paper", "official_document", "repository", "dataset", "experiment", "conversation", "other"}: errors.append(f"evidence[{i}].source_type invalid")
+            if not isinstance(item["source_type"], str) or item["source_type"] not in {"paper", "official_document", "repository", "dataset", "experiment", "conversation", "other"}: errors.append(f"evidence[{i}].source_type invalid")
             if not isinstance(item["locator"], str) or not item["locator"].strip(): errors.append(f"evidence[{i}].locator missing")
             if not isinstance(item["supports"], bool): errors.append(f"evidence[{i}].supports must be boolean")
     if not isinstance(record["alternatives"], list) or not record["alternatives"]:
@@ -55,13 +55,13 @@ def validate_record(record: Any) -> list[str]:
     else:
         for i, test in enumerate(record["tests"]):
             if not isinstance(test, dict) or not {"test_id", "status", "failure_condition", "result_ref"}.issubset(test): errors.append(f"tests[{i}] incomplete"); continue
-            if test["status"] not in {"passed", "failed", "not_run", "blocked", "indeterminate"}: errors.append(f"tests[{i}].status invalid")
+            if not isinstance(test["status"], str) or test["status"] not in {"passed", "failed", "not_run", "blocked", "indeterminate"}: errors.append(f"tests[{i}].status invalid")
             if not test["failure_condition"]: errors.append(f"tests[{i}] missing failure_condition")
             if test["status"] == "not_run" and test["result_ref"] not in (None, ""): errors.append(f"tests[{i}] not_run must not claim a result_ref")
     review = record["independent_review"]
     if not isinstance(review, dict) or not {"state", "reviewer_id", "independent_of_author", "evidence_ref"}.issubset(review): errors.append("independent_review incomplete")
     else:
-        if review["state"] not in REVIEW_STATES: errors.append("independent_review.state invalid")
+        if not isinstance(review["state"], str) or review["state"] not in REVIEW_STATES: errors.append("independent_review.state invalid")
         if review["state"] == "passed" and (not review["reviewer_id"] or review["independent_of_author"] is not True or not review["evidence_ref"]):
             errors.append("passed independent review requires distinct reviewer, independence assertion, and evidence_ref")
     if record["status"] == "confirmed":
