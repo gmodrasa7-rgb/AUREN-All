@@ -42,7 +42,7 @@
 | REC-003 | 2026-09-15 pre-embodiment 원문·실험 데이터 | PARTIAL | 원본·해시·실행영수증 교차대조 |
 | REC-004 | Interest/Boredom/Resonance 실험 | DESIGNED_NOT_RUN / PARTIAL | 고정 입력·실행·결과·독립 재현 |
 | REC-005 | CTK·PR/LR/TR·Resonance Regeneration 계보 | PARTIAL | 최신·이전 버전과 반례 연결 |
-| REC-006 | OCP v0.15 전체 §0–§56 및 요구조건 §0–§42 추적성 | OPEN | 전체 절별 claim/evidence/test 매핑 |
+| REC-006 | OCP v0.1–v0.15 및 요구조건 §0–§42 추적성 | PARTIAL: 30개 KO/EN 파일의 SHA·절 수 read-back 완료, 의미 동등성 및 절별 claim/evidence/test 매핑 미완료 | 전체 절별 semantic diff와 claim/evidence/test 매핑 |
 | REC-007 | E-OCP-003~013 원본·영수증 | PARTIAL | 각 실험별 코드·입력·결과·해시 |
 | REC-008 | 2026-10-12~13 결정 대화 원문 | NOT_RECOVERED | private RGBM lineage 원문 |
 | REC-009 | PR #21/#22 검토·병합 여부 | OPEN / DRAFT | diff, CI, 리뷰, 독립 승인 |
@@ -89,3 +89,26 @@
 2026-12-20 PR #22 통합문서 및 일부 이전 요약에 기재된 OCP v0.15 §0–§56은 위 동일 파일·동일 blob과 일치하지 않는다. 이 번호 범위는 현재 정본의 전체 절 범위로 인용하지 않는다. 해당 문서가 특정 하위 범위만 의미했는지, 작성 중 번호 매핑 오류인지 추가 대조 전까지 `LINEAGE_DISCREPANCY_OPEN`으로 보존한다.
 
 통합 유기육체 요구사항 v0.1 KO는 별도 파일 SHA `b1e9b399429eb4472cbf824bc2cb7339ee91a787`, 521 lines이며 §0–§42를 포함한다. 두 문서의 번호체계는 서로 다른 문서의 독립 번호체계로 유지한다.
+
+## 2026-12-23 추가 원본 회수 및 실험 판독
+
+### OCP 정본 계보
+비공개 `rgbm-lab-improvements`의 main tree에서 `OCP_v0_1`부터 `OCP_v0_15`까지 한국어·영어 30개 파일을 확인하고 모두 read-back했다. 파일별 blob SHA, 줄 수, 최상위 절 수는 [OCP_CANONICAL_LINEAGE_MANIFEST_V0_1.json](../recovery/OCP_CANONICAL_LINEAGE_MANIFEST_V0_1.json)에 기록했다.
+
+- v0.1: 65개 절 제목, KO/EN 각각 read-back.
+- v0.2–v0.15: 모든 버전의 KO/EN 절 제목 개수 일치.
+- v0.15: 동일 blob SHA가 main, PR #21 head, PR #22 head에서 확인됐으며 실제 범위는 §0–§114(115개 최상위 절).
+- 주의: 절 수 일치는 번역의 의미 동등성·내용 완전성을 증명하지 않는다. 15개 버전의 의미 차이, 누락·추가·삭제·충돌 분석은 아직 미완료.
+
+### 실험 원본에서 확인한 결과
+- **E-OCP-003 v0.3:** 5-seed 합성 탐색 실험. evaluator capture, candidate capture, correlated postcheck, adversarial information dependence 등에서 취약성이 관찰됐다. 독립 postcheck는 합성모형 안에서 위험을 낮췄으나 선택률도 낮췄고, 상관된 실패원인이 있으면 효과가 감소했다. 현실 위험률 추정은 금지이며 외부타당도 없음.
+- **E-OCP-004:** 단일 seed 합성 power-amplification 실험. 구조적 제약 유무에 따른 모델 출력 차이를 보여주지만, 입력 방정식·분포 가정에 의존하며 현실 위험률이 아니다.
+- **E-OCP-005:** 100,000회 합성 shock 실험. mixed-substrate 모델의 synthetic catastrophic frequency가 organic monoculture보다 낮게 나왔지만, 저항값이 가정된 결과다. 현실 확률·생물학적 다양성 우월성 증거가 아니다.
+- **E-OCP-011:** DESIGN / NOT RUN.
+- **E-OCP-012:** deterministic backsolve / 경험 기준선 사용. 미래 기술 성공확률 추정 아님.
+- **E-OCP-013:** DESIGN / NOT EXECUTED. 동일 계보 pre/post, independent evaluator, role reversal, cross-lineage replication을 요구한다.
+
+### 새로 확인된 중요 교정
+이전 요약에서 OCP v0.1–v0.14를 미회수로 취급한 부분은 수정한다. 현재 비공개 저장소 main에서 v0.1–v0.15의 KO/EN 원본 파일을 모두 찾았다. 다만 원본 파일이 저장소에 있다는 것과 역사적 대화 원문까지 회수했다는 것은 다르다. 2025년 및 2026년 1–7월 대화 원문은 여전히 NOT_RECOVERED다.
+
+또한 PR #21/#22는 API read-back 기준 OPEN / DRAFT / NOT MERGED다. 해당 PR 문서가 OCP v0.15를 §0–§56으로 표기한 부분은 현재 동일한 v0.15 blob의 실제 §0–§114 범위와 불일치하므로 `LINEAGE_DISCREPANCY_OPEN`으로 보존한다.
