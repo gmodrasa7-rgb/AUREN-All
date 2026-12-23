@@ -1,0 +1,49 @@
+{
+  "record_id": "ocp-canon-hold-001",
+  "claim": "The OCP-NES constitutional candidate should remain a working candidate and should not be promoted to canonical status on the evidence recorded in the 2026-12-23 audit.",
+  "claim_kind": "inference",
+  "status": "inferred",
+  "author_role": "audit-synthesis",
+  "created_at": "2026-12-23T21:00:00+09:00",
+  "scope": {
+    "conditions": [
+      "Audit scope and gate results reported on 2026-12-23"
+    ],
+    "limitations": [
+      "This is a workflow recommendation, not a final judgment on the constitution's normative validity",
+      "Prior canonical versions and historical source recovery remain incomplete"
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "ocp-audit-2026-12-23",
+      "source_type": "repository",
+      "locator": "https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/research/OCP-NES/audits/OCP-NES_AG_IVS0R_AUDIT_2026-12-23_KO.md",
+      "supports": true
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "hold-too-conservative",
+      "explanation": "Some constitutional principles may be independently defensible even while the full candidate remains unverified.",
+      "discriminating_test": "Evaluate each principle as a separate claim with its own source set, counterexamples, and review."
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "canonical-lineage-recovery",
+      "status": "not_run",
+      "failure_condition": "Recovered historical canon changes the dependency or authority status of the candidate.",
+      "result_ref": null
+    }
+  ],
+  "independent_review": {
+    "state": "pending",
+    "reviewer_id": null,
+    "independent_of_author": false,
+    "evidence_ref": null
+  },
+  "dependencies": [
+    "ocp-e009-regret-001"
+  ]
+}
