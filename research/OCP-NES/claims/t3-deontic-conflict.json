@@ -1,0 +1,48 @@
+{
+  "record_id": "t3-deontic-conflict",
+  "claim": "Standard Deontic Logic can trivialize when contradictory obligations are admitted; conflict-tolerant and defeasible alternatives exist.",
+  "claim_kind": "source_claim",
+  "status": "supported",
+  "author_role": "research-synthesis",
+  "created_at": "2026-12-23T21:00:00+09:00",
+  "scope": {
+    "conditions": [
+      "Initial literature scan conducted 2026-12-23; sources listed below"
+    ],
+    "limitations": [
+      "Narrative source synthesis only",
+      "No independent reviewer or replication",
+      "Does not establish a constitutional rule or settle normative disagreement"
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "sep-deontic-logic",
+      "source_type": "other",
+      "locator": "https://plato.stanford.edu/entries/logic-deontic/",
+      "supports": true
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "t3-deontic-conflict-alt",
+      "explanation": "The constitutional cases may be better handled by ordinary legal procedures or explicit priority rules rather than a new formal logic.",
+      "discriminating_test": "Compare additional primary and critical sources; inspect source methods and scope."
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "t3-deontic-conflict-test",
+      "status": "not_run",
+      "failure_condition": "A complete SDL formalization handles all registered conflict cases without explosion, loss of inference, or ambiguity.",
+      "result_ref": null
+    }
+  ],
+  "independent_review": {
+    "state": "pending",
+    "reviewer_id": null,
+    "independent_of_author": false,
+    "evidence_ref": null
+  },
+  "dependencies": []
+}
