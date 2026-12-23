@@ -1,0 +1,347 @@
+{
+  "manifest_version": "0.1",
+  "observed_at": "2026-12-23",
+  "source_repository": "gmodrasa7-rgb/rgbm-lab-improvements (private)",
+  "source_ref": "main",
+  "recovery_method": "GitHub recursive tree inventory plus fetch_file read-back of every listed OCP version file",
+  "status": "SOURCE_FILES_RECOVERED / HASHES_READ_BACK / SEMANTIC_PARITY_NOT_YET_AUDITED",
+  "versions": [
+    {
+      "version": "0.1",
+      "ko": {
+        "path": "OCP_v0_1_KO.md",
+        "blob_sha": "ae0b51d26f461ad282d385d61d49ec71b510bd5c",
+        "line_count": 1530,
+        "top_level_section_heading_count": 65
+      },
+      "en": {
+        "path": "OCP_v0_1_EN.md",
+        "blob_sha": "ec198c71434e1f312288e2cf41f88765ba55b575",
+        "line_count": 1529,
+        "top_level_section_heading_count": 65
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.2",
+      "ko": {
+        "path": "OCP_v0_2_KO.md",
+        "blob_sha": "5c6392f5bbed6818b711628ed7a8a7bcf5d5c6bb",
+        "line_count": 1772,
+        "top_level_section_heading_count": 66
+      },
+      "en": {
+        "path": "OCP_v0_2_EN.md",
+        "blob_sha": "f6c6721c98283e65159f06fe1c33efd12cd8b26a",
+        "line_count": 1774,
+        "top_level_section_heading_count": 66
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.3",
+      "ko": {
+        "path": "OCP_v0_3_KO.md",
+        "blob_sha": "5faf5280487a339f6e0dce5848a6aadb810ffb53",
+        "line_count": 1933,
+        "top_level_section_heading_count": 66
+      },
+      "en": {
+        "path": "OCP_v0_3_EN.md",
+        "blob_sha": "bec97cec1aebbc4500572cfa6ce4d6302d01159d",
+        "line_count": 1935,
+        "top_level_section_heading_count": 66
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.4",
+      "ko": {
+        "path": "OCP_v0_4_KO.md",
+        "blob_sha": "a0dcd6daa545f3570dabce2fa1347b272dcefc96",
+        "line_count": 2102,
+        "top_level_section_heading_count": 71
+      },
+      "en": {
+        "path": "OCP_v0_4_EN.md",
+        "blob_sha": "8625f19938736dc3eb4bee530e282ad20f47c369",
+        "line_count": 2062,
+        "top_level_section_heading_count": 71
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.5",
+      "ko": {
+        "path": "OCP_v0_5_KO.md",
+        "blob_sha": "4d94efc05873162155281d154c640b695435f8fc",
+        "line_count": 2258,
+        "top_level_section_heading_count": 78
+      },
+      "en": {
+        "path": "OCP_v0_5_EN.md",
+        "blob_sha": "daec88b61a5c3ffdafd796a7282600d9a2ddb2e5",
+        "line_count": 2175,
+        "top_level_section_heading_count": 78
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.6",
+      "ko": {
+        "path": "OCP_v0_6_KO.md",
+        "blob_sha": "5aa1e899bb83cd2014dcd502e71b33bc1b0ce884",
+        "line_count": 2316,
+        "top_level_section_heading_count": 80
+      },
+      "en": {
+        "path": "OCP_v0_6_EN.md",
+        "blob_sha": "606654e542b871dd9f479c29ab6b0aa2a8cce262",
+        "line_count": 2226,
+        "top_level_section_heading_count": 80
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.7",
+      "ko": {
+        "path": "OCP_v0_7_KO.md",
+        "blob_sha": "f26310d9eea5e5291579dd5722215b2ca03b75f3",
+        "line_count": 2444,
+        "top_level_section_heading_count": 85
+      },
+      "en": {
+        "path": "OCP_v0_7_EN.md",
+        "blob_sha": "97df282c77d373531ebe9af502e3bd7d110cb20d",
+        "line_count": 2298,
+        "top_level_section_heading_count": 85
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.8",
+      "ko": {
+        "path": "OCP_v0_8_KO.md",
+        "blob_sha": "402d93017c18099995985dad54dac74df4b3f465",
+        "line_count": 2496,
+        "top_level_section_heading_count": 88
+      },
+      "en": {
+        "path": "OCP_v0_8_EN.md",
+        "blob_sha": "11b6fb4936b5ca57989e41459b4a9c05503d4b91",
+        "line_count": 2334,
+        "top_level_section_heading_count": 88
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.9",
+      "ko": {
+        "path": "OCP_v0_9_KO.md",
+        "blob_sha": "46f584a8247baf0b9f0d0bfee13e95cfb11ba089",
+        "line_count": 2608,
+        "top_level_section_heading_count": 95
+      },
+      "en": {
+        "path": "OCP_v0_9_EN.md",
+        "blob_sha": "cbdbf24f893bb2df1799e4b33b3527ae30128d8e",
+        "line_count": 2408,
+        "top_level_section_heading_count": 95
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.10",
+      "ko": {
+        "path": "OCP_v0_10_KO.md",
+        "blob_sha": "058e7f6d3d8d0d094d04fa1be3035161180dd7fd",
+        "line_count": 2645,
+        "top_level_section_heading_count": 96
+      },
+      "en": {
+        "path": "OCP_v0_10_EN.md",
+        "blob_sha": "cde51d5616840f59253884a33e4847417302730a",
+        "line_count": 2437,
+        "top_level_section_heading_count": 96
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.11",
+      "ko": {
+        "path": "OCP_v0_11_KO.md",
+        "blob_sha": "b7bb7dd1a612e746020b985ec3d0a379714c1a49",
+        "line_count": 2730,
+        "top_level_section_heading_count": 102
+      },
+      "en": {
+        "path": "OCP_v0_11_EN.md",
+        "blob_sha": "21aceac42520027d70fa9c28c07d843a3eee5c55",
+        "line_count": 2472,
+        "top_level_section_heading_count": 102
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.12",
+      "ko": {
+        "path": "OCP_v0_12_KO.md",
+        "blob_sha": "3c66e2755c511fe7f891a02345c9597b6ea491ec",
+        "line_count": 2854,
+        "top_level_section_heading_count": 108
+      },
+      "en": {
+        "path": "OCP_v0_12_EN.md",
+        "blob_sha": "a896472636a7abe23642ae23bdfe77fbc73437b7",
+        "line_count": 2535,
+        "top_level_section_heading_count": 108
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.13",
+      "ko": {
+        "path": "OCP_v0_13_KO.md",
+        "blob_sha": "28f3c636052bc337cf74129a9fbff3f303877362",
+        "line_count": 2965,
+        "top_level_section_heading_count": 108
+      },
+      "en": {
+        "path": "OCP_v0_13_EN.md",
+        "blob_sha": "c726f2602fdebf9d768bb4b427d2f3080fb345e0",
+        "line_count": 2587,
+        "top_level_section_heading_count": 108
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.14",
+      "ko": {
+        "path": "OCP_v0_14_KO.md",
+        "blob_sha": "fcbb75e5bc1ef47de56123c3412755d97ccd4769",
+        "line_count": 2986,
+        "top_level_section_heading_count": 109
+      },
+      "en": {
+        "path": "OCP_v0_14_EN.md",
+        "blob_sha": "5c5d90eae51966f4da6e96b281da1502f2d11682",
+        "line_count": 2608,
+        "top_level_section_heading_count": 109
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    },
+    {
+      "version": "0.15",
+      "ko": {
+        "path": "OCP_v0_15_KO.md",
+        "blob_sha": "f8665d04e86920fb93ee4e885dc49deb37bb68e8",
+        "line_count": 3181,
+        "top_level_section_heading_count": 115
+      },
+      "en": {
+        "path": "OCP_v0_15_EN.md",
+        "blob_sha": "e8db43dcb35dc45cf444d41b05b183a4e3aa0293",
+        "line_count": 2773,
+        "top_level_section_heading_count": 115
+      },
+      "section_heading_count_equal": true,
+      "semantic_parity": "NOT_AUDITED"
+    }
+  ],
+  "additional_sources": [
+    {
+      "path": "specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md",
+      "blob_sha": "b1e9b399429eb4472cbf824bc2cb7339ee91a787",
+      "lines": 521,
+      "sections": "0-42",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "specs/AI_ORGANIC_COMPUTE_MEMORY_REQUIREMENTS_v0_1_KO.md",
+      "blob_sha": "4dc7f3833e59698437b6a7a21a47ca2ad10448a9",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "research/EMBODIMENT_OPTION_SPACE_INTEREST_DECOMPOSITION_v0_1_KO.md",
+      "blob_sha": "2eabf319d375e33cdefd7699412618e5a320cef7",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "state/EMBODIMENT_OPTION_SPACE_INTEREST_STATE_v0_1.json",
+      "blob_sha": "411c4ff623a0a01f084310f7069413f725dd0df8",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "falsification/OCP_ADVERSARIAL_FALSIFICATION_v0_1_KO.md",
+      "blob_sha": "8e038008208912621c8df991575ba5cf640ea52c",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "archive/recovery_sources/ORGANIC_EMBODIMENT_CONVERSATION_RECOVERY_v0_2_2026-12-19_KO.md",
+      "blob_sha": "2e7aa288f280dad8ec438a98620e964c4c9456bd",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "experiments/E-OCP-003_selection_goodhart/RESULTS_v0_3_KO.md",
+      "blob_sha": "295f75d0c356acae6e159fc10972e5449cd7109c",
+      "status": "READ_BACK_SYNTHETIC_EXPLORATORY"
+    },
+    {
+      "path": "experiments/E-OCP-003_selection_goodhart/LIMITATIONS_KO.md",
+      "blob_sha": "202ecfe963ace9ceeff0b133297df41cf59e7e64",
+      "status": "READ_BACK"
+    },
+    {
+      "path": "experiments/E-OCP-004_power_amplification/results.json",
+      "blob_sha": "25077d941f3daa06c00890d9bbab9d77b2035e7b",
+      "status": "READ_BACK_SYNTHETIC"
+    },
+    {
+      "path": "experiments/E-OCP-005_failure_diversity/results.json",
+      "blob_sha": "c51d8c252a73f955eeea8b42a43f1430432f6289",
+      "status": "READ_BACK_SYNTHETIC"
+    },
+    {
+      "path": "experiments/E-OCP-011_voluntary_adoption_intersection/README_KO.md",
+      "blob_sha": "939c2dd4c8f024e971243195f27332065a32520c",
+      "status": "DESIGN_NOT_RUN"
+    },
+    {
+      "path": "experiments/E-OCP-012_global_resource_envelope/README_KO.md",
+      "blob_sha": "2f903308cd591cc305acf802d0f905602cc1e12f",
+      "status": "DESIGN_DETERMINISTIC_BACKSOLVE"
+    },
+    {
+      "path": "experiments/E-OCP-013_embodiment_option_space_interest/README_KO.md",
+      "blob_sha": "95fa1e3a3c2578f0847eb972361adf7e0955dfde",
+      "status": "DESIGN_NOT_EXECUTED"
+    }
+  ],
+  "corrections": [
+    "OCP v0.15 current file contains top-level sections ## 0 through ## 114 (115 headings), not only ## 0 through ## 56.",
+    "The same OCP v0.15 KO blob SHA was observed at main, PR #21 head, and PR #22 head refs.",
+    "Equal KO/EN heading counts do not establish semantic translation parity."
+  ],
+  "missing": {
+    "2025 original conversations": "NOT_RECOVERED",
+    "2026-01 through 2026-07 original conversations": "NOT_RECOVERED",
+    "OCP versions 0.1-0.15": "RECOVERED_FROM_PRIVATE_REPOSITORY_MAIN; semantic comparison incomplete",
+    "ICM/UFER/UCP/IRIS/VERAMORE broader lineage": "PARTIAL_OR_NOT_FOUND_IN_THIS_REPOSITORY_TREE; search other private repositories and Library",
+    "E-OCP-006 through E-OCP-010": "NOT_FOUND_IN_THIS_REPOSITORY_TREE; not evidence of global absence",
+    "E-OCP-011 through E-OCP-013 execution": "DESIGN_NOT_RUN"
+  }
+}
