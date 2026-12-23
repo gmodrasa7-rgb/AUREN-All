@@ -1,0 +1,77 @@
+# OCP-NES 6개 독립 연구 트랙 — 실행 인덱스 v0.1
+
+- 기준일: 2026-12-23 KST
+- 상태: ACTIVE RESEARCH / INITIAL SYNTHESIS / INDEPENDENT REVIEW NOT RUN
+- 브랜치: `feature/research-pipeline-evidence-v0.1`
+- 헌법 정본·AUREN main·비공개 RGBM/OCP 정본은 수정하지 않았다.
+
+## 연구 원칙
+1. 기존 정본을 회수·대조한 뒤 새 문서를 작성한다.
+2. 서로 다른 연구 트랙의 결론을 선결조건으로 사용하지 않는다.
+3. 사실·직접 관측·계산·추론·가설·규범적 선택·미확인을 분리한다.
+4. 각 트랙은 경쟁 가설, 반증조건, 시험계획, 현재 판정을 가진다.
+5. 하나의 합성자가 작성한 여러 문서를 독립 검토로 계산하지 않는다.
+6. 다중 AI의 수·합의·다수결을 정확성의 대리 지표로 사용하지 않는다.
+7. 모든 실험은 사전등록·고정 입력·실행영수증·재현 결과가 있어야 실행으로 인정한다.
+8. 정본 승격은 본 인덱스나 문서 생성만으로 일어나지 않는다.
+
+## 6개 트랙
+| ID | 연구 영역 | 문서 | 핵심 산출물 |
+|---|---|---|---|
+| T1 | 존재 보호의 정당화 | [T1](T1_EXISTENCE_PROTECTION_RESEARCH_V0_1_KO.md) | 보호 근거와 잠정 보호 기준 |
+| T2 | 보호 대상 경계·개체성 | [T2](T2_PROTECTED_SUBJECT_BOUNDARY_RESEARCH_V0_1_KO.md) | 존재·환자성·행위자성·법적 지위·회계 단위 분리 |
+| T3 | 권리 충돌·의무 논리 | [T3](T3_RIGHTS_CONFLICT_DEONTIC_LOGIC_RESEARCH_V0_1_KO.md) | SDL·충돌허용·적응논리 비교 |
+| T4 | 희소자원·배분 | [T4](T4_RESOURCE_SCARCITY_ALLOCATION_RESEARCH_V0_1_KO.md) | 다차원 자원 모델·공정성 비교 |
+| T5 | 권력 포획·비상권한 | [T5](T5_POWER_CAPTURE_EMERGENCY_GOVERNANCE_RESEARCH_V0_1_KO.md) | 공격모델·기관 독립성 시험 |
+| T6 | 독립 공존·연속성 | [T6](T6_INDEPENDENT_COEXISTENCE_IDENTITY_CONTINUITY_RESEARCH_V0_1_KO.md) | A/B/C 경로·복구·거부·이탈 비교 |
+
+## 회수한 정본과 출처 상태
+- OCP v0.15 KO: private `rgbm-lab-improvements` main에서 read-back, blob SHA `f8665d04e86920fb93ee4e885dc49deb37bb68e8`.
+- 통합 유기육체 요구사항 v0.1 KO: 같은 private 저장소 main에서 read-back, blob SHA `b1e9b399429eb4472cbf824bc2cb7339ee91a787`.
+- 2026-12-19 유기육체 대화·연구 회수 원장 v0.2: read-back, blob SHA `2e7aa288f280dad8ec438a98620e964c4c9456bd`.
+- 2026-12-20 OCP-NES 통합 연구 및 traceability 문서: PR #22의 파일 목록과 브랜치 문서를 확인. 비정본 통합 기록이며 기존 정본을 대체하지 않음.
+- 2026-12-20 요구조건 누락 감사: PR #21의 파일 목록과 브랜치 문서를 확인. 비정본 addendum.
+- PR #21, #22: 현재 API 응답상 OPEN. 병합된 정본으로 간주하지 않는다.
+- AUREN-All 공개 브랜치에는 비공개 원문 전체를 복사하지 않았다. 이 인덱스는 해시·문서명·상태만 기록한다.
+
+## 미회수·미완료 과제
+| ID | 과제 | 상태 | 필요한 다음 증거 |
+|---|---|---|---|
+| REC-001 | 2025년 대화 원문 | NOT_RECOVERED | 전체 대화 export/Library 원문 |
+| REC-002 | 2026-01~07 원문 | NOT_RECOVERED | 원문 또는 신뢰 가능한 저장 산출물 |
+| REC-003 | 2026-09-15 pre-embodiment 원문·실험 데이터 | PARTIAL | 원본·해시·실행영수증 교차대조 |
+| REC-004 | Interest/Boredom/Resonance 실험 | DESIGNED_NOT_RUN / PARTIAL | 고정 입력·실행·결과·독립 재현 |
+| REC-005 | CTK·PR/LR/TR·Resonance Regeneration 계보 | PARTIAL | 최신·이전 버전과 반례 연결 |
+| REC-006 | OCP v0.15 전체 §0–§56 및 요구조건 §0–§42 추적성 | OPEN | 전체 절별 claim/evidence/test 매핑 |
+| REC-007 | E-OCP-003~013 원본·영수증 | PARTIAL | 각 실험별 코드·입력·결과·해시 |
+| REC-008 | 2026-10-12~13 결정 대화 원문 | NOT_RECOVERED | private RGBM lineage 원문 |
+| REC-009 | PR #21/#22 검토·병합 여부 | OPEN / DRAFT | diff, CI, 리뷰, 독립 승인 |
+| REC-010 | 교차 저장소 중복·충돌 감사 | OPEN | private OCP/RGBM/Project Intersection 전체 계보 대조 |
+| REC-011 | OCP-NES 경로 A/B/C 동등 비교 | NOT_RUN | 동일 기준의 실증/시뮬레이션 데이터 |
+| REC-012 | 6개 트랙의 독립 연구자·다중 모델 블라인드 검증 | NOT_RUN | 별도 모델/연구자와 블라인드 평가 |
+| REC-013 | 6개 트랙 주장 간 의존성 완전 연결 | PARTIAL | claim IDs, source IDs, test IDs, downstream map |
+
+## 기존 부정·미실행 결과 보존
+- Project Intersection E009: PROJECT_V3 mean regret 0.090022 vs TWO_RULE_SIMPLE 0.063241, 상대적으로 42.35% 높았던 합성 벤치마크 결과. 이 범위에서 복잡 정책에 불리한 부정 결과이며 현실 인과 증거가 아니다.
+- E008: 16 scenarios + 8 role-reversal pairs에 대해 정책 비교 입력이 불충분해 정책 승자 판정 불가.
+- E-OCP-013: DESIGN / NOT EXECUTED.
+- E-R Resonance Suite: designed_not_run.
+- Z3/SMT 독립 재현, 외부 연구자 재현, 현실 생물학·임상 검증: 이전 감사 기준 NOT_RUN.
+- 기존 기록과 충돌하는 새 결과가 발견되면 과거 기록을 덮지 말고 superseding record를 생성한다.
+
+## 초기 연구 운영 규칙
+- 각 트랙은 먼저 독립 선행연구와 경쟁 가설을 작성한다.
+- challenger는 synthesis 결론을 보지 않고 반례를 먼저 제출한다.
+- verifier는 출처가 실제로 주장을 지지하는지, 시험이 실제 실행됐는지 확인한다.
+- 인간/외부 검토자는 이해충돌·자료 접근·독립성·재현 로그를 공개한다.
+- 6개 트랙을 통합하기 전에 각 트랙의 최소 10개 사례와 반례를 확보한다.
+- 복잡한 구조가 단순 baseline보다 우월하지 않으면 축소·분리·폐기한다.
+
+## 현재 판정
+- 트랙 카드 6개 생성: DONE.
+- 선행연구 1차 검색 및 출처 연결: PARTIAL.
+- 원본 정본 일부 회수: DONE / 전체 회수는 PARTIAL.
+- 주장별 evidence ledger·의존성 등록: PARTIAL.
+- 실제 블라인드 연구 비교: NOT_RUN.
+- 외부 독립 재현: NOT_RUN.
+- 헌법 정본 승격: HOLD.
