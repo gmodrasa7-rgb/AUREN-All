@@ -30,4 +30,11 @@ class ResearchRecordTests(unittest.TestCase):
         r = self.base(); r["alternatives"] = []
         self.assertTrue(any("alternatives" in e for e in validate_record(r)))
 
+    def test_malformed_unhashable_fields_return_errors_not_exceptions(self):
+        r = self.base()
+        r["status"] = []
+        r["claim_kind"] = {}
+        r["evidence"][0]["source_id"] = []
+        self.assertTrue(validate_record(r))
+
 if __name__ == "__main__": unittest.main()
