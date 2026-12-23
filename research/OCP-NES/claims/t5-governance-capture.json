@@ -1,0 +1,54 @@
+{
+  "record_id": "t5-governance-capture",
+  "claim": "Comparative constitutional design treats emergency powers as a concentration-of-power risk and identifies time, scope, legislative, and judicial safeguards; commons-governance design principles have empirical support but are not universal blueprints.",
+  "claim_kind": "source_claim",
+  "status": "supported",
+  "author_role": "research-synthesis",
+  "created_at": "2026-12-23T21:00:00+09:00",
+  "scope": {
+    "conditions": [
+      "Initial literature scan conducted 2026-12-23; sources listed below"
+    ],
+    "limitations": [
+      "Narrative source synthesis only",
+      "No independent reviewer or replication",
+      "Does not establish a constitutional rule or settle normative disagreement"
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "oecd-constitutions-emergency",
+      "source_type": "official_document",
+      "locator": "https://www.oecd.org/en/publications/constitutions-in-oecd-countries-a-comparative-study_ccb3ca1b-en/full-report/component-6.html",
+      "supports": true
+    },
+    {
+      "source_id": "cox-arnold-villamayor-2010",
+      "source_type": "paper",
+      "locator": "https://doi.org/10.5751/ES-03704-150438",
+      "supports": true
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "t5-governance-capture-alt",
+      "explanation": "Institutional outcomes may depend more on political context and enforcement than formal safeguards.",
+      "discriminating_test": "Compare additional primary and critical sources; inspect source methods and scope."
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "t5-governance-capture-test",
+      "status": "not_run",
+      "failure_condition": "Cross-context evidence shows the listed safeguards have no relationship to reduced capture or emergency overreach.",
+      "result_ref": null
+    }
+  ],
+  "independent_review": {
+    "state": "pending",
+    "reviewer_id": null,
+    "independent_of_author": false,
+    "evidence_ref": null
+  },
+  "dependencies": []
+}
