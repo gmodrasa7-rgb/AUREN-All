@@ -39,9 +39,11 @@ def validate_record(record: Any) -> list[str]:
             if not isinstance(item, dict) or not {"source_id", "source_type", "locator", "supports"}.issubset(item):
                 errors.append(f"evidence[{i}] requires source_id, source_type, locator, supports"); continue
             sid = item["source_id"]
-            if not isinstance(sid, str) or not ID.fullmatch(sid): errors.append(f"evidence[{i}].source_id invalid")
-            if sid in seen: errors.append(f"duplicate evidence source_id: {sid}")
-            seen.add(sid)
+            if not isinstance(sid, str) or not ID.fullmatch(sid):
+                errors.append(f"evidence[{i}].source_id invalid")
+            else:
+                if sid in seen: errors.append(f"duplicate evidence source_id: {sid}")
+                seen.add(sid)
             if not isinstance(item["source_type"], str) or item["source_type"] not in {"paper", "official_document", "repository", "dataset", "experiment", "conversation", "other"}: errors.append(f"evidence[{i}].source_type invalid")
             if not isinstance(item["locator"], str) or not item["locator"].strip(): errors.append(f"evidence[{i}].locator missing")
             if not isinstance(item["supports"], bool): errors.append(f"evidence[{i}].supports must be boolean")
