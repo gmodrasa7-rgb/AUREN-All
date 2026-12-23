@@ -1,0 +1,47 @@
+{
+  "record_id": "ocp-e009-regret-001",
+  "claim": "The 2026-12-23 OCP-NES audit records that PROJECT_V3 mean regret was 0.090022 versus 0.063241 for TWO_RULE_SIMPLE, a 42.35% relative increase; this is a negative result for that benchmark scope, not a general proof that complex constitutions are inferior.",
+  "claim_kind": "observation",
+  "status": "observed",
+  "author_role": "audit-extraction",
+  "created_at": "2026-12-23T21:00:00+09:00",
+  "scope": {
+    "conditions": [
+      "E009 benchmark as reported in OCP-NES AG/IVS-0R audit dated 2026-12-23"
+    ],
+    "limitations": [
+      "Underlying raw benchmark files and independent rerun were not inspected in this record",
+      "Does not generalize beyond the benchmark design"
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "ocp-audit-2026-12-23",
+      "source_type": "repository",
+      "locator": "https://github.com/gmodrasa7-rgb/AUREN-All/blob/main/research/OCP-NES/audits/OCP-NES_AG_IVS0R_AUDIT_2026-12-23_KO.md",
+      "supports": true
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "e009-scope-effect",
+      "explanation": "The measured disadvantage may depend on scenario selection, objective definition, or implementation details rather than complexity alone.",
+      "discriminating_test": "Re-run the frozen benchmark and preregistered variants against the same simple baseline."
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "e009-independent-rerun",
+      "status": "not_run",
+      "failure_condition": "Independent rerun fails to reproduce the reported regret ordering or the benchmark data are incomplete.",
+      "result_ref": null
+    }
+  ],
+  "independent_review": {
+    "state": "pending",
+    "reviewer_id": null,
+    "independent_of_author": false,
+    "evidence_ref": null
+  },
+  "dependencies": []
+}
