@@ -1,0 +1,54 @@
+{
+  "record_id": "t2-fission-identity",
+  "claim": "Psychological continuity accounts face a branching/fission problem for numerical personal identity; identity, continuity, and individuation therefore require separate treatment.",
+  "claim_kind": "source_claim",
+  "status": "supported",
+  "author_role": "research-synthesis",
+  "created_at": "2026-12-23T21:00:00+09:00",
+  "scope": {
+    "conditions": [
+      "Initial literature scan conducted 2026-12-23; sources listed below"
+    ],
+    "limitations": [
+      "Narrative source synthesis only",
+      "No independent reviewer or replication",
+      "Does not establish a constitutional rule or settle normative disagreement"
+    ]
+  },
+  "evidence": [
+    {
+      "source_id": "sep-personal-identity",
+      "source_type": "other",
+      "locator": "https://plato.stanford.edu/entries/identity-personal/",
+      "supports": true
+    },
+    {
+      "source_id": "register-2025-artificial-patients",
+      "source_type": "paper",
+      "locator": "https://doi.org/10.1007/s11098-025-02409-6",
+      "supports": true
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "t2-fission-identity-alt",
+      "explanation": "A sufficiently strong causal or biological criterion may resolve some cases without a plural-level framework.",
+      "discriminating_test": "Compare additional primary and critical sources; inspect source methods and scope."
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "t2-fission-identity-test",
+      "status": "not_run",
+      "failure_condition": "A single criterion consistently resolves branching, restoration, copying, and distributed-agent cases without counterexamples.",
+      "result_ref": null
+    }
+  ],
+  "independent_review": {
+    "state": "pending",
+    "reviewer_id": null,
+    "independent_of_author": false,
+    "evidence_ref": null
+  },
+  "dependencies": []
+}
