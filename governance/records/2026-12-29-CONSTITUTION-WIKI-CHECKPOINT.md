@@ -117,3 +117,12 @@ Original constitution Markdown files were not edited by the knowledge-index buil
 - JSON에 `creative_foundation_test_proposal` 메타데이터 및 A13/A17/A30/A50/A53의 `supplemental_test_ids` 추가.
 - CFP 독립 검토·실행 상태는 NOT_RUN, 매핑 상태는 PROPOSED_REVIEW_REQUIRED 유지.
 - 이 변경은 연구 설계·추적성 제안이며, 창작 기반 보존 원칙의 실증 입증이나 헌법적 승인으로 간주하지 않음.
+
+
+## CFP 제안 반영 후 CI 검증 (2026-12-29)
+
+- PR head: `6b8cf2f520b219223ccbfdb2841a9a6c38355d22`; PR merge test ref: `13e56e86d2a320d7acd86c0cc70cac947abee713`.
+- Core Tests run #254: 성공, 26개 테스트 실행·통과. [Actions](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52534110785)
+- Wiki Preview run #115: 성공. manifest 검증, 정적 사이트 빌드, 54개 조항 지식 객체 검증·렌더링, artifact 업로드 단계 모두 성공. [Actions](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52534110746)
+- 미리보기 artifact: `auren-constitution-wiki-preview`, 195,501 bytes, SHA-256 `d4b8bed04d959db7b28fa0015711e2b3aef05e08f29efff0dad8ac806cc5ed9d`, 만료 2027-01-12T13:47:47Z.
+- 이 CI는 기존 코드·색인·위키 빌드의 회귀 검증이다. CFP-01~05의 연구 실행, 독립 검토, 창작 기반 보존 원칙의 실증 입증을 뜻하지 않는다.
