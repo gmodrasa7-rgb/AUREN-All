@@ -1,0 +1,42 @@
+name: AUREN Constitution Wiki Preview
+
+on:
+  push:
+    branches: ["docs/**"]
+    paths:
+      - "knowledge/**"
+      - "tools/build_knowledge_site.py"
+      - "tests/test_knowledge_site.py"
+      - "pyproject.toml"
+      - ".github/workflows/knowledge-wiki.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "knowledge/**"
+      - "tools/build_knowledge_site.py"
+      - "tests/test_knowledge_site.py"
+      - "pyproject.toml"
+      - ".github/workflows/knowledge-wiki.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install documentation dependencies
+        run: python -m pip install -e ".[docs]"
+      - name: Validate manifest and build static site
+        run: python tools/build_knowledge_site.py --output dist/knowledge-site
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auren-constitution-wiki-preview
+          path: dist/knowledge-site/
+          if-no-files-found: error
+          retention-days: 14
