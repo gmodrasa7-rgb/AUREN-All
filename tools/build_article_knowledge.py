@@ -154,18 +154,59 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
             if not isinstance(entry.get(key), list):
                 raise ArticleIndexError(f"{article_id} requires list field {key}")
 
-    test_register = index.get("legacy_test_register", {})
+    test_register = index.get("falsification_test_register", {})
     tests = test_register.get("tests", [])
-    if test_register.get("expected_count") != 28 or len(tests) != 28:
-        raise ArticleIndexError("legacy CF4 register must retain exactly 28 test specifications")
+    if test_register.get("test_count") != 28 or len(tests) != 28:
+        raise ArticleIndexError("CF4 register must retain exactly 28 source-backed test specifications")
+    if test_register.get("execution_status") != "NOT_RUN":
+        raise ArticleIndexError("CF4 execution status must remain NOT_RUN")
+    if test_register.get("mapping_status") != "PROPOSED_REVIEW_REQUIRED":
+        raise ArticleIndexError("CF4 mapping status must remain explicitly provisional")
+    for key in ("source_path", "source_ref", "source_commit", "source_blob_sha"):
+        if test_register.get(key) != source_doc[key]:
+            raise ArticleIndexError(f"CF4 register provenance mismatch: {key}")
+
+    known_article_ids = {entry["id"] for entry in articles}
+    expected_links = {entry["id"]: [] for entry in articles}
+    source_lines = source_text.splitlines()
     for number, test in enumerate(tests, 1):
         expected_id = f"CF4-{number:02d}"
         if test.get("id") != expected_id:
-            raise ArticleIndexError("legacy CF4 test IDs must be sequential CF4-01..CF4-28")
+            raise ArticleIndexError("CF4 test IDs must be sequential CF4-01..CF4-28")
         if test.get("execution_status") != "NOT_RUN":
-            raise ArticleIndexError(f"{article_id} must not be promoted from NOT_RUN")
-        if test.get("article_mapping_status") != "UNMAPPED" or test.get("article_ids") != []:
-            raise ArticleIndexError(f"{article_id} mapping must remain explicitly UNMAPPED")
+            raise ArticleIndexError(f"{expected_id} must not be promoted from NOT_RUN")
+        if test.get("mapping_status") != "PROPOSED_REVIEW_REQUIRED":
+            raise ArticleIndexError(f"{expected_id} mapping must remain provisional")
+        if not isinstance(test.get("scenario"), str) or not test["scenario"].strip():
+            raise ArticleIndexError(f"{expected_id} scenario is required")
+        if not isinstance(test.get("failure_signal"), str) or not test["failure_signal"].strip():
+            raise ArticleIndexError(f"{expected_id} failure signal is required")
+        if not isinstance(test.get("article_ids"), list) or not test["article_ids"]:
+            raise ArticleIndexError(f"{expected_id} requires at least one proposed article link")
+        if not isinstance(test.get("mapping_rationale"), str) or not test["mapping_rationale"].strip():
+            raise ArticleIndexError(f"{expected_id} mapping rationale is required")
+        if test.get("mapping_basis") != "MODEL_PROPOSED_SEMANTIC_CROSSWALK":
+            raise ArticleIndexError(f"{expected_id} mapping basis must remain explicit")
+        for key in ("source_path", "source_ref", "source_commit", "source_blob_sha"):
+            if test.get(key) != source_doc[key]:
+                raise ArticleIndexError(f"{expected_id} provenance mismatch: {key}")
+        start, end = test.get("source_line_start"), test.get("source_line_end")
+        if not isinstance(start, int) or start < 1 or end != start or start > len(source_lines):
+            raise ArticleIndexError(f"{expected_id} has an invalid source line range")
+        row = source_lines[start - 1]
+        expected_row = f"| {expected_id} | {test['scenario']} | {test['failure_signal']} |"
+        if row != expected_row:
+            raise ArticleIndexError(f"{expected_id} source row does not match the indexed scenario")
+        for article_id in test["article_ids"]:
+            if article_id not in known_article_ids:
+                raise ArticleIndexError(f"{expected_id} references unknown article {article_id}")
+            expected_links[article_id].append(expected_id)
+
+    for entry in articles:
+        if entry.get("falsification_test_mapping_status") != "PROPOSED_REVIEW_REQUIRED":
+            raise ArticleIndexError(f"{entry['id']} test mapping must remain provisional")
+        if entry.get("falsification_test_ids") != expected_links[entry["id"]]:
+            raise ArticleIndexError(f"{entry['id']} article/test cross-links are not bidirectional")
     return manifest, index, parsed
 
 
@@ -214,7 +255,7 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         article_hash = hashlib.sha256(article_text.encode("utf-8")).hexdigest()
         test_status = (
             " · ".join(entry["falsification_test_ids"])
-            if entry["falsification_test_ids"] else "조항별 시험 연결 없음"
+            if entry["falsification_test_ids"] else "제안된 시험 연결 없음"
         )
         evidence_status = (
             " · ".join(entry["evidence_refs"])
@@ -243,6 +284,7 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
 <p>근거: {html.escape(evidence_status)}</p>
 <p>경쟁 가설: {len(entry['competing_hypotheses'])}개 등록</p>
 <p>조항별 반증 시험: {html.escape(test_status)}</p>
+<p>시험 연결 상태: PROPOSED_REVIEW_REQUIRED · 독립 승인 전</p>
 <p>관계: {len(entry['relations'])}개 명시</p>
 <p>이 페이지는 조항 전문을 원문에서 읽어 표시합니다. 별도 사본을 정본으로 취급하지 않습니다.</p>
 </section>
@@ -271,19 +313,30 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         f'<section class="doc-card"><h2>{html.escape(chapter)}</h2><ol>{"".join(items)}</ol></section>'
         for chapter, items in grouped.items()
     )
-    unmapped = "".join(
-        f'<li><code>{html.escape(test["id"])}</code>: NOT_RUN / UNMAPPED</li>'
-        for test in index["legacy_test_register"]["tests"]
-    )
+    test_rows = []
+    for test in index["falsification_test_register"]["tests"]:
+        links = " · ".join(
+            f'<a href="{article_id}.html">{html.escape(article_id)}</a>'
+            for article_id in test["article_ids"]
+        )
+        test_rows.append(
+            f'<li><strong><code>{html.escape(test["id"])}</code> '
+            f'{html.escape(test["scenario"])}</strong>'
+            f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
+            f'<p>조항 연결 제안: {links}</p>'
+            f'<p>실행: NOT_RUN · 매핑: PROPOSED_REVIEW_REQUIRED</p>'
+            f'<p>매핑 근거: {html.escape(test["mapping_rationale"])}</p></li>'
+        )
+    test_rows_html = "".join(test_rows)
     index_body = f"""
 <section class="hero"><p class="eyebrow">ARTICLE KNOWLEDGE OBJECTS · SOURCE-LINKED</p>
 <h1>OCP-NES v4.0-DRAFT 조항별 색인</h1>
 <p>원문에서 확인한 제0조부터 제53조까지 54개 조항을 고유 ID와 고정 줄 범위로 연결합니다. 각 조항은 독립적으로 탐색할 수 있지만, 원문을 복제하거나 정본 지위를 변경하지 않습니다.</p>
 <div class="chips"><span>54개 조항</span><span>근거 평가 전</span><span>독립 검증 전</span></div></section>
 <section><h2>조항 목록</h2><div class="card-grid">{groups}</div></section>
-<section class="provenance"><h2>기존 반증 시험 명세</h2>
-<p>기존 레지스트리에 등록된 28개 시험 명세는 조항별 대응관계가 확인되지 않아 임의 배정하지 않았습니다. 전부 NOT_RUN / UNMAPPED로 유지합니다.</p>
-<ol>{unmapped}</ol></section>
+<section class="provenance"><h2>CF4 반증 시험 28개</h2>
+<p>시나리오와 실패 신호는 v4 원문 부록 B에서 직접 회수했습니다. 조항 연결은 의미 대조로 작성한 제안이며 독립 검토 전입니다. 시험은 모두 NOT_RUN입니다.</p>
+<ol>{test_rows_html}</ol></section>
 """
     (articles_dir / "index.html").write_text(
         _page("OCP-NES 조항별 색인", index_body), encoding="utf-8"
@@ -303,9 +356,9 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         build_info = json.loads(build_info_path.read_text(encoding="utf-8"))
         build_info["article_index"] = str(index_path.relative_to(root))
         build_info["article_count"] = len(docs)
-        build_info["legacy_test_count"] = len(index["legacy_test_register"]["tests"])
-        build_info["legacy_test_execution_status"] = "NOT_RUN"
-        build_info["legacy_test_article_mapping_status"] = "UNMAPPED"
+        build_info["falsification_test_count"] = len(index["falsification_test_register"]["tests"])
+        build_info["falsification_test_execution_status"] = "NOT_RUN"
+        build_info["falsification_test_mapping_status"] = "PROPOSED_REVIEW_REQUIRED"
         build_info_path.write_text(
             json.dumps(build_info, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
@@ -324,9 +377,9 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         root_index.write_text(content, encoding="utf-8")
     return {
         "article_count": len(docs),
-        "legacy_test_count": len(index["legacy_test_register"]["tests"]),
-        "legacy_test_execution_status": "NOT_RUN",
-        "legacy_test_article_mapping_status": "UNMAPPED",
+        "falsification_test_count": len(index["falsification_test_register"]["tests"]),
+        "falsification_test_execution_status": "NOT_RUN",
+        "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
     }
 
 
