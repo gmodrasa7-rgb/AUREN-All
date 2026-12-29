@@ -8,7 +8,7 @@
   "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
   "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
   "article_count": 54,
-  "article_id_policy": "OCP-NES-CF-001-A{article_number:02d}; existing IDs are retained when later versions move or split clauses; successor mappings are recorded separately.",
+  "article_id_policy": "Opaque stable IDs allocated at first registration (currently A00-A53); IDs are not derived from current article numbers and are never reused. Renumbering preserves the ID; split/merge lineage is recorded in predecessor_ids, successor_ids and relations.",
   "articles": [
     {
       "id": "OCP-NES-CF-001-A00",
@@ -28,7 +28,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A01",
@@ -48,7 +50,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A02",
@@ -68,7 +72,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A03",
@@ -88,7 +94,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A04",
@@ -108,7 +116,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A05",
@@ -128,7 +138,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A06",
@@ -148,7 +160,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A07",
@@ -168,7 +182,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A08",
@@ -188,7 +204,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A09",
@@ -208,7 +226,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A10",
@@ -228,7 +248,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A11",
@@ -248,7 +270,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A12",
@@ -268,7 +292,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A13",
@@ -288,7 +314,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A14",
@@ -308,7 +336,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A15",
@@ -328,7 +358,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A16",
@@ -348,7 +380,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A17",
@@ -368,7 +402,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A18",
@@ -388,7 +424,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A19",
@@ -408,7 +446,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A20",
@@ -428,7 +468,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A21",
@@ -448,7 +490,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A22",
@@ -468,7 +512,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A23",
@@ -488,7 +534,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A24",
@@ -508,7 +556,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A25",
@@ -528,7 +578,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A26",
@@ -548,7 +600,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A27",
@@ -568,7 +622,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A28",
@@ -588,7 +644,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A29",
@@ -608,7 +666,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A30",
@@ -628,7 +688,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A31",
@@ -648,7 +710,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A32",
@@ -668,7 +732,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A33",
@@ -688,7 +754,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A34",
@@ -708,7 +776,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A35",
@@ -728,7 +798,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A36",
@@ -748,7 +820,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A37",
@@ -768,7 +842,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A38",
@@ -788,7 +864,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A39",
@@ -808,7 +886,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A40",
@@ -828,7 +908,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A41",
@@ -848,7 +930,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A42",
@@ -868,7 +952,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A43",
@@ -888,7 +974,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A44",
@@ -908,7 +996,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A45",
@@ -928,7 +1018,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A46",
@@ -948,7 +1040,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A47",
@@ -968,7 +1062,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A48",
@@ -988,7 +1084,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A49",
@@ -1008,7 +1106,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A50",
@@ -1028,7 +1128,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A51",
@@ -1048,7 +1150,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A52",
@@ -1068,7 +1172,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A53",
@@ -1088,7 +1194,9 @@
       "competing_hypotheses": [],
       "falsification_test_ids": [],
       "relations": [],
-      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전."
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": []
     }
   ],
   "legacy_test_register": {
