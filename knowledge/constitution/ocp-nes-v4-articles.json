@@ -472,7 +472,15 @@
       ],
       "evidence_candidate_ids": [
         "SRC-UNESCO-2021",
-        "SRC-OECD-2024"
+        "SRC-OECD-2024",
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025",
+        "SRC-UNESCO-CULTURE-2026",
+        "SRC-UNESCO-EXPERT-2025",
+        "SRC-UNESCO-CSO-2025",
+        "SRC-GAO-2025",
+        "SRC-KATSAMAKAS-2024",
+        "SRC-EU-AIACT-2024"
       ]
     },
     {
@@ -598,7 +606,10 @@
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [],
-      "evidence_candidate_ids": []
+      "evidence_candidate_ids": [
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A18",
@@ -964,7 +975,14 @@
         "CF2-03",
         "CF2-11"
       ],
-      "evidence_candidate_ids": []
+      "evidence_candidate_ids": [
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025",
+        "SRC-UNESCO-CULTURE-2026",
+        "SRC-UNESCO-EXPERT-2025",
+        "SRC-GAO-2025",
+        "SRC-KATSAMAKAS-2024"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A31",
@@ -1612,7 +1630,9 @@
       "evidence_candidate_ids": [
         "SRC-NIST-2023",
         "SRC-OECD-2024",
-        "SRC-LONG-2024"
+        "SRC-LONG-2024",
+        "SRC-EU-AIACT-2024",
+        "SRC-KYI-2025"
       ]
     },
     {
@@ -1705,7 +1725,9 @@
       "historical_test_ids": [
         "CF3-20"
       ],
-      "evidence_candidate_ids": []
+      "evidence_candidate_ids": [
+        "SRC-EU-AIACT-2024"
+      ]
     }
   ],
   "integrity_rules": [
@@ -3035,8 +3057,8 @@
   "evidence_candidate_register": {
     "path": "knowledge/constitution/OCP_NES_EVIDENCE_CANDIDATES_FOUNDATIONS_20261229.md",
     "status": "EVIDENCE_CANDIDATES_NOT_ASSESSED",
-    "source_count": 5,
-    "article_count": 9,
+    "source_count": 13,
+    "article_count": 12,
     "article_ids": [
       "OCP-NES-CF-001-A03",
       "OCP-NES-CF-001-A04",
@@ -3046,7 +3068,10 @@
       "OCP-NES-CF-001-A11",
       "OCP-NES-CF-001-A13",
       "OCP-NES-CF-001-A14",
-      "OCP-NES-CF-001-A50"
+      "OCP-NES-CF-001-A50",
+      "OCP-NES-CF-001-A17",
+      "OCP-NES-CF-001-A30",
+      "OCP-NES-CF-001-A53"
     ],
     "approved_evidence_refs": false,
     "independent_review": "NOT_RUN",
@@ -3056,7 +3081,18 @@
       "SRC-OECD-2024",
       "SRC-NIST-2023",
       "SRC-LONG-2024",
-      "SRC-MILLICAN-2024"
+      "SRC-MILLICAN-2024",
+      "SRC-PEUKERT-2025",
+      "SRC-KYI-2025",
+      "SRC-UNESCO-CULTURE-2026",
+      "SRC-UNESCO-EXPERT-2025",
+      "SRC-UNESCO-CSO-2025",
+      "SRC-EU-AIACT-2024",
+      "SRC-GAO-2025",
+      "SRC-KATSAMAKAS-2024"
+    ],
+    "supplemental_paths": [
+      "knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_EVIDENCE_20261229.md"
     ]
   }
 }
