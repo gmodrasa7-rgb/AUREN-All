@@ -162,5 +162,21 @@ class ArticleKnowledgeTests(unittest.TestCase):
             load_and_validate(self.root, self.manifest_path, self.index_path)
 
 
+    def test_stable_id_survives_article_renumbering(self):
+        changed = self.source.read_text(encoding="utf-8").replace(
+            "## 제0조. 표본 조항 0", "## 제54조. 표본 조항 0", 1
+        )
+        self.source.write_text(changed, encoding="utf-8")
+        new_sha = git_blob_sha1(self.source.read_bytes())
+        self.manifest["documents"][0]["source_blob_sha"] = new_sha
+        self.index["source_blob_sha"] = new_sha
+        self.index["articles"][0]["source_blob_sha"] = new_sha
+        self.index["articles"][0]["article_number"] = 54
+        self.write_inputs()
+        _, loaded, parsed = load_and_validate(self.root, self.manifest_path, self.index_path)
+        self.assertEqual(loaded["articles"][0]["id"], "OCP-NES-CF-001-A00")
+        self.assertEqual(parsed[0]["article_number"], 54)
+
+
 if __name__ == "__main__":
     unittest.main()
