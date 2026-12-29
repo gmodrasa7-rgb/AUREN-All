@@ -300,8 +300,8 @@ def build_site(root: Path, manifest_path: Path, output: Path) -> dict:
             "text": _plain_text(rendered),
         })
 
-    categories = sorted({d["category"] for d in docs})
-    statuses = sorted({d["status"] for d in docs})
+    categories = sorted({d["category"] for d in docs} | {"OCP-NES 조항"})
+    statuses = sorted({d["status"] for d in docs} | {"DRAFT"})
     rows = []
     for doc in docs:
         rows.append(
