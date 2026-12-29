@@ -251,6 +251,22 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
     if crosswalk.get("review_status") != "NOT_INDEPENDENTLY_REVIEWED":
         raise ArticleIndexError("historical crosswalk review status must remain explicit")
 
+    evidence_register = index.get("evidence_candidate_register", {})
+    evidence_candidate_path = evidence_register.get("path")
+    if evidence_register.get("status") != "EVIDENCE_CANDIDATES_NOT_ASSESSED":
+        raise ArticleIndexError("evidence candidates must remain NOT_ASSESSED")
+    if evidence_register.get("approved_evidence_refs") is not False:
+        raise ArticleIndexError("evidence candidates cannot be promoted to approved evidence")
+    if evidence_register.get("independent_review") != "NOT_RUN":
+        raise ArticleIndexError("evidence candidate review status must remain NOT_RUN")
+    if not isinstance(evidence_candidate_path, str) or not evidence_candidate_path.startswith("knowledge/constitution/"):
+        raise ArticleIndexError("evidence candidate register path is invalid")
+    for entry in articles:
+        if not isinstance(entry.get("evidence_candidate_ids"), list):
+            raise ArticleIndexError(f"{entry['id']} evidence_candidate_ids must be a list")
+        if entry.get("evidence_candidate_ids") and entry.get("evidence_status") != "NOT_ASSESSED":
+            raise ArticleIndexError(f"{entry['id']} candidate evidence cannot promote evidence status")
+
     lineage = index.get("version_lineage", [])
     if [v.get("version") for v in lineage] != ["2.0-DRAFT", "3.0-DRAFT", "4.0-DRAFT"]:
         raise ArticleIndexError("v2/v3/v4 version lineage must remain ordered")
@@ -328,6 +344,10 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
             " · ".join(entry["evidence_refs"])
             if entry["evidence_refs"] else "근거 출처 연결 전"
         )
+        evidence_candidates = (
+            " · ".join(entry["evidence_candidate_ids"])
+            if entry["evidence_candidate_ids"] else "근거 후보 조사 전"
+        )
         body = f"""
 <div class="breadcrumbs"><a href="../index.html">자료실</a> / <a href="index.html">조항별 색인</a> / {html.escape(entry['chapter'])}</div>
 <header class="doc-header"><p class="eyebrow">{html.escape(article_id)}</p>
@@ -348,7 +368,8 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
 <p>원문 줄: <code>{entry['source_line_start']}-{entry['source_line_end']}</code></p>
 </section>
 <section class="provenance"><strong>연구 연결 상태</strong>
-<p>근거: {html.escape(evidence_status)}</p>
+<p>검토된 근거: {html.escape(evidence_status)}</p>
+<p>미평가 근거 후보: {html.escape(evidence_candidates)}</p>
 <p>경쟁 가설: {len(entry['competing_hypotheses'])}개 등록</p>
 <p>v4 반증 시험: {test_links_html}</p>
 <p>과거 v2/v3 시험: {historical_test_links_html}</p>
