@@ -17,7 +17,7 @@
 - 20 CF2 historical test specifications from v2.0-DRAFT.
 - 44/54 v4 articles have proposed CF4 links; 10 have no direct CF4 link.
 - Search index: 54 articles + 28 CF4 + 40 historical tests = 122 entries.
-- v2/v3 historical tests remain NOT_RUN and UNMAPPED_TO_V4.
+- v2/v3 historical tests remain NOT_RUN; provisional article mappings are PROPOSED_REVIEW_REQUIRED.
 - All v4 CF4 tests remain NOT_RUN.
 - Proposed CF4 mappings remain PROPOSED_REVIEW_REQUIRED.
 - No empirical or normative validity claim is made.
@@ -59,3 +59,14 @@
 ## Preservation boundary
 
 Original constitution Markdown files were not edited by the knowledge-index build. The generated site is a derived, rebuildable view. No Pages deployment or PR merge is authorized by this checkpoint.
+
+
+## Historical crosswalk integration update (2026-12-29)
+
+- Proposal: `knowledge/constitution/HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md`.
+- JSON index now contains 40 historical tests, 128 proposed article links (CF2: 57; CF3: 71), and reverse links on 43 of 54 v4 articles.
+- All 40 historical test mappings remain `PROPOSED_REVIEW_REQUIRED`; execution remains `NOT_RUN`; independent review status remains `NOT_INDEPENDENTLY_REVIEWED`.
+- Validator now checks historical test IDs, provisional status, known article IDs, and bidirectional article/test links.
+- Wiki builder now renders historical links on article pages and on the historical test register.
+- Test fixture expanded to cover reverse-link integrity and prevention of status promotion.
+- Latest code commit at checkpoint update: `77b09c655a54c9af16258d968ce6271756d764c3` (rendering fix). CI result not yet retrieved.
