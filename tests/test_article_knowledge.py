@@ -78,6 +78,12 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 {"version": "4.0-DRAFT", "article_count": 54, "test_count": 28, "merged": True, "main_publication_pr": 20, "main_publication_pr_url": "https://example.invalid/pr/20", "source_blob_sha": self.source_sha},
             ],
             "historical_test_registers": [],
+            "evidence_candidate_register": {
+                "path": "knowledge/constitution/evidence-candidates.md",
+                "status": "EVIDENCE_CANDIDATES_NOT_ASSESSED",
+                "approved_evidence_refs": False,
+                "independent_review": "NOT_RUN",
+            },
             "historical_crosswalk": {
                 "mapping_status": "PROPOSED_REVIEW_REQUIRED",
                 "test_execution_status": "NOT_RUN",
@@ -112,6 +118,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "evidence_status": "NOT_ASSESSED",
                 "verification_status": "NOT_ASSESSED",
                 "evidence_refs": [],
+                "evidence_candidate_ids": [],
                 "competing_hypotheses": [],
                 "falsification_test_ids": [],
                 "historical_test_ids": [],
@@ -263,6 +270,19 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.assertEqual(loaded["articles"][0]["id"], "OCP-NES-CF-001-A00")
         self.assertEqual(parsed[0]["article_number"], 54)
 
+
+    def test_evidence_candidates_do_not_promote_evidence_status(self):
+        self.index["articles"][0]["evidence_candidate_ids"] = ["SRC-TEST"]
+        self.index["articles"][0]["evidence_status"] = "VERIFIED"
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+    def test_evidence_candidate_register_must_remain_unassessed(self):
+        self.index["evidence_candidate_register"]["approved_evidence_refs"] = True
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
 
     def test_historical_article_test_links_are_bidirectional(self):
         self.index["articles"][0]["historical_test_ids"].remove("CF2-01")
