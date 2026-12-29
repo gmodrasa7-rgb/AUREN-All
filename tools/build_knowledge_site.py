@@ -425,7 +425,7 @@ SEARCH_JS = r"""(() => {
         card.className = "doc-card";
         const heading = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = "docs/" + encodeURIComponent(d.slug) + ".html";
+        link.href = d.href || ("docs/" + encodeURIComponent(d.slug) + ".html");
         link.textContent = d.title;
         heading.append(link);
         const summary = document.createElement("p");
