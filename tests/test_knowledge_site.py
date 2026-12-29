@@ -132,7 +132,8 @@ class KnowledgeSiteTests(unittest.TestCase):
         self.assertNotIn("<script", page.lower())
         self.assertNotIn('href="javascript:', page.lower())
         self.assertIn('href="other.html"', page)
-        self.assertIn("TEST-002", page)
+        self.assertIn("REFERENCES", page)
+        self.assertGreaterEqual(page.count('href="other.html"'), 2)
 
 
 if __name__ == "__main__":
