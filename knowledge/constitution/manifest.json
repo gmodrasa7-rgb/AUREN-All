@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "site_title": "AUREN 헌법 지식 백과",
+  "site_notice": "시범판입니다. 원본 헌법을 개정하거나 통합하지 않으며, 공개 승인된 문서를 읽기 전용으로 연결합니다. 각 문서의 효력과 검증 상태는 원본 표기를 따릅니다.",
+  "repository": "gmodrasa7-rgb/AUREN-All",
+  "documents": [
+    {
+      "id": "AG-OPS-001", "slug": "ag-operations-constitution",
+      "title": "AUREN / AG 운영 헌법 v1",
+      "summary": "AUREN의 연구·지식·실행 운영 원칙. 권한, 동의, 근거 규율, 개인정보 경계, 복구 가능한 실행을 규정하는 공개 운영 기준입니다.",
+      "category": "운영 헌법", "status": "baseline",
+      "evidence_status": "운영 기준 문서. 모든 원칙이 소프트웨어로 강제된다는 증거는 아닙니다.",
+      "aliases": ["AG 헌법", "AUREN 운영 헌법", "운영 정본"],
+      "source_path": "governance/AG_CONSTITUTION_v1.md", "source_ref": "main",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "f7916432a6c3d782000005d5aa72bffa86dc3eec",
+      "relations": [
+        {"type": "SEPARATE_LINEAGE", "target": "OCP-NES-CF-001"},
+        {"type": "GOVERNED_BY", "target": "AUREN-PUBLICATION-001"}
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001", "slug": "ocp-nes-constitution-v4-draft",
+      "title": "OCP-NES 고지능체 공존 헌법 v4.0-DRAFT",
+      "summary": "인간·AI·기타 지능체의 독립성, 자발적 협력, 공존과 공동발전을 다루는 규범 연구 초안입니다. 채택·법적 효력·실증 검증이 완료된 정본으로 취급하지 않습니다.",
+      "category": "공존 헌법", "status": "draft",
+      "evidence_status": "연구·검토용 초안. 문서에 명시된 미실행 시험과 미해결 쟁점을 유지합니다.",
+      "aliases": ["OCP-NES", "고지능체 공존 헌법", "OCP-NES v4"],
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "main",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "relations": [
+        {"type": "SEPARATE_LINEAGE", "target": "AG-OPS-001"},
+        {"type": "GOVERNED_BY", "target": "AUREN-PUBLICATION-001"}
+      ]
+    },
+    {
+      "id": "AUREN-PUBLICATION-001", "slug": "publication-boundary",
+      "title": "AUREN 공개·비공개 자료 경계",
+      "summary": "공개 저장소에 게시할 수 있는 자료와 공개해서는 안 되는 개인·가족·건강·금융·계정·비공개 연구 자료를 구분하는 정책 문서입니다.",
+      "category": "공개 정책", "status": "policy",
+      "evidence_status": "공개 운영 정책. 실제 게시 전 파일·내용·메타데이터 검사는 별도로 필요합니다.",
+      "aliases": ["공개 경계", "비공개 자료 보호", "Publication Boundary"],
+      "source_path": "governance/PUBLICATION_BOUNDARY_v1.md", "source_ref": "main",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "8db5cdf280f4bc5874ff9a5067f63d945b1022dd",
+      "relations": []
+    },
+    {
+      "id": "AUREN-CONST-REGISTRY-001", "slug": "constitution-library-registry",
+      "title": "헌법 자료실 통합 레지스트리 v1.0",
+      "summary": "AG 운영 헌법, OCP-NES, Project Intersection 및 비공개 OCP 계보의 위치·상태·권한 경계를 구분하는 탐색용 색인입니다. 헌법 정본이 아닙니다.",
+      "category": "탐색 색인", "status": "navigation_only",
+      "evidence_status": "탐색·거버넌스 메타데이터. 계보와 링크는 후속 감사에서 재확인해야 합니다.",
+      "aliases": ["헌법 레지스트리", "헌법 자료실 색인"],
+      "source_path": "governance/CONSTITUTION_LIBRARY_REGISTRY_v1_0_KO.md",
+      "source_ref": "docs/constitution-library-registry-20261229",
+      "source_commit": "5fdbf8eb4ddfbb3be541fbdc5475fa1716d447c9",
+      "source_blob_sha": "1cbcd9b10628fbcb9302b73e87dbcbd0107eb2ab",
+      "relations": [
+        {"type": "INDEXES", "target": "AG-OPS-001"},
+        {"type": "INDEXES", "target": "OCP-NES-CF-001"},
+        {"type": "INDEXES", "target": "AUREN-PUBLICATION-001"}
+      ]
+    }
+  ]
+}
