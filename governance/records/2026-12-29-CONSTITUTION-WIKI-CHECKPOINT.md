@@ -93,3 +93,15 @@ Original constitution Markdown files were not edited by the knowledge-index buil
 - Explicitly recorded the human-centered scope limitation and competing hypotheses concerning AI moral status, agency, consent, privacy, and creator diversity.
 - Builder validates candidate source IDs and prevents candidate-only links from promoting evidence_status.
 - Added tests for evidence-status promotion and source-register integrity.
+
+
+## Creative foundation evidence update (2026-12-29)
+
+- Added `knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_EVIDENCE_20261229.md`.
+- Registered eight additional sources: Peukert et al. (Unsplash natural-experiment design), Kyi et al. (CHI 2025 interviews), UNESCO 2026 cultural policy report, UNESCO independent expert group report (2025), UNESCO civil-society pre-recommendations (2025), EU AI Act GPAI obligations, Gao et al. (game-theoretic data-market model), and Katsamakas & Sanchez-Cartas (platform-market model).
+- Evidence candidates now cover 13 sources and 12 article objects, including A13, A17, A30, A50 and A53.
+- Key empirical finding is bounded: in one Unsplash setting, the treated creator group showed higher platform exit and slower uploads, with changes in variety/novelty. It is not universal proof that all AI training depletes all creative ecosystems.
+- Counter-hypotheses recorded: AI may increase productivity and new demand; compensation/data markets may align incentives; consent/credit/compensation mechanisms can have mixed effects; access restrictions may entrench incumbents.
+- UNESCO 2026 revenue-loss figures are labeled projections, not observed realized losses.
+- EU AI Act training-content summary/copyright-policy duties are described as EU GPAI-provider obligations, not universal per-work consent or remuneration rights.
+- All candidates remain NOT_ASSESSED; no evidence_refs or VERIFIED status was promoted.
