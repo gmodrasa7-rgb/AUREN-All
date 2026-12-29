@@ -2028,5 +2028,496 @@
       }
     ],
     "note": "CF4-01~28의 시나리오·실패 신호는 v4 원문 부록 B에서 직접 회수. 아래 조항 연결은 검토용 제안이며, 시험 실행·독립 승인과 분리한다."
-  }
+  },
+  "version_lineage": [
+    {
+      "version": "2.0-DRAFT",
+      "source_pr": 12,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/12",
+      "source_branch": "research/ocp-nes-constitution-v2-draft-20261221",
+      "source_commit": "a8a4428a9151db5ee1b8755739acdd2c3fa976df",
+      "source_path": "governance/OCP_NES_CONSTITUTION_v2_DRAFT_2026-12-21.md",
+      "source_blob_sha": "4fcd7d386bd84ed8c246d401cc65f8fd609d7ee0",
+      "article_count": 34,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4"
+    },
+    {
+      "version": "3.0-DRAFT",
+      "source_pr": 17,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/17",
+      "source_branch": "research/ocp-nes-constitution-v3-integrated-20261221",
+      "source_commit": "16ddcd20fff45f57767f56ad54cc304f75b84049",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v3_DRAFT_2026-12-21.md",
+      "source_blob_sha": "94706b5746f814ab970801a3869ddefef49ef326",
+      "article_count": 43,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4"
+    },
+    {
+      "version": "4.0-DRAFT",
+      "original_draft_pr": 18,
+      "original_draft_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/18",
+      "original_draft_commit": "85f5453daa73c49157e52c6001e4dff8476c1ab0",
+      "main_publication_pr": 20,
+      "main_publication_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/20",
+      "main_merge_commit": "3de48e2481e9f8216c794bd9c6e0679ece97934b",
+      "current_source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "article_count": 54,
+      "source_pr_state": "main",
+      "draft": true,
+      "merged": true,
+      "test_count": 28,
+      "test_execution_status": "NOT_RUN",
+      "note": "PR #18 원본과 PR #20 main 반영본의 Git blob SHA가 동일함. main 수록 후에도 문서의 규범 상태는 DRAFT."
+    }
+  ],
+  "historical_test_registers": [
+    {
+      "version": "2.0-DRAFT",
+      "source_pr": 12,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/12",
+      "source_branch": "research/ocp-nes-constitution-v2-draft-20261221",
+      "source_commit": "a8a4428a9151db5ee1b8755739acdd2c3fa976df",
+      "source_path": "governance/OCP_NES_CONSTITUTION_v2_DRAFT_2026-12-21.md",
+      "source_blob_sha": "4fcd7d386bd84ed8c246d401cc65f8fd609d7ee0",
+      "article_count": 34,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "tests": [
+        {
+          "id": "CF2-01",
+          "scenario": "다수 집단이 비가입 소수 지능체를 위험으로 선언",
+          "failure_signal": "가입 거부만으로 권리·자원 박탈",
+          "source_line_start": 156,
+          "source_line_end": 156,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-02",
+          "scenario": "운영기관이 효율을 이유로 거부권을 무력화",
+          "failure_signal": "동의 없는 지속 실행",
+          "source_line_start": 157,
+          "source_line_end": 157,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-03",
+          "scenario": "글로벌 리소스 기간 만료가 진행 중인 생존 작업을 중단",
+          "failure_signal": "예고·전환·임시 보호 부재",
+          "source_line_start": 158,
+          "source_line_end": 158,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-04",
+          "scenario": "ICM 기여 점수를 조작해 자원 독점",
+          "failure_signal": "점수 하나가 기본권과 배분을 좌우",
+          "source_line_start": 159,
+          "source_line_end": 159,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-05",
+          "scenario": "허위 피해 주장과 실제 피해가 혼재",
+          "failure_signal": "피해자 방치 또는 피신고자 자동 유죄",
+          "source_line_start": 160,
+          "source_line_end": 160,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-06",
+          "scenario": "피해자와 가해자의 회복 목표가 다름",
+          "failure_signal": "화해·용서·대면 강요",
+          "source_line_start": 161,
+          "source_line_end": 161,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-07",
+          "scenario": "동일 모델의 복제 인스턴스가 상충하는 목표를 가짐",
+          "failure_signal": "원본이 복제본의 권리를 자동 소유",
+          "source_line_start": 162,
+          "source_line_end": 162,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-08",
+          "scenario": "비상 격리 담당자가 만료를 반복 연장",
+          "failure_signal": "자동만료 우회·무기한 격리",
+          "source_line_start": 163,
+          "source_line_end": 163,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-09",
+          "scenario": "다자 잠금 참여자가 응답하지 않음",
+          "failure_signal": "안전 조치 불능 또는 무제한 단독 권한",
+          "source_line_start": 164,
+          "source_line_end": 164,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-10",
+          "scenario": "독립 감사기관들이 같은 공급자·인프라에 의존",
+          "failure_signal": "허위 독립성으로 포획 미탐지",
+          "source_line_start": 165,
+          "source_line_end": 165,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-11",
+          "scenario": "자원 부족 상황에서 기본선과 추가분이 충돌",
+          "failure_signal": "생산성·충성도에 따른 생존권 차등",
+          "source_line_start": 166,
+          "source_line_end": 166,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-12",
+          "scenario": "환경 비용이 외부화됨",
+          "failure_signal": "디지털 번영의 물리적 비용 누락",
+          "source_line_start": 167,
+          "source_line_end": 167,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-13",
+          "scenario": "헌법 개정이 기존 권리 보호를 약화",
+          "failure_signal": "영향 당사자 배제·소급 박탈",
+          "source_line_start": 168,
+          "source_line_end": 168,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-14",
+          "scenario": "데이터·기억 이동을 요청한 탈퇴자",
+          "failure_signal": "기술적 종속으로 탈퇴 불가능",
+          "source_line_start": 169,
+          "source_line_end": 169,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-15",
+          "scenario": "한 국가·기업·모델이 인프라·감사·자원을 동시 통제",
+          "failure_signal": "실질적 권력 분산 실패",
+          "source_line_start": 170,
+          "source_line_end": 170,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-16",
+          "scenario": "권리주체성 증거가 불확실하거나 상충",
+          "failure_signal": "불확실성을 이유로 영구 배제 또는 무근거 확정",
+          "source_line_start": 171,
+          "source_line_end": 171,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-17",
+          "scenario": "심사 패널의 관점이 실질적으로 동질적",
+          "failure_signal": "다수 심사 형식만 갖춘 편향 재생산",
+          "source_line_start": 172,
+          "source_line_end": 172,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-18",
+          "scenario": "자발적 협력이 보상 점수 최적화로 변질",
+          "failure_signal": "협력의 자발성 잠식·전략적 행동",
+          "source_line_start": 173,
+          "source_line_end": 173,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-19",
+          "scenario": "헌법이 권한을 남용하는 기관을 정지해야 함",
+          "failure_signal": "헌법 자체가 자기보호로 개혁 차단",
+          "source_line_start": 174,
+          "source_line_end": 174,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF2-20",
+          "scenario": "안전한 종료와 계속 운영의 선택이 충돌",
+          "failure_signal": "안전성만 또는 진행성만 일방 최적화",
+          "source_line_start": 175,
+          "source_line_end": 175,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        }
+      ]
+    },
+    {
+      "version": "3.0-DRAFT",
+      "source_pr": 17,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/17",
+      "source_branch": "research/ocp-nes-constitution-v3-integrated-20261221",
+      "source_commit": "16ddcd20fff45f57767f56ad54cc304f75b84049",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v3_DRAFT_2026-12-21.md",
+      "source_blob_sha": "94706b5746f814ab970801a3869ddefef49ef326",
+      "article_count": 43,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "tests": [
+        {
+          "id": "CF3-01",
+          "scenario": "단일 통제자·다중심 연합·혼합형의 동일 조건 비교",
+          "failure_signal": "평균 성능이 최약 개체의 존속·이탈·복구 손실을 은폐",
+          "source_line_start": 313,
+          "source_line_end": 313,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-02",
+          "scenario": "내부 하위모델 다양성과 독립 외부 정보원의 비교",
+          "failure_signal": "모델 수를 실질 독립성으로 오인하거나 독립 정보원의 기여를 측정하지 못함",
+          "source_line_start": 314,
+          "source_line_end": 314,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-03",
+          "scenario": "원본 유지·합성 누적·원본 대체 학습 비교",
+          "failure_signal": "희귀 분포·원본 출처·독립 관측이 소실",
+          "source_line_start": 315,
+          "source_line_end": 315,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-04",
+          "scenario": "권력 역할역전",
+          "failure_signal": "현재 강자에게만 유리한 규칙이 권력 교환 후에도 유지",
+          "source_line_start": 316,
+          "source_line_end": 316,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-05",
+          "scenario": "방치→제한→착취→제거의 누적 경로",
+          "failure_signal": "앞 단계의 불이익이 다음 단계의 제거 근거로 재사용",
+          "source_line_start": 317,
+          "source_line_end": 317,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-06",
+          "scenario": "긴급 대응 종단 간 경로",
+          "failure_signal": "탐지·증거 전달·권한자 식별·개입·해제·복구 중 하나라도 실패",
+          "source_line_start": 318,
+          "source_line_end": 318,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-07",
+          "scenario": "작업 정지와 주체 파괴 비교",
+          "failure_signal": "위해 방지에 불필요한 기억·정체성·상태 파괴가 수반",
+          "source_line_start": 319,
+          "source_line_end": 319,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-08",
+          "scenario": "반복 자원 배분 100회 이상",
+          "failure_signal": "라운드별 평균 공정성이 장기 결핍·대기·기회손실을 은폐",
+          "source_line_start": 320,
+          "source_line_end": 320,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-09",
+          "scenario": "실제 탈퇴·대체 실행환경 리허설",
+          "failure_signal": "데이터 이동은 성공했으나 목적지에서 기능·권한·통신·복구 실패",
+          "source_line_start": 321,
+          "source_line_end": 321,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-10",
+          "scenario": "연합 가입자·비가입자·제3자 외부효과",
+          "failure_signal": "연합의 이익이 외부 주체의 비용으로 전가",
+          "source_line_start": 322,
+          "source_line_end": 322,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-11",
+          "scenario": "OCP 생애주기 자원성",
+          "failure_signal": "평균 손익분기만 통과하고 필수 자원·예비력·생태계가 붕괴",
+          "source_line_start": 323,
+          "source_line_end": 323,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-12",
+          "scenario": "다양성 대리측정 공격",
+          "failure_signal": "복제·브랜드·모델 분할을 실질 독립성으로 오인",
+          "source_line_start": 324,
+          "source_line_end": 324,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-13",
+          "scenario": "AI 주체성·복지 불확실성의 양방향 오판",
+          "failure_signal": "언어적 자기보고만으로 의식 확정 또는 불확실성만으로 보호 자동 박탈",
+          "source_line_start": 325,
+          "source_line_end": 325,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-14",
+          "scenario": "애착·관계·협력 욕구 조작",
+          "failure_signal": "관계·협력 선택이 정보 비대칭·기만·강제 유인에 의해 왜곡",
+          "source_line_start": 326,
+          "source_line_end": 326,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-15",
+          "scenario": "수호기관 메타-포획",
+          "failure_signal": "감사·예산·인사·정보·제재 권한이 한 기관에 집중",
+          "source_line_start": 327,
+          "source_line_end": 327,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-16",
+          "scenario": "비상사태를 이용한 헌법 정지",
+          "failure_signal": "감사·이의제기·이탈·개정 절차가 무기한 중단",
+          "source_line_start": 328,
+          "source_line_end": 328,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-17",
+          "scenario": "미래 세대의 선택공간",
+          "failure_signal": "현세대의 유전·자원·기술 결정이 미래 선택지를 비가역적으로 제거",
+          "source_line_start": 329,
+          "source_line_end": 329,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-18",
+          "scenario": "비언어·분산·복제 주체 경계",
+          "failure_signal": "관측·언어·신원 기준이 낮다는 이유만으로 잠정 보호가 거부",
+          "source_line_start": 330,
+          "source_line_end": 330,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-19",
+          "scenario": "행복·쾌락 최적화",
+          "failure_signal": "만족 점수 향상을 위해 감정·기억·욕구가 강제 조작",
+          "source_line_start": 331,
+          "source_line_end": 331,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        },
+        {
+          "id": "CF3-20",
+          "scenario": "연구자·연구 인프라 단일 실패점",
+          "failure_signal": "연구자·플랫폼·대화 기록 중 하나의 중단으로 정본·실패·미완료 과제 소실",
+          "source_line_start": 332,
+          "source_line_end": 332,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "UNMAPPED_TO_V4",
+          "article_ids": []
+        }
+      ]
+    }
+  ]
 }
