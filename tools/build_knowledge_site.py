@@ -150,7 +150,7 @@ def load_and_validate_manifest(root: Path, manifest_path: Path) -> dict:
 
 def _rewrite_local_links(source_text: str, doc: dict, source_to_slug: dict[str, str],
                          repository: str) -> str:
-    pattern = re.compile(r"(?<!!)\\[([^\\]]+)\\]\\(([^)\\s]+)(?:\\s+\\\"[^\\\"]*\\\")?\\)")
+    pattern = re.compile(r'(?<!!)\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 
     def replace(match: re.Match) -> str:
         label, raw_target = match.group(1), match.group(2)
