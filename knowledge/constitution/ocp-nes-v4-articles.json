@@ -3050,6 +3050,13 @@
     ],
     "approved_evidence_refs": false,
     "independent_review": "NOT_RUN",
-    "claim_scope_warning": "Human-centered AI governance sources do not directly establish AI rights or AI moral status."
+    "claim_scope_warning": "Human-centered AI governance sources do not directly establish AI rights or AI moral status.",
+    "source_ids": [
+      "SRC-UNESCO-2021",
+      "SRC-OECD-2024",
+      "SRC-NIST-2023",
+      "SRC-LONG-2024",
+      "SRC-MILLICAN-2024"
+    ]
   }
 }
