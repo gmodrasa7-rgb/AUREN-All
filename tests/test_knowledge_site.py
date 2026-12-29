@@ -100,6 +100,40 @@ class KnowledgeSiteTests(unittest.TestCase):
         with self.assertRaises(ManifestError):
             load_and_validate_manifest(self.root, self.manifest_path)
 
+    def test_markdown_xss_is_sanitized_and_links_backlink(self):
+        self.source.write_text(
+            '# 표본 문서\n\n<script>alert(1)</script>\n\n'
+            '[위험 링크](javascript:alert(1))\n\n[다른 문서](other.md)\n',
+            encoding="utf-8",
+        )
+        other = self.root / "governance" / "other.md"
+        other.write_text("# 다른 문서\n\n참조 문서입니다.\n", encoding="utf-8")
+        self.manifest["documents"][0]["source_blob_sha"] = git_blob_sha1(
+            self.source.read_bytes()
+        )
+        self.manifest["documents"].append({
+            "id": "TEST-002",
+            "slug": "other",
+            "title": "다른 문서",
+            "summary": "역링크 시험용",
+            "category": "시험",
+            "status": "draft",
+            "evidence_status": "시험 데이터",
+            "aliases": [],
+            "source_path": "governance/other.md",
+            "source_ref": "main",
+            "source_commit": "b" * 40,
+            "source_blob_sha": git_blob_sha1(other.read_bytes()),
+            "relations": [{"type": "REFERENCES", "target": "TEST-001"}],
+        })
+        self.write_manifest()
+        build_site(self.root, self.manifest_path, self.output)
+        page = (self.output / "docs" / "sample.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script", page.lower())
+        self.assertNotIn('href="javascript:', page.lower())
+        self.assertIn('href="other.html"', page)
+        self.assertIn("TEST-002", page)
+
 
 if __name__ == "__main__":
     unittest.main()
