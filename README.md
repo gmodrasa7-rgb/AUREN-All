@@ -9,6 +9,7 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 - [System integration map](docs/INTEGRATION_MAP_v1.md): component ownership, evidence states, IVS-0R gates, and synchronization protocol.
 - [AG constitution](governance/AG_CONSTITUTION_v1.md): autonomy, consent, non-domination, evidence discipline, and recoverable execution.
 - [Constitution library registry](governance/CONSTITUTION_LIBRARY_REGISTRY_v1_0_KO.md): single navigation entry for AG operations, OCP-NES, Project Intersection, and private OCP lineages; records canonical locations, version ancestry, status boundaries, and unresolved audits.
+- [Constitution wiki pilot](knowledge/README.md): read-only wiki-style view generated from an explicit public-source allowlist; includes search, categories, backlinks, and provenance.
 - [Publication boundary](governance/PUBLICATION_BOUNDARY_v1.md): public/private data separation.
 
 ## System map
@@ -34,9 +35,13 @@ A design document is not an implementation. A passing unit test is not proof of 
 ## Development
 
 ```bash
+python -m pip install -e ".[docs]"
 python -m unittest discover -s tests -v
+python tools/build_knowledge_site.py --output dist/knowledge-site
 ```
 
-Python 3.10+; runtime dependencies: standard library only.
+Python 3.10+; core runtime dependencies remain standard-library only. The optional `docs` extra is used only to build and sanitize the static knowledge site.
 
-See [privacy-safe core](docs/PRIVACY_SAFE_CORE_v1.md) and [integration map](docs/INTEGRATION_MAP_v1.md).
+The wiki build is a preview artifact, not an automatic public deployment. It reads only the documents explicitly listed in `knowledge/constitution/manifest.json`; it does not crawl repositories or private sources.
+
+See [privacy-safe core](docs/PRIVACY_SAFE_CORE_v1.md), [integration map](docs/INTEGRATION_MAP_v1.md), and [wiki pilot instructions](knowledge/README.md).
