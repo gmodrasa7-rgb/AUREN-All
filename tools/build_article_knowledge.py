@@ -207,6 +207,43 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
             raise ArticleIndexError(f"{entry['id']} test mapping must remain provisional")
         if entry.get("falsification_test_ids") != expected_links[entry["id"]]:
             raise ArticleIndexError(f"{entry['id']} article/test cross-links are not bidirectional")
+
+    historical_registers = index.get("historical_test_registers", [])
+    expected_history = [("2.0-DRAFT", "CF2", 20), ("3.0-DRAFT", "CF3", 20)]
+    if len(historical_registers) != 2:
+        raise ArticleIndexError("v2/v3 historical test registers must both be preserved")
+    for history, (version, prefix, count) in zip(historical_registers, expected_history):
+        if history.get("version") != version or history.get("test_count") != count:
+            raise ArticleIndexError(f"{version} historical test register metadata mismatch")
+        if history.get("test_execution_status") != "NOT_RUN":
+            raise ArticleIndexError(f"{version} historical tests must remain NOT_RUN")
+        if history.get("test_article_mapping_status") != "UNMAPPED_TO_V4":
+            raise ArticleIndexError(f"{version} historical tests must remain explicitly unmapped to v4")
+        tests = history.get("tests", [])
+        if len(tests) != count:
+            raise ArticleIndexError(f"{version} must retain {count} historical test specs")
+        for number, test in enumerate(tests, 1):
+            expected_test_id = f"{prefix}-{number:02d}"
+            if test.get("id") != expected_test_id:
+                raise ArticleIndexError(f"{version} historical test IDs are not sequential")
+            if test.get("execution_status") != "NOT_RUN":
+                raise ArticleIndexError(f"{expected_test_id} cannot be promoted from NOT_RUN")
+            if test.get("mapping_status") != "UNMAPPED_TO_V4" or test.get("article_ids") != []:
+                raise ArticleIndexError(f"{expected_test_id} historical mapping must remain explicit")
+            if not test.get("scenario") or not test.get("failure_signal"):
+                raise ArticleIndexError(f"{expected_test_id} requires scenario and failure signal")
+            if not isinstance(test.get("source_line_start"), int) or test["source_line_start"] < 1:
+                raise ArticleIndexError(f"{expected_test_id} requires a source line reference")
+
+    lineage = index.get("version_lineage", [])
+    if [v.get("version") for v in lineage] != ["2.0-DRAFT", "3.0-DRAFT", "4.0-DRAFT"]:
+        raise ArticleIndexError("v2/v3/v4 version lineage must remain ordered")
+    if [v.get("article_count") for v in lineage] != [34, 43, 54]:
+        raise ArticleIndexError("historical article counts must remain 34/43/54")
+    if lineage[0].get("merged") is not False or lineage[1].get("merged") is not False:
+        raise ArticleIndexError("v2/v3 draft PRs must not be represented as merged")
+    if lineage[2].get("merged") is not True or lineage[2].get("source_blob_sha") != source_doc["source_blob_sha"]:
+        raise ArticleIndexError("v4 main lineage does not match the current source")
     return manifest, index, parsed
 
 
@@ -314,29 +351,78 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         for chapter, items in grouped.items()
     )
     test_rows = []
+    test_search_docs = []
     for test in index["falsification_test_register"]["tests"]:
         links = " · ".join(
             f'<a href="{article_id}.html">{html.escape(article_id)}</a>'
             for article_id in test["article_ids"]
         )
         test_rows.append(
-            f'<li><strong><code>{html.escape(test["id"])}</code> '
+            f'<li id="{html.escape(test["id"])}"><strong><code>{html.escape(test["id"])}</code> '
             f'{html.escape(test["scenario"])}</strong>'
             f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
             f'<p>조항 연결 제안: {links}</p>'
             f'<p>실행: NOT_RUN · 매핑: PROPOSED_REVIEW_REQUIRED</p>'
             f'<p>매핑 근거: {html.escape(test["mapping_rationale"])}</p></li>'
         )
+        test_search_docs.append({
+            "id": test["id"], "slug": test["id"],
+            "href": f"articles/index.html#{test['id']}",
+            "title": f"{test['id']} · {test['scenario']}",
+            "summary": test["failure_signal"], "category": "반증 시험",
+            "status": "PROPOSED_REVIEW_REQUIRED",
+            "aliases": [test["id"], "OCP-NES v4.0-DRAFT"],
+            "text": test["scenario"] + " " + test["failure_signal"] + " " + test["mapping_rationale"],
+        })
     test_rows_html = "".join(test_rows)
+
+    lineage_rows = []
+    for version in index["version_lineage"]:
+        pr_number = version.get("source_pr") or version.get("main_publication_pr")
+        pr_url = version.get("source_pr_url") or version.get("main_publication_pr_url")
+        state = "main 반영" if version["merged"] else "Draft / 미병합"
+        lineage_rows.append(
+            f'<li><strong>{html.escape(version["version"])}</strong> · '
+            f'{version["article_count"]}개 조항 · {version["test_count"]}개 시험 · '
+            f'{html.escape(state)} · <a href="{html.escape(pr_url, quote=True)}">PR #{pr_number}</a></li>'
+        )
+    lineage_rows_html = "".join(lineage_rows)
+
+    historical_rows = []
+    historical_search_docs = []
+    for history in index["historical_test_registers"]:
+        for test in history["tests"]:
+            historical_rows.append(
+                f'<li id="{html.escape(test["id"])}"><strong><code>{html.escape(test["id"])}</code> '
+                f'{html.escape(test["scenario"])}</strong>'
+                f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
+                f'<p>버전: {html.escape(history["version"])} · NOT_RUN · UNMAPPED_TO_V4</p></li>'
+            )
+            historical_search_docs.append({
+                "id": test["id"], "slug": test["id"],
+                "href": f"articles/index.html#{test['id']}",
+                "title": f"{test['id']} · {test['scenario']}",
+                "summary": test["failure_signal"], "category": "역사 시험 명세",
+                "status": "UNMAPPED_TO_V4",
+                "aliases": [test["id"], history["version"]],
+                "text": test["scenario"] + " " + test["failure_signal"],
+            })
+    historical_rows_html = "".join(historical_rows)
     index_body = f"""
 <section class="hero"><p class="eyebrow">ARTICLE KNOWLEDGE OBJECTS · SOURCE-LINKED</p>
 <h1>OCP-NES v4.0-DRAFT 조항별 색인</h1>
 <p>원문에서 확인한 제0조부터 제53조까지 54개 조항을 고유 ID와 고정 줄 범위로 연결합니다. 각 조항은 독립적으로 탐색할 수 있지만, 원문을 복제하거나 정본 지위를 변경하지 않습니다.</p>
 <div class="chips"><span>54개 조항</span><span>근거 평가 전</span><span>독립 검증 전</span></div></section>
 <section><h2>조항 목록</h2><div class="card-grid">{groups}</div></section>
+<section class="provenance"><h2>버전 계보</h2>
+<p>v2/v3은 별도 Draft PR로 보존되어 있으며 main에 병합되지 않았습니다. v4는 PR #20으로 main에 수록됐지만 문서 자체의 상태는 DRAFT입니다.</p>
+<ol>{lineage_rows_html}</ol></section>
 <section class="provenance"><h2>CF4 반증 시험 28개</h2>
 <p>시나리오와 실패 신호는 v4 원문 부록 B에서 직접 회수했습니다. 조항 연결은 의미 대조로 작성한 제안이며 독립 검토 전입니다. 시험은 모두 NOT_RUN입니다.</p>
 <ol>{test_rows_html}</ol></section>
+<section class="provenance"><h2>역사적 반증 시험 명세</h2>
+<p>v2의 CF2-01~20과 v3의 CF3-01~20을 원본 Draft 커밋에서 회수했습니다. v4 조항과의 대응관계는 아직 매핑하지 않았으며, 실행 상태도 NOT_RUN입니다.</p>
+<ol>{historical_rows_html}</ol></section>
 """
     (articles_dir / "index.html").write_text(
         _page("OCP-NES 조항별 색인", index_body), encoding="utf-8"
@@ -347,8 +433,11 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
     existing_ids = {d.get("id") for d in existing}
     if existing_ids.intersection(d["id"] for d in docs):
         raise ArticleIndexError("article IDs collide with existing site search IDs")
+    all_search_docs = docs + test_search_docs + historical_search_docs
+    if existing_ids.intersection(d["id"] for d in all_search_docs):
+        raise ArticleIndexError("article/test IDs collide with existing site search IDs")
     search_path.write_text(
-        json.dumps(existing + docs, ensure_ascii=False, separators=(",", ":")) + "\n",
+        json.dumps(existing + all_search_docs, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
     build_info_path = output / "build-info.json"
@@ -359,6 +448,10 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         build_info["falsification_test_count"] = len(index["falsification_test_register"]["tests"])
         build_info["falsification_test_execution_status"] = "NOT_RUN"
         build_info["falsification_test_mapping_status"] = "PROPOSED_REVIEW_REQUIRED"
+        build_info["historical_test_count"] = sum(len(h["tests"]) for h in index["historical_test_registers"])
+        build_info["historical_test_execution_status"] = "NOT_RUN"
+        build_info["historical_test_mapping_status"] = "UNMAPPED_TO_V4"
+        build_info["version_lineage_count"] = len(index["version_lineage"])
         build_info_path.write_text(
             json.dumps(build_info, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
@@ -380,6 +473,10 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         "falsification_test_count": len(index["falsification_test_register"]["tests"]),
         "falsification_test_execution_status": "NOT_RUN",
         "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "historical_test_count": sum(len(h["tests"]) for h in index["historical_test_registers"]),
+        "historical_test_execution_status": "NOT_RUN",
+        "historical_test_mapping_status": "UNMAPPED_TO_V4",
+        "version_lineage_count": len(index["version_lineage"]),
     }
 
 
