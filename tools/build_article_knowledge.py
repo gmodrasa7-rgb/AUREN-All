@@ -259,11 +259,16 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
         raise ArticleIndexError("evidence candidates cannot be promoted to approved evidence")
     if evidence_register.get("independent_review") != "NOT_RUN":
         raise ArticleIndexError("evidence candidate review status must remain NOT_RUN")
+    source_ids = evidence_register.get("source_ids", [])
+    if not isinstance(source_ids, list) or len(source_ids) != len(set(source_ids)) or not source_ids:
+        raise ArticleIndexError("evidence candidate source IDs must be a non-empty unique list")
     if not isinstance(evidence_candidate_path, str) or not evidence_candidate_path.startswith("knowledge/constitution/"):
         raise ArticleIndexError("evidence candidate register path is invalid")
     for entry in articles:
         if not isinstance(entry.get("evidence_candidate_ids"), list):
             raise ArticleIndexError(f"{entry['id']} evidence_candidate_ids must be a list")
+        if any(candidate_id not in source_ids for candidate_id in entry["evidence_candidate_ids"]):
+            raise ArticleIndexError(f"{entry['id']} references an unknown evidence candidate")
         if entry.get("evidence_candidate_ids") and entry.get("evidence_status") != "NOT_ASSESSED":
             raise ArticleIndexError(f"{entry['id']} candidate evidence cannot promote evidence status")
 
