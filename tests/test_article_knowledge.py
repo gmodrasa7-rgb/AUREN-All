@@ -207,6 +207,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
         page = (self.output / "articles" / "OCP-NES-CF-001-A00.html").read_text(encoding="utf-8")
         self.assertIn("NOT_ASSESSED", page)
         self.assertIn("#L", page)
+        self.assertIn("index.html#CF4-01", page)
         test_index = (self.output / "articles" / "index.html").read_text(encoding="utf-8")
         self.assertIn("CF4-01", test_index)
         self.assertIn("PROPOSED_REVIEW_REQUIRED", test_index)
@@ -239,6 +240,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
         for article in self.index["articles"]:
             article["source_blob_sha"] = new_sha
         self.index["falsification_test_register"]["source_blob_sha"] = new_sha
+        self.index["version_lineage"][2]["source_blob_sha"] = new_sha
         for test in self.index["falsification_test_register"]["tests"]:
             test["source_blob_sha"] = new_sha
         self.index["articles"][0]["article_number"] = 54
