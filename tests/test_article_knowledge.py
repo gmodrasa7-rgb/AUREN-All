@@ -37,6 +37,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
             "schema_version": 1,
             "site_title": "시험",
             "repository": "gmodrasa7-rgb/AUREN-All",
+            "article_index": "knowledge/constitution/articles.json",
             "documents": [{
                 "id": "OCP-NES-CF-001",
                 "slug": "ocp",
