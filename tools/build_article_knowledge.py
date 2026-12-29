@@ -294,6 +294,13 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
             " · ".join(entry["falsification_test_ids"])
             if entry["falsification_test_ids"] else "제안된 시험 연결 없음"
         )
+        test_links_html = (
+            " · ".join(
+                f'<a href="index.html#{html.escape(test_id)}">{html.escape(test_id)}</a>'
+                for test_id in entry["falsification_test_ids"]
+            )
+            if entry["falsification_test_ids"] else "제안된 시험 연결 없음"
+        )
         evidence_status = (
             " · ".join(entry["evidence_refs"])
             if entry["evidence_refs"] else "근거 출처 연결 전"
@@ -320,7 +327,7 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
 <section class="provenance"><strong>연구 연결 상태</strong>
 <p>근거: {html.escape(evidence_status)}</p>
 <p>경쟁 가설: {len(entry['competing_hypotheses'])}개 등록</p>
-<p>조항별 반증 시험: {html.escape(test_status)}</p>
+<p>조항별 반증 시험: {test_links_html}</p>
 <p>시험 연결 상태: PROPOSED_REVIEW_REQUIRED · 독립 승인 전</p>
 <p>관계: {len(entry['relations'])}개 명시</p>
 <p>이 페이지는 조항 전문을 원문에서 읽어 표시합니다. 별도 사본을 정본으로 취급하지 않습니다.</p>
@@ -392,11 +399,17 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
     historical_search_docs = []
     for history in index["historical_test_registers"]:
         for test in history["tests"]:
+            historical_source_url = (
+                f'{REPO_URL}/blob/{quote(history["source_commit"], safe="/")}/'
+                f'{quote(history["source_path"], safe="/")}'
+                f'#L{test["source_line_start"]}-L{test["source_line_end"]}'
+            )
             historical_rows.append(
                 f'<li id="{html.escape(test["id"])}"><strong><code>{html.escape(test["id"])}</code> '
                 f'{html.escape(test["scenario"])}</strong>'
                 f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
-                f'<p>버전: {html.escape(history["version"])} · NOT_RUN · UNMAPPED_TO_V4</p></li>'
+                f'<p>버전: {html.escape(history["version"])} · NOT_RUN · UNMAPPED_TO_V4 · '
+                f'<a href="{html.escape(historical_source_url, quote=True)}">원문 시험 행</a></p></li>'
             )
             historical_search_docs.append({
                 "id": test["id"], "slug": test["id"],
