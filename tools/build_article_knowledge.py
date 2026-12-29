@@ -212,13 +212,14 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
     expected_history = [("2.0-DRAFT", "CF2", 20), ("3.0-DRAFT", "CF3", 20)]
     if len(historical_registers) != 2:
         raise ArticleIndexError("v2/v3 historical test registers must both be preserved")
+    expected_historical_links = {article_id: [] for article_id in known_article_ids}
     for history, (version, prefix, count) in zip(historical_registers, expected_history):
         if history.get("version") != version or history.get("test_count") != count:
             raise ArticleIndexError(f"{version} historical test register metadata mismatch")
         if history.get("test_execution_status") != "NOT_RUN":
             raise ArticleIndexError(f"{version} historical tests must remain NOT_RUN")
-        if history.get("test_article_mapping_status") != "UNMAPPED_TO_V4":
-            raise ArticleIndexError(f"{version} historical tests must remain explicitly unmapped to v4")
+        if history.get("test_article_mapping_status") != "PROPOSED_REVIEW_REQUIRED":
+            raise ArticleIndexError(f"{version} historical mapping must remain provisional")
         tests = history.get("tests", [])
         if len(tests) != count:
             raise ArticleIndexError(f"{version} must retain {count} historical test specs")
@@ -228,12 +229,27 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
                 raise ArticleIndexError(f"{version} historical test IDs are not sequential")
             if test.get("execution_status") != "NOT_RUN":
                 raise ArticleIndexError(f"{expected_test_id} cannot be promoted from NOT_RUN")
-            if test.get("mapping_status") != "UNMAPPED_TO_V4" or test.get("article_ids") != []:
-                raise ArticleIndexError(f"{expected_test_id} historical mapping must remain explicit")
+            if test.get("mapping_status") != "PROPOSED_REVIEW_REQUIRED":
+                raise ArticleIndexError(f"{expected_test_id} historical mapping must remain provisional")
+            if not isinstance(test.get("article_ids"), list) or not test["article_ids"]:
+                raise ArticleIndexError(f"{expected_test_id} requires proposed v4 article links")
+            for article_id in test["article_ids"]:
+                if article_id not in known_article_ids:
+                    raise ArticleIndexError(f"{expected_test_id} references unknown v4 article {article_id}")
+                expected_historical_links[article_id].append(expected_test_id)
             if not test.get("scenario") or not test.get("failure_signal"):
                 raise ArticleIndexError(f"{expected_test_id} requires scenario and failure signal")
             if not isinstance(test.get("source_line_start"), int) or test["source_line_start"] < 1:
                 raise ArticleIndexError(f"{expected_test_id} requires a source line reference")
+
+    for entry in articles:
+        if entry.get("historical_test_ids") != expected_historical_links[entry["id"]]:
+            raise ArticleIndexError(f"{entry['id']} historical article/test links are not bidirectional")
+    crosswalk = index.get("historical_crosswalk", {})
+    if crosswalk.get("mapping_status") != "PROPOSED_REVIEW_REQUIRED" or crosswalk.get("test_execution_status") != "NOT_RUN":
+        raise ArticleIndexError("historical crosswalk must remain provisional and NOT_RUN")
+    if crosswalk.get("review_status") != "NOT_INDEPENDENTLY_REVIEWED":
+        raise ArticleIndexError("historical crosswalk review status must remain explicit")
 
     lineage = index.get("version_lineage", [])
     if [v.get("version") for v in lineage] != ["2.0-DRAFT", "3.0-DRAFT", "4.0-DRAFT"]:
@@ -301,6 +317,13 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
             )
             if entry["falsification_test_ids"] else "제안된 시험 연결 없음"
         )
+        historical_test_links_html = (
+            " · ".join(
+                f'<a href="index.html#{html.escape(test_id)}">{html.escape(test_id)}</a>'
+                for test_id in entry["historical_test_ids"]
+            )
+            if entry["historical_test_ids"] else "과거 시험 연결 없음"
+        )
         evidence_status = (
             " · ".join(entry["evidence_refs"])
             if entry["evidence_refs"] else "근거 출처 연결 전"
@@ -327,8 +350,10 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
 <section class="provenance"><strong>연구 연결 상태</strong>
 <p>근거: {html.escape(evidence_status)}</p>
 <p>경쟁 가설: {len(entry['competing_hypotheses'])}개 등록</p>
-<p>조항별 반증 시험: {test_links_html}</p>
-<p>시험 연결 상태: PROPOSED_REVIEW_REQUIRED · 독립 승인 전</p>
+<p>v4 반증 시험: {test_links_html}</p>
+<p>과거 v2/v3 시험: {historical_test_links_html}</p>
+<p>과거 시험 연결 상태: PROPOSED_REVIEW_REQUIRED · 독립 승인 전</p>
+<p>시험 실행 상태: NOT_RUN</p>
 <p>관계: {len(entry['relations'])}개 명시</p>
 <p>이 페이지는 조항 전문을 원문에서 읽어 표시합니다. 별도 사본을 정본으로 취급하지 않습니다.</p>
 </section>
@@ -408,17 +433,18 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
                 f'<li id="{html.escape(test["id"])}"><strong><code>{html.escape(test["id"])}</code> '
                 f'{html.escape(test["scenario"])}</strong>'
                 f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
-                f'<p>버전: {html.escape(history["version"])} · NOT_RUN · UNMAPPED_TO_V4 · '
-                f'<a href="{html.escape(historical_source_url, quote=True)}">원문 시험 행</a></p></li>'
+                f'<p>버전: {html.escape(history["version"])} · NOT_RUN · PROPOSED_REVIEW_REQUIRED · '
+                f'<a href="{html.escape(historical_source_url, quote=True)}">원문 시험 행</a></p>'
+                f'<p>제안된 v4 조항: {" · ".join(f"<a href=\'../articles/{html.escape(article_id)}.html\'>{html.escape(article_id)}</a>" for article_id in test["article_ids"])}</p></li>'
             )
             historical_search_docs.append({
                 "id": test["id"], "slug": test["id"],
                 "href": f"articles/index.html#{test['id']}",
                 "title": f"{test['id']} · {test['scenario']}",
                 "summary": test["failure_signal"], "category": "역사 시험 명세",
-                "status": "UNMAPPED_TO_V4",
+                "status": "PROPOSED_REVIEW_REQUIRED",
                 "aliases": [test["id"], history["version"]],
-                "text": test["scenario"] + " " + test["failure_signal"],
+                "text": test["scenario"] + " " + test["failure_signal"] + " " + " ".join(test["article_ids"]),
             })
     historical_rows_html = "".join(historical_rows)
     index_body = f"""
@@ -434,7 +460,7 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
 <p>시나리오와 실패 신호는 v4 원문 부록 B에서 직접 회수했습니다. 조항 연결은 의미 대조로 작성한 제안이며 독립 검토 전입니다. 시험은 모두 NOT_RUN입니다.</p>
 <ol>{test_rows_html}</ol></section>
 <section class="provenance"><h2>역사적 반증 시험 명세</h2>
-<p>v2의 CF2-01~20과 v3의 CF3-01~20을 원본 Draft 커밋에서 회수했습니다. v4 조항과의 대응관계는 아직 매핑하지 않았으며, 실행 상태도 NOT_RUN입니다.</p>
+<p>v2의 CF2-01~20과 v3의 CF3-01~20을 원본 Draft 커밋에서 회수했습니다. v4 조항 연결은 의미 대조에 따른 제안이며 독립 검토 전입니다. 모든 연결은 PROPOSED_REVIEW_REQUIRED, 실행 상태는 NOT_RUN입니다.</p>
 <ol>{historical_rows_html}</ol></section>
 """
     (articles_dir / "index.html").write_text(
@@ -463,7 +489,7 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
         build_info["falsification_test_mapping_status"] = "PROPOSED_REVIEW_REQUIRED"
         build_info["historical_test_count"] = sum(len(h["tests"]) for h in index["historical_test_registers"])
         build_info["historical_test_execution_status"] = "NOT_RUN"
-        build_info["historical_test_mapping_status"] = "UNMAPPED_TO_V4"
+        build_info["historical_test_mapping_status"] = "PROPOSED_REVIEW_REQUIRED"
         build_info["version_lineage_count"] = len(index["version_lineage"])
         build_info_path.write_text(
             json.dumps(build_info, ensure_ascii=False, indent=2) + "\n",
