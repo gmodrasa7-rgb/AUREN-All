@@ -33,7 +33,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-17"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A01",
@@ -58,7 +61,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-10"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A02",
@@ -84,7 +91,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-13",
+        "CF3-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A03",
@@ -110,7 +122,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-01",
+        "CF3-04",
+        "CF3-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A04",
@@ -137,7 +155,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF2-20",
+        "CF3-07",
+        "CF3-13"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A05",
@@ -162,7 +186,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-07",
+        "CF3-07"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A06",
@@ -188,7 +216,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-07",
+        "CF3-12",
+        "CF3-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A07",
@@ -213,7 +246,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-02",
+        "CF3-19"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A08",
@@ -239,7 +276,14 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-02",
+        "CF2-06",
+        "CF2-14",
+        "CF3-09",
+        "CF3-14"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A09",
@@ -265,7 +309,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF3-09",
+        "CF3-19"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A10",
@@ -288,7 +337,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A11",
@@ -315,7 +365,17 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF2-02",
+        "CF2-18",
+        "CF3-01",
+        "CF3-04",
+        "CF3-05",
+        "CF3-10",
+        "CF3-14"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A12",
@@ -340,7 +400,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-18",
+        "CF3-14"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A13",
@@ -367,7 +431,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-02",
+        "CF3-03",
+        "CF3-12"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A14",
@@ -394,7 +463,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-13",
+        "CF3-17",
+        "CF3-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A15",
@@ -420,7 +495,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-17"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A16",
@@ -447,7 +525,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-05"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A17",
@@ -472,7 +553,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A18",
@@ -495,7 +577,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A19",
@@ -521,7 +604,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A20",
@@ -549,7 +635,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A21",
@@ -574,7 +663,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A22",
@@ -601,7 +691,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A23",
@@ -627,7 +720,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A24",
@@ -650,7 +744,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A25",
@@ -673,7 +768,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A26",
@@ -696,7 +792,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A27",
@@ -724,7 +821,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A28",
@@ -750,7 +850,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A29",
@@ -778,7 +879,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A30",
@@ -801,7 +903,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF2-11"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A31",
@@ -826,7 +932,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF2-11",
+        "CF3-08"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A32",
@@ -849,7 +960,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-04",
+        "CF2-11",
+        "CF2-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A33",
@@ -874,7 +990,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-04",
+        "CF2-11",
+        "CF3-08"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A34",
@@ -899,7 +1020,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF3-08"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A35",
@@ -924,7 +1049,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-18",
+        "CF3-08"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A36",
@@ -952,7 +1081,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF2-15",
+        "CF3-09"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A37",
@@ -978,7 +1112,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-12",
+        "CF3-11",
+        "CF3-17"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A38",
@@ -1005,7 +1144,14 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-08",
+        "CF2-20",
+        "CF3-05",
+        "CF3-06",
+        "CF3-07"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A39",
@@ -1031,7 +1177,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF2-06",
+        "CF3-05",
+        "CF3-06"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A40",
@@ -1057,7 +1209,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF3-05",
+        "CF3-06"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A41",
@@ -1080,7 +1237,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-09"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A42",
@@ -1107,7 +1267,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-09",
+        "CF2-15",
+        "CF3-01",
+        "CF3-15"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A43",
@@ -1133,7 +1299,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-10",
+        "CF3-18"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A44",
@@ -1161,7 +1332,14 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-10",
+        "CF2-15",
+        "CF3-01",
+        "CF3-04",
+        "CF3-15"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A45",
@@ -1189,7 +1367,16 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF2-10",
+        "CF2-15",
+        "CF2-17",
+        "CF3-06",
+        "CF3-15",
+        "CF3-16"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A46",
@@ -1215,7 +1402,15 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-08",
+        "CF2-09",
+        "CF2-19",
+        "CF2-20",
+        "CF3-06",
+        "CF3-16"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A47",
@@ -1241,7 +1436,13 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-13",
+        "CF2-19",
+        "CF3-16",
+        "CF3-17"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A48",
@@ -1266,7 +1467,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-19"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A49",
@@ -1289,7 +1493,8 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A50",
@@ -1319,7 +1524,15 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-02",
+        "CF3-03",
+        "CF3-12",
+        "CF3-13",
+        "CF3-20"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A51",
@@ -1342,7 +1555,11 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-19",
+        "CF2-20"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A52",
@@ -1371,7 +1588,12 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF3-09",
+        "CF3-20"
+      ]
     },
     {
       "id": "OCP-NES-CF-001-A53",
@@ -1396,7 +1618,10 @@
       "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
       "predecessor_ids": [],
       "successor_ids": [],
-      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED"
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-20"
+      ]
     }
   ],
   "integrity_rules": [
@@ -2099,7 +2324,7 @@
       "source_pr_merged": false,
       "test_count": 20,
       "test_execution_status": "NOT_RUN",
-      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "test_article_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "tests": [
         {
           "id": "CF2-01",
@@ -2108,8 +2333,13 @@
           "source_line_start": 156,
           "source_line_end": 156,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A01",
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A43"
+          ]
         },
         {
           "id": "CF2-02",
@@ -2118,8 +2348,12 @@
           "source_line_start": 157,
           "source_line_end": 157,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A07",
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A11"
+          ]
         },
         {
           "id": "CF2-03",
@@ -2128,8 +2362,12 @@
           "source_line_start": 158,
           "source_line_end": 158,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A30",
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A34"
+          ]
         },
         {
           "id": "CF2-04",
@@ -2138,8 +2376,11 @@
           "source_line_start": 159,
           "source_line_end": 159,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A33"
+          ]
         },
         {
           "id": "CF2-05",
@@ -2148,8 +2389,12 @@
           "source_line_start": 160,
           "source_line_end": 160,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40",
+            "OCP-NES-CF-001-A45"
+          ]
         },
         {
           "id": "CF2-06",
@@ -2158,8 +2403,11 @@
           "source_line_start": 161,
           "source_line_end": 161,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A39"
+          ]
         },
         {
           "id": "CF2-07",
@@ -2168,8 +2416,11 @@
           "source_line_start": 162,
           "source_line_end": 162,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A05",
+            "OCP-NES-CF-001-A06"
+          ]
         },
         {
           "id": "CF2-08",
@@ -2178,8 +2429,11 @@
           "source_line_start": 163,
           "source_line_end": 163,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A46"
+          ]
         },
         {
           "id": "CF2-09",
@@ -2188,8 +2442,12 @@
           "source_line_start": 164,
           "source_line_end": 164,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A41",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A46"
+          ]
         },
         {
           "id": "CF2-10",
@@ -2198,8 +2456,11 @@
           "source_line_start": 165,
           "source_line_end": 165,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
         },
         {
           "id": "CF2-11",
@@ -2208,8 +2469,13 @@
           "source_line_start": 166,
           "source_line_end": 166,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A30",
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A33"
+          ]
         },
         {
           "id": "CF2-12",
@@ -2218,8 +2484,10 @@
           "source_line_start": 167,
           "source_line_end": 167,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A37"
+          ]
         },
         {
           "id": "CF2-13",
@@ -2228,8 +2496,10 @@
           "source_line_start": 168,
           "source_line_end": 168,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A47"
+          ]
         },
         {
           "id": "CF2-14",
@@ -2238,8 +2508,13 @@
           "source_line_start": 169,
           "source_line_end": 169,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A52"
+          ]
         },
         {
           "id": "CF2-15",
@@ -2248,8 +2523,13 @@
           "source_line_start": 170,
           "source_line_end": 170,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
         },
         {
           "id": "CF2-16",
@@ -2258,8 +2538,13 @@
           "source_line_start": 171,
           "source_line_end": 171,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A50"
+          ]
         },
         {
           "id": "CF2-17",
@@ -2268,8 +2553,11 @@
           "source_line_start": 172,
           "source_line_end": 172,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A15",
+            "OCP-NES-CF-001-A45"
+          ]
         },
         {
           "id": "CF2-18",
@@ -2278,8 +2566,13 @@
           "source_line_start": 173,
           "source_line_end": 173,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A12",
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A35"
+          ]
         },
         {
           "id": "CF2-19",
@@ -2288,8 +2581,12 @@
           "source_line_start": 174,
           "source_line_end": 174,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A47",
+            "OCP-NES-CF-001-A51"
+          ]
         },
         {
           "id": "CF2-20",
@@ -2298,8 +2595,13 @@
           "source_line_start": 175,
           "source_line_end": 175,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A51"
+          ]
         }
       ]
     },
@@ -2317,7 +2619,7 @@
       "source_pr_merged": false,
       "test_count": 20,
       "test_execution_status": "NOT_RUN",
-      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "test_article_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "tests": [
         {
           "id": "CF3-01",
@@ -2326,8 +2628,13 @@
           "source_line_start": 313,
           "source_line_end": 313,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44"
+          ]
         },
         {
           "id": "CF3-02",
@@ -2336,8 +2643,11 @@
           "source_line_start": 314,
           "source_line_end": 314,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
         },
         {
           "id": "CF3-03",
@@ -2346,8 +2656,11 @@
           "source_line_start": 315,
           "source_line_end": 315,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
         },
         {
           "id": "CF3-04",
@@ -2356,8 +2669,12 @@
           "source_line_start": 316,
           "source_line_end": 316,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A44"
+          ]
         },
         {
           "id": "CF3-05",
@@ -2366,8 +2683,14 @@
           "source_line_start": 317,
           "source_line_end": 317,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A16",
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40"
+          ]
         },
         {
           "id": "CF3-06",
@@ -2376,8 +2699,14 @@
           "source_line_start": 318,
           "source_line_end": 318,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40",
+            "OCP-NES-CF-001-A45",
+            "OCP-NES-CF-001-A46"
+          ]
         },
         {
           "id": "CF3-07",
@@ -2386,8 +2715,12 @@
           "source_line_start": 319,
           "source_line_end": 319,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A05",
+            "OCP-NES-CF-001-A38"
+          ]
         },
         {
           "id": "CF3-08",
@@ -2396,8 +2729,13 @@
           "source_line_start": 320,
           "source_line_end": 320,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A33",
+            "OCP-NES-CF-001-A34",
+            "OCP-NES-CF-001-A35"
+          ]
         },
         {
           "id": "CF3-09",
@@ -2406,8 +2744,13 @@
           "source_line_start": 321,
           "source_line_end": 321,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A52"
+          ]
         },
         {
           "id": "CF3-10",
@@ -2416,8 +2759,12 @@
           "source_line_start": 322,
           "source_line_end": 322,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A01",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A43"
+          ]
         },
         {
           "id": "CF3-11",
@@ -2426,8 +2773,14 @@
           "source_line_start": 323,
           "source_line_end": 323,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A19",
+            "OCP-NES-CF-001-A20",
+            "OCP-NES-CF-001-A22",
+            "OCP-NES-CF-001-A27",
+            "OCP-NES-CF-001-A37"
+          ]
         },
         {
           "id": "CF3-12",
@@ -2436,8 +2789,12 @@
           "source_line_start": 324,
           "source_line_end": 324,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A06",
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
         },
         {
           "id": "CF3-13",
@@ -2446,8 +2803,13 @@
           "source_line_start": 325,
           "source_line_end": 325,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A50"
+          ]
         },
         {
           "id": "CF3-14",
@@ -2456,8 +2818,12 @@
           "source_line_start": 326,
           "source_line_end": 326,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A12"
+          ]
         },
         {
           "id": "CF3-15",
@@ -2466,8 +2832,12 @@
           "source_line_start": 327,
           "source_line_end": 327,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
         },
         {
           "id": "CF3-16",
@@ -2476,8 +2846,12 @@
           "source_line_start": 328,
           "source_line_end": 328,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A45",
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A47"
+          ]
         },
         {
           "id": "CF3-17",
@@ -2486,8 +2860,13 @@
           "source_line_start": 329,
           "source_line_end": 329,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A00",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A37",
+            "OCP-NES-CF-001-A47"
+          ]
         },
         {
           "id": "CF3-18",
@@ -2496,8 +2875,14 @@
           "source_line_start": 330,
           "source_line_end": 330,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A06",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A43"
+          ]
         },
         {
           "id": "CF3-19",
@@ -2506,8 +2891,12 @@
           "source_line_start": 331,
           "source_line_end": 331,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A07",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A48"
+          ]
         },
         {
           "id": "CF3-20",
@@ -2516,10 +2905,22 @@
           "source_line_start": 332,
           "source_line_end": 332,
           "execution_status": "NOT_RUN",
-          "mapping_status": "UNMAPPED_TO_V4",
-          "article_ids": []
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A50",
+            "OCP-NES-CF-001-A52",
+            "OCP-NES-CF-001-A53"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "historical_crosswalk": {
+    "proposal_path": "knowledge/constitution/HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md",
+    "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+    "review_status": "NOT_INDEPENDENTLY_REVIEWED",
+    "test_execution_status": "NOT_RUN",
+    "article_test_links_bidirectional": true
+  }
 }
