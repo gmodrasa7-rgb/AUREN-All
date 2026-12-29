@@ -64,3 +64,7 @@ python -m http.server 8000 --directory dist/knowledge-site
 조항 ID는 OCP-NES-CF-001-A00부터 A53까지이며, 현재 조항 번호와 분리된 불변 식별자입니다. 조항 이동·번호 변경에도 ID를 유지하고, 분할·병합은 predecessor_ids / successor_ids로 연결합니다. 조항 본문은 원문에서 읽어 표시하며, JSON은 ID·출처·줄 범위·연구 연결 상태만 관리합니다. 현재 조항별 근거·경쟁 가설은 아직 평가·연결되지 않았습니다. CF4-01~28의 원문 시나리오와 실패 신호는 v4 부록 B에서 회수했고, 관련 조항 연결은 의미 대조로 작성한 제안(PROPOSED_REVIEW_REQUIRED)입니다. 독립 검토 전 확정 관계가 아니며 28개 시험 모두 NOT_RUN입니다. v2 CF2-01~20 및 v3 CF3-01~20도 각 Draft 커밋과 함께 보존했으며, v4 조항 매핑 전 상태로 구분합니다.
 
 이 시범판은 자료실 UX와 출처 추적의 기술적 가능성을 확인하기 위한 것입니다. 헌법의 논리적 일관성이나 실증적 타당성을 검증하는 도구가 아닙니다.
+
+## 과거 시험 계보 제안
+
+CF2-01~20 및 CF3-01~20의 v4 조항 연결 제안은 `HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md`에 별도 보존합니다. 해당 연결은 `PROPOSED_REVIEW_REQUIRED`이며 승인된 매핑이 아닙니다. 시험 실행 상태도 `NOT_RUN`으로 유지합니다. 이 문서는 아직 기계 판독 인덱스나 위키 역링크에 통합되지 않았습니다.
