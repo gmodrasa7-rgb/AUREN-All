@@ -83,6 +83,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "status": "EVIDENCE_CANDIDATES_NOT_ASSESSED",
                 "approved_evidence_refs": False,
                 "independent_review": "NOT_RUN",
+                "source_ids": ["SRC-TEST"],
             },
             "historical_crosswalk": {
                 "mapping_status": "PROPOSED_REVIEW_REQUIRED",
