@@ -83,3 +83,8 @@ v2→v3→v4 조항 제목·본문의 고정 원문을 비교한 탐색 보고�
 ## 창작 기반 보존 연구
 
 창작자 참여·학습 데이터·미래 창작 공급의 관계에 관한 별도 근거 검토는 `constitution/OCP_NES_CREATIVE_FOUNDATION_EVIDENCE_20261229.md`에 있습니다. Unsplash 자연실험적 연구, CHI 2025 창작자 인터뷰, UNESCO 2026 문화정책 보고, EU AI Act 및 상반된 경제모형을 함께 기록했습니다. 모든 자료는 후보이며 조항의 근거·검증 상태는 승격하지 않았습니다.
+
+
+## 창작 기반 검증 시험 제안
+
+창작자 유지·공급(CFP-01), 다양성·신규성(CFP-02), 동의·출처·보상 설계(CFP-03), 연구 접근성과 시장 집중(CFP-04), 미래 창작 역량(CFP-05)을 측정 가능한 별도 시험으로 정의했습니다: `constitution/OCP_NES_CREATIVE_FOUNDATION_TESTS_PROPOSAL_20261229.md`. 이 5개는 v4 원문 CF4-01~28과 분리된 보충 제안이며, 조항 링크·독립 검토·실행 상태는 모두 제안/미실행입니다. JSON의 `creative_foundation_test_proposal` 및 관련 조항의 `supplemental_test_ids`에서 추적합니다.
