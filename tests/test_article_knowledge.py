@@ -171,7 +171,8 @@ class ArticleKnowledgeTests(unittest.TestCase):
         new_sha = git_blob_sha1(self.source.read_bytes())
         self.manifest["documents"][0]["source_blob_sha"] = new_sha
         self.index["source_blob_sha"] = new_sha
-        self.index["articles"][0]["source_blob_sha"] = new_sha
+        for article in self.index["articles"]:
+            article["source_blob_sha"] = new_sha
         self.index["articles"][0]["article_number"] = 54
         self.write_inputs()
         _, loaded, parsed = load_and_validate(self.root, self.manifest_path, self.index_path)
