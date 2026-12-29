@@ -38,6 +38,14 @@
 - v4.0-DRAFT: PR #18 source; PR #20 main publication, 54 articles, CF4-01..28. Main publication does not change the document's DRAFT normative status.
 - Original source commits, blob hashes, paths and test source-line references are retained in `knowledge/constitution/ocp-nes-v4-articles.json`.
 
+## Additional preservation update (2026-12-29)
+
+- Historical crosswalk proposal added in commit `9a19e9f1ea5dfe59f6adf918f1e9ed1965e7376d`.
+- File: `knowledge/constitution/HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md`.
+- Contains provisional mappings for CF2-01..20 and CF3-01..20 to v4 article IDs, with rationale and original source commit/blob/line references.
+- All mappings remain PROPOSED_REVIEW_REQUIRED; all historical tests remain NOT_RUN. The proposal is not yet integrated into the machine-readable JSON index or wiki links.
+- Commit read-back verified; no push-triggered workflow run was returned for this commit at the time of checkpoint update.
+
 ## Remaining work
 
 1. Independently review CF4 proposed article mappings, especially the 10 articles without direct links.
