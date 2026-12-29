@@ -1274,5 +1274,6 @@
     "근거·경쟁가설·시험 ID는 확인된 출처와 조항 관계가 있을 때만 추가한다.",
     "NOT_ASSESSED 및 NOT_RUN은 PASS로 승격하지 않는다.",
     "조항 이동·분할·병합 시 기존 ID를 폐기하지 않고 successor/predecessor 관계를 기록한다."
-  ]
+  ],
+  "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822"
 }
