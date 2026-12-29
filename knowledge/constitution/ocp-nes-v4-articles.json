@@ -2922,5 +2922,30 @@
     "review_status": "NOT_INDEPENDENTLY_REVIEWED",
     "test_execution_status": "NOT_RUN",
     "article_test_links_bidirectional": true
+  },
+  "version_lineage_analysis": {
+    "proposal_path": "knowledge/constitution/OCP_NES_ARTICLE_LINEAGE_V2_V3_V4_ANALYSIS_PROPOSAL.md",
+    "status": "PROPOSED_REVIEW_REQUIRED",
+    "method": "Unicode NFKC normalized character-bigram Jaccard similarity over concatenated article title and body",
+    "method_role": "candidate_retrieval_only_not_semantic_validation",
+    "v2_to_v3": {
+      "source_article_count": 34,
+      "target_article_count": 43,
+      "top_score_ge_0_4": 7,
+      "top_score_ge_0_2": 19,
+      "top_score_lt_0_2": 15
+    },
+    "v3_to_v4": {
+      "source_article_count": 43,
+      "target_article_count": 54,
+      "top_score_ge_0_8": 23,
+      "top_score_ge_0_5": 31,
+      "top_score_lt_0_3": 8
+    },
+    "reverse_v4_to_v3": {
+      "v4_articles_with_top_score_lt_0_2": 17
+    },
+    "predecessor_successor_links_approved": false,
+    "manual_semantic_review": "NOT_RUN"
   }
 }
