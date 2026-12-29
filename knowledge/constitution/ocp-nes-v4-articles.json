@@ -36,7 +36,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-17"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A01",
@@ -65,7 +66,8 @@
       "historical_test_ids": [
         "CF2-01",
         "CF3-10"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A02",
@@ -96,7 +98,8 @@
         "CF2-16",
         "CF3-13",
         "CF3-18"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A03",
@@ -128,6 +131,10 @@
         "CF3-01",
         "CF3-04",
         "CF3-18"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
       ]
     },
     {
@@ -161,6 +168,11 @@
         "CF2-20",
         "CF3-07",
         "CF3-13"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-NIST-2023",
+        "SRC-LONG-2024"
       ]
     },
     {
@@ -190,7 +202,8 @@
       "historical_test_ids": [
         "CF2-07",
         "CF3-07"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A06",
@@ -221,7 +234,8 @@
         "CF2-07",
         "CF3-12",
         "CF3-18"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A07",
@@ -250,6 +264,10 @@
       "historical_test_ids": [
         "CF2-02",
         "CF3-19"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
       ]
     },
     {
@@ -283,6 +301,10 @@
         "CF2-14",
         "CF3-09",
         "CF3-14"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
       ]
     },
     {
@@ -314,6 +336,11 @@
         "CF2-14",
         "CF3-09",
         "CF3-19"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024",
+        "SRC-NIST-2023"
       ]
     },
     {
@@ -338,7 +365,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A11",
@@ -375,6 +403,10 @@
         "CF3-05",
         "CF3-10",
         "CF3-14"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
       ]
     },
     {
@@ -404,7 +436,8 @@
       "historical_test_ids": [
         "CF2-18",
         "CF3-14"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A13",
@@ -436,6 +469,10 @@
         "CF3-02",
         "CF3-03",
         "CF3-12"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
       ]
     },
     {
@@ -469,6 +506,10 @@
         "CF3-13",
         "CF3-17",
         "CF3-18"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-LONG-2024",
+        "SRC-MILLICAN-2024"
       ]
     },
     {
@@ -498,7 +539,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF2-17"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A16",
@@ -528,7 +570,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-05"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A17",
@@ -554,7 +597,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A18",
@@ -578,7 +622,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A19",
@@ -607,7 +652,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-11"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A20",
@@ -638,7 +684,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-11"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A21",
@@ -664,7 +711,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A22",
@@ -694,7 +742,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-11"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A23",
@@ -721,7 +770,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A24",
@@ -745,7 +795,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A25",
@@ -769,7 +820,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A26",
@@ -793,7 +845,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A27",
@@ -824,7 +877,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-11"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A28",
@@ -851,7 +905,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A29",
@@ -880,7 +935,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A30",
@@ -907,7 +963,8 @@
       "historical_test_ids": [
         "CF2-03",
         "CF2-11"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A31",
@@ -937,7 +994,8 @@
         "CF2-03",
         "CF2-11",
         "CF3-08"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A32",
@@ -965,7 +1023,8 @@
         "CF2-04",
         "CF2-11",
         "CF2-18"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A33",
@@ -995,7 +1054,8 @@
         "CF2-04",
         "CF2-11",
         "CF3-08"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A34",
@@ -1024,7 +1084,8 @@
       "historical_test_ids": [
         "CF2-03",
         "CF3-08"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A35",
@@ -1053,7 +1114,8 @@
       "historical_test_ids": [
         "CF2-18",
         "CF3-08"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A36",
@@ -1086,7 +1148,8 @@
         "CF2-14",
         "CF2-15",
         "CF3-09"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A37",
@@ -1117,7 +1180,8 @@
         "CF2-12",
         "CF3-11",
         "CF3-17"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A38",
@@ -1151,7 +1215,8 @@
         "CF3-05",
         "CF3-06",
         "CF3-07"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A39",
@@ -1183,7 +1248,8 @@
         "CF2-06",
         "CF3-05",
         "CF3-06"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A40",
@@ -1214,7 +1280,8 @@
         "CF2-05",
         "CF3-05",
         "CF3-06"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A41",
@@ -1240,7 +1307,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF2-09"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A42",
@@ -1273,7 +1341,8 @@
         "CF2-15",
         "CF3-01",
         "CF3-15"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A43",
@@ -1304,7 +1373,8 @@
         "CF2-01",
         "CF3-10",
         "CF3-18"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A44",
@@ -1339,7 +1409,8 @@
         "CF3-01",
         "CF3-04",
         "CF3-15"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A45",
@@ -1376,7 +1447,8 @@
         "CF3-06",
         "CF3-15",
         "CF3-16"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A46",
@@ -1410,7 +1482,8 @@
         "CF2-20",
         "CF3-06",
         "CF3-16"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A47",
@@ -1442,7 +1515,8 @@
         "CF2-19",
         "CF3-16",
         "CF3-17"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A48",
@@ -1470,7 +1544,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-19"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A49",
@@ -1494,7 +1569,8 @@
       "predecessor_ids": [],
       "successor_ids": [],
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
-      "historical_test_ids": []
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A50",
@@ -1532,6 +1608,11 @@
         "CF3-12",
         "CF3-13",
         "CF3-20"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-NIST-2023",
+        "SRC-OECD-2024",
+        "SRC-LONG-2024"
       ]
     },
     {
@@ -1559,7 +1640,8 @@
       "historical_test_ids": [
         "CF2-19",
         "CF2-20"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A52",
@@ -1593,7 +1675,8 @@
         "CF2-14",
         "CF3-09",
         "CF3-20"
-      ]
+      ],
+      "evidence_candidate_ids": []
     },
     {
       "id": "OCP-NES-CF-001-A53",
@@ -1621,7 +1704,8 @@
       "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
       "historical_test_ids": [
         "CF3-20"
-      ]
+      ],
+      "evidence_candidate_ids": []
     }
   ],
   "integrity_rules": [
@@ -2947,5 +3031,25 @@
     },
     "predecessor_successor_links_approved": false,
     "manual_semantic_review": "NOT_RUN"
+  },
+  "evidence_candidate_register": {
+    "path": "knowledge/constitution/OCP_NES_EVIDENCE_CANDIDATES_FOUNDATIONS_20261229.md",
+    "status": "EVIDENCE_CANDIDATES_NOT_ASSESSED",
+    "source_count": 5,
+    "article_count": 9,
+    "article_ids": [
+      "OCP-NES-CF-001-A03",
+      "OCP-NES-CF-001-A04",
+      "OCP-NES-CF-001-A07",
+      "OCP-NES-CF-001-A08",
+      "OCP-NES-CF-001-A09",
+      "OCP-NES-CF-001-A11",
+      "OCP-NES-CF-001-A13",
+      "OCP-NES-CF-001-A14",
+      "OCP-NES-CF-001-A50"
+    ],
+    "approved_evidence_refs": false,
+    "independent_review": "NOT_RUN",
+    "claim_scope_warning": "Human-centered AI governance sources do not directly establish AI rights or AI moral status."
   }
 }
