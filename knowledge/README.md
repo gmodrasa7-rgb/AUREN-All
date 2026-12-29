@@ -20,6 +20,9 @@
 - 관계 링크와 역링크
 - 원본 GitHub 파일, 커밋, Git blob SHA 표시
 - 관계 목록 페이지
+- OCP-NES v4.0-DRAFT 54개 조항별 고유 ID·고정 줄 범위·원문 링크
+- 조항별 근거·경쟁 가설·반증 시험 연결 상태 표시
+- 기존 CF4-01~28 시험 명세는 조항 매핑 확인 전까지 NOT_RUN / UNMAPPED로 유지
 - 원본 내용 변경 또는 누락 시 빌드 실패
 
 검색은 현재 유니코드 정규화 후 부분 문자열을 찾는 방식입니다. 한국어 형태소 분석, 의미 검색, 자동 중복 판정은 구현하지 않았습니다.
@@ -38,6 +41,7 @@
 ```bash
 python -m pip install -e ".[docs]"
 python tools/build_knowledge_site.py --output dist/knowledge-site
+python tools/build_article_knowledge.py --output dist/knowledge-site
 python -m http.server 8000 --directory dist/knowledge-site
 ```
 
@@ -55,5 +59,7 @@ python -m http.server 8000 --directory dist/knowledge-site
 - 자동 정본 승격·수정·배포 없음
 - 실제 사용자 검색 성공률과 탐색 시간 측정 전
 - 공개 게시 적합성은 각 원본의 기존 공개 상태와 별개로 PR 검토에서 다시 확인해야 함
+
+조항 ID는 OCP-NES-CF-001-A00부터 A53까지입니다. 조항 본문은 원문에서 읽어 표시하며, JSON은 ID·출처·줄 범위·연구 연결 상태만 관리합니다. 현재 조항별 근거·경쟁 가설·반증 시험은 아직 평가·연결되지 않았습니다. 기존 CF4-01~28은 원문 시험 명세를 확인하고 대응관계를 검증할 때까지 NOT_RUN / UNMAPPED입니다.
 
 이 시범판은 자료실 UX와 출처 추적의 기술적 가능성을 확인하기 위한 것입니다. 헌법의 논리적 일관성이나 실증적 타당성을 검증하는 도구가 아닙니다.
