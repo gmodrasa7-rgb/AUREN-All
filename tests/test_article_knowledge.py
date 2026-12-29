@@ -1,0 +1,166 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.build_article_knowledge import (
+    ArticleIndexError,
+    build_article_pages,
+    git_blob_sha1,
+    load_and_validate,
+    parse_article_sections,
+)
+
+
+class ArticleKnowledgeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        (self.root / "governance").mkdir()
+        (self.root / "knowledge" / "constitution").mkdir(parents=True)
+        (self.root / "dist" / "site").mkdir(parents=True)
+        self.source_path = "governance/ocp.md"
+        self.source = self.root / self.source_path
+        self.lines = ["# OCP-NES", "", "# 제0장 — 목적"]
+        for number in range(54):
+            if number:
+                self.lines.extend(["", f"## 제{number}조. 표본 조항 {number}", "", f"{number}번 조항 내용입니다."])
+            else:
+                self.lines.extend(["", "## 제0조. 표본 조항 0", "", "0번 조항 내용입니다."])
+        self.lines.extend(["", "# 부록 A"])
+        self.source.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
+        self.source_sha = git_blob_sha1(self.source.read_bytes())
+        self.manifest_path = self.root / "knowledge/constitution/manifest.json"
+        self.index_path = self.root / "knowledge/constitution/articles.json"
+        self.output = self.root / "dist/site"
+        self.manifest = {
+            "schema_version": 1,
+            "site_title": "시험",
+            "repository": "gmodrasa7-rgb/AUREN-All",
+            "documents": [{
+                "id": "OCP-NES-CF-001",
+                "slug": "ocp",
+                "title": "OCP",
+                "summary": "시험",
+                "category": "헌법",
+                "status": "draft",
+                "evidence_status": "시험",
+                "aliases": [],
+                "source_path": self.source_path,
+                "source_ref": "a" * 40,
+                "source_commit": "a" * 40,
+                "source_blob_sha": self.source_sha,
+                "relations": [],
+            }],
+        }
+        self.sections = parse_article_sections(self.source.read_text(encoding="utf-8"))
+        self.index = {
+            "schema_version": 1,
+            "knowledge_object_type": "normative_article_reference",
+            "lineage_id": "OCP-NES-CF-001",
+            "source_document_id": "OCP-NES-CF-001",
+            "source_version": "4.0-DRAFT",
+            "source_path": self.source_path,
+            "source_ref": "a" * 40,
+            "source_commit": "a" * 40,
+            "source_blob_sha": self.source_sha,
+            "article_count": 54,
+            "articles": [],
+            "legacy_test_register": {
+                "expected_count": 28,
+                "tests": [],
+            },
+        }
+        for n, section in enumerate(self.sections):
+            self.index["articles"].append({
+                "id": f"OCP-NES-CF-001-A{n:02d}",
+                "article_number": n,
+                "title": section["title"],
+                "chapter": section["chapter"],
+                "source_path": self.source_path,
+                "source_ref": "a" * 40,
+                "source_commit": "a" * 40,
+                "source_blob_sha": self.source_sha,
+                "source_line_start": section["source_line_start"],
+                "source_line_end": section["source_line_end"],
+                "normative_status": "DRAFT",
+                "evidence_status": "NOT_ASSESSED",
+                "verification_status": "NOT_ASSESSED",
+                "evidence_refs": [],
+                "competing_hypotheses": [],
+                "falsification_test_ids": [],
+                "relations": [],
+            })
+        self.index["legacy_test_register"]["tests"] = [
+            {"id": f"CF4-{n:02d}", "execution_status": "NOT_RUN",
+             "article_mapping_status": "UNMAPPED", "article_ids": []}
+            for n in range(1, 29)
+        ]
+        self.write_inputs()
+        (self.output / "index.html").write_text(
+            '<html><body><section><h2>전체 문서</h2></section></body></html>',
+            encoding="utf-8",
+        )
+        (self.output / "search-index.json").write_text("[]", encoding="utf-8")
+        (self.output / "build-info.json").write_text("{}", encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_inputs(self):
+        self.manifest_path.write_text(json.dumps(self.manifest), encoding="utf-8")
+        self.index_path.write_text(json.dumps(self.index, ensure_ascii=False), encoding="utf-8")
+
+    def test_source_has_exactly_54_contiguous_articles(self):
+        self.assertEqual(len(self.sections), 54)
+        self.assertEqual([x["article_number"] for x in self.sections], list(range(54)))
+
+    def test_valid_article_index_is_accepted(self):
+        _, index, parsed = load_and_validate(self.root, self.manifest_path, self.index_path)
+        self.assertEqual(len(index["articles"]), 54)
+        self.assertEqual(len(parsed), 54)
+
+    def test_wrong_source_line_range_fails_closed(self):
+        self.index["articles"][0]["source_line_start"] += 1
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+    def test_test_execution_cannot_be_promoted_implicitly(self):
+        self.index["legacy_test_register"]["tests"][0]["execution_status"] = "PASS"
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+    def test_missing_article_mapping_must_remain_explicit(self):
+        self.index["legacy_test_register"]["tests"][0]["article_mapping_status"] = "MAPPED"
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+    def test_render_creates_54_pages_and_preserves_unmapped_tests(self):
+        result = build_article_pages(self.root, self.manifest_path, self.index_path, self.output)
+        self.assertEqual(result["article_count"], 54)
+        self.assertEqual(result["legacy_test_count"], 28)
+        self.assertTrue((self.output / "articles" / "index.html").is_file())
+        self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A00.html").is_file())
+        self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A53.html").is_file())
+        page = (self.output / "articles" / "OCP-NES-CF-001-A00.html").read_text(encoding="utf-8")
+        self.assertIn("NOT_ASSESSED", page)
+        self.assertIn("#L", page)
+        self.assertIn("CF4-01", (self.output / "articles" / "index.html").read_text(encoding="utf-8"))
+        search = json.loads((self.output / "search-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(search), 54)
+        self.assertIn("articles/OCP-NES-CF-001-A00.html", search[0]["href"])
+        info = json.loads((self.output / "build-info.json").read_text(encoding="utf-8"))
+        self.assertEqual(info["article_count"], 54)
+        self.assertIn("articles/index.html", (self.output / "index.html").read_text(encoding="utf-8"))
+
+    def test_source_blob_mismatch_fails_closed(self):
+        self.source.write_text(self.source.read_text(encoding="utf-8") + "\nchanged\n", encoding="utf-8")
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
