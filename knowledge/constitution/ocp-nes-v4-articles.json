@@ -481,6 +481,12 @@
         "SRC-GAO-2025",
         "SRC-KATSAMAKAS-2024",
         "SRC-EU-AIACT-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-03",
+        "CFP-05"
       ]
     },
     {
@@ -609,6 +615,11 @@
       "evidence_candidate_ids": [
         "SRC-PEUKERT-2025",
         "SRC-KYI-2025"
+      ],
+      "supplemental_test_ids": [
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
       ]
     },
     {
@@ -982,6 +993,12 @@
         "SRC-UNESCO-EXPERT-2025",
         "SRC-GAO-2025",
         "SRC-KATSAMAKAS-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
       ]
     },
     {
@@ -1633,6 +1650,13 @@
         "SRC-LONG-2024",
         "SRC-EU-AIACT-2024",
         "SRC-KYI-2025"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
       ]
     },
     {
@@ -1727,6 +1751,12 @@
       ],
       "evidence_candidate_ids": [
         "SRC-EU-AIACT-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-04",
+        "CFP-05"
       ]
     }
   ],
@@ -3094,5 +3124,29 @@
     "supplemental_paths": [
       "knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_EVIDENCE_20261229.md"
     ]
+  },
+  "creative_foundation_test_proposal": {
+    "proposal_path": "knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_TESTS_PROPOSAL_20261229.md",
+    "status": "PROPOSED_REVIEW_REQUIRED",
+    "independent_review": "NOT_RUN",
+    "execution_status": "NOT_RUN",
+    "test_count": 5,
+    "test_ids": [
+      "CFP-01",
+      "CFP-02",
+      "CFP-03",
+      "CFP-04",
+      "CFP-05"
+    ],
+    "linked_article_ids": [
+      "OCP-NES-CF-001-A13",
+      "OCP-NES-CF-001-A17",
+      "OCP-NES-CF-001-A30",
+      "OCP-NES-CF-001-A50",
+      "OCP-NES-CF-001-A53"
+    ],
+    "mapping_basis": "MODEL_PROPOSED_OPERATIONALIZATION",
+    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+    "note": "Supplemental operational tests; not part of the immutable v4 source CF4-01..28 register. No existing source text or test status is changed."
   }
 }
