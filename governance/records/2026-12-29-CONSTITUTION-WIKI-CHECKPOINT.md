@@ -1,0 +1,53 @@
+# 2026-12-29 Constitution Wiki Checkpoint
+
+## Durable checkpoint
+
+- Repository: `gmodrasa7-rgb/AUREN-All`
+- Pull request: [#22](https://github.com/gmodrasa7-rgb/AUREN-All/pull/22)
+- Branch: `docs/constitution-library-registry-20261229`
+- Verified implementation commit: `16c876d383ab080cc220fa9350c8e2eb67905d6a`
+- PR state at checkpoint: OPEN / DRAFT / NOT MERGED
+- This checkpoint is a preservation record, not an approval or merge authorization.
+
+## Verified implementation snapshot
+
+- 54 v4.0-DRAFT article knowledge objects.
+- 28 CF4 source-backed falsification scenarios and failure signals.
+- 20 CF3 historical test specifications from v3.0-DRAFT.
+- 20 CF2 historical test specifications from v2.0-DRAFT.
+- 44/54 v4 articles have proposed CF4 links; 10 have no direct CF4 link.
+- Search index: 54 articles + 28 CF4 + 40 historical tests = 122 entries.
+- v2/v3 historical tests remain NOT_RUN and UNMAPPED_TO_V4.
+- All v4 CF4 tests remain NOT_RUN.
+- Proposed CF4 mappings remain PROPOSED_REVIEW_REQUIRED.
+- No empirical or normative validity claim is made.
+
+## CI receipts for implementation commit
+
+- Core tests: [run 52528665528](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52528665528), 22 tests passed.
+- Wiki preview build: [run 52528665415](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52528665415), completed successfully.
+- Preview artifact: `auren-constitution-wiki-preview`
+- Artifact size: 189,915 bytes.
+- Artifact SHA-256: `2de0d573bf84fc38984fb0ad3bd1acf395153c7f87436d3cfa03271220feaeff`
+- Artifact expiry: 2027-01-12T13:16:17Z.
+
+## Source lineage
+
+- v2.0-DRAFT: PR #12, 34 articles, CF2-01..20, draft PR not merged.
+- v3.0-DRAFT: PR #17, 43 articles, CF3-01..20, draft PR not merged.
+- v4.0-DRAFT: PR #18 source; PR #20 main publication, 54 articles, CF4-01..28. Main publication does not change the document's DRAFT normative status.
+- Original source commits, blob hashes, paths and test source-line references are retained in `knowledge/constitution/ocp-nes-v4-articles.json`.
+
+## Remaining work
+
+1. Independently review CF4 proposed article mappings, especially the 10 articles without direct links.
+2. Map CF2/CF3 tests to v4 only after semantic lineage review; do not auto-map by numbering.
+3. Attach primary sources, competing hypotheses, counterexamples and verification conditions to each relevant article.
+4. Execute CF2/CF3/CF4 tests and preserve NOT_RUN/INDETERMINATE/FAIL/PASS distinctions.
+5. Review article-level semantic changes across v2/v3/v4, including split/merge/deletion lineage.
+6. Conduct cross-repository consistency review with Project Intersection and private OCP sources without publishing private material.
+7. Measure retrieval time, retrieval success and canonical-version confusion with human users.
+
+## Preservation boundary
+
+Original constitution Markdown files were not edited by the knowledge-index build. The generated site is a derived, rebuildable view. No Pages deployment or PR merge is authorized by this checkpoint.
