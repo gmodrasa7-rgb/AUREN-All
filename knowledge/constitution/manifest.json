@@ -12,14 +12,24 @@
       "category": "운영 헌법",
       "status": "baseline",
       "evidence_status": "운영 기준 문서. 모든 원칙이 소프트웨어로 강제된다는 증거는 아닙니다.",
-      "aliases": ["AG 헌법", "AUREN 운영 헌법", "운영 정본"],
+      "aliases": [
+        "AG 헌법",
+        "AUREN 운영 헌법",
+        "운영 정본"
+      ],
       "source_path": "governance/AG_CONSTITUTION_v1.md",
       "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_blob_sha": "f7916432a6c3d782000005d5aa72bffa86dc3eec",
       "relations": [
-        {"type": "SEPARATE_LINEAGE", "target": "OCP-NES-CF-001"},
-        {"type": "GOVERNED_BY", "target": "AUREN-PUBLICATION-001"}
+        {
+          "type": "SEPARATE_LINEAGE",
+          "target": "OCP-NES-CF-001"
+        },
+        {
+          "type": "GOVERNED_BY",
+          "target": "AUREN-PUBLICATION-001"
+        }
       ]
     },
     {
@@ -30,14 +40,24 @@
       "category": "공존 헌법",
       "status": "draft",
       "evidence_status": "연구·검토용 초안. 문서에 명시된 미실행 시험과 미해결 쟁점을 유지합니다.",
-      "aliases": ["OCP-NES", "고지능체 공존 헌법", "OCP-NES v4"],
+      "aliases": [
+        "OCP-NES",
+        "고지능체 공존 헌법",
+        "OCP-NES v4"
+      ],
       "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
       "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
       "relations": [
-        {"type": "SEPARATE_LINEAGE", "target": "AG-OPS-001"},
-        {"type": "GOVERNED_BY", "target": "AUREN-PUBLICATION-001"}
+        {
+          "type": "SEPARATE_LINEAGE",
+          "target": "AG-OPS-001"
+        },
+        {
+          "type": "GOVERNED_BY",
+          "target": "AUREN-PUBLICATION-001"
+        }
       ]
     },
     {
@@ -48,12 +68,17 @@
       "category": "공개 정책",
       "status": "policy",
       "evidence_status": "공개 운영 정책. 실제 게시 전 파일·내용·메타데이터 검사는 별도로 필요합니다.",
-      "aliases": ["공개 경계", "비공개 자료 보호", "Publication Boundary"],
+      "aliases": [
+        "공개 경계",
+        "비공개 자료 보호",
+        "Publication Boundary"
+      ],
       "source_path": "governance/PUBLICATION_BOUNDARY_v1.md",
       "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
       "source_blob_sha": "8db5cdf280f4bc5874ff9a5067f63d945b1022dd",
       "relations": []
     }
-  ]
+  ],
+  "article_index": "knowledge/constitution/ocp-nes-v4-articles.json"
 }
