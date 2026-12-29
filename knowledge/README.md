@@ -73,3 +73,8 @@ CF2-01~20 및 CF3-01~20의 v4 조항 연결 제안은 `HISTORICAL_TEST_CROSSWALK
 ## 조항 계보 분석
 
 v2→v3→v4 조항 제목·본문의 고정 원문을 비교한 탐색 보고서는 `constitution/OCP_NES_ARTICLE_LINEAGE_V2_V3_V4_ANALYSIS_PROPOSAL.md`에 있습니다. 문자 bigram 유사도는 후보 검색에만 사용했으며 의미적 승계·분할·병합·삭제를 확정하지 않습니다. predecessor/successor 관계는 독립 검토 전까지 승인하지 않습니다.
+
+
+## 초기 근거 후보 등록
+
+권리·자율성·불확실성·검증 관련 5개 1차/학술 출처를 초기 후보로 등록했습니다: `constitution/OCP_NES_EVIDENCE_CANDIDATES_FOUNDATIONS_20261229.md`. UNESCO·OECD 인간중심 규범은 AI 자체의 권리 근거로 자동 전이하지 않으며, AI 복지 연구와 회의적 반대 논증을 함께 기록합니다. 후보 ID는 조항 페이지와 JSON에 연결되지만 evidence_refs 및 evidence_status는 승인 전 상태로 유지합니다.
