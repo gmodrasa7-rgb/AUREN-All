@@ -2044,7 +2044,8 @@
       "source_pr_merged": false,
       "test_count": 20,
       "test_execution_status": "NOT_RUN",
-      "test_article_mapping_status": "UNMAPPED_TO_V4"
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "merged": false
     },
     {
       "version": "3.0-DRAFT",
@@ -2060,7 +2061,8 @@
       "source_pr_merged": false,
       "test_count": 20,
       "test_execution_status": "NOT_RUN",
-      "test_article_mapping_status": "UNMAPPED_TO_V4"
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "merged": false
     },
     {
       "version": "4.0-DRAFT",
