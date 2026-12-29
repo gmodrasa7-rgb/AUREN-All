@@ -27,7 +27,12 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 self.lines.extend(["", f"## 제{number}조. 표본 조항 {number}", "", f"{number}번 조항 내용입니다."])
             else:
                 self.lines.extend(["", "## 제0조. 표본 조항 0", "", "0번 조항 내용입니다."])
-        self.lines.extend(["", "# 부록 A"])
+        self.lines.extend(["", "# 부록 B — 핵심 반증 시험 등록부", "", "| ID | 반증 시나리오 | 실패 신호 |", "|---|---|---|"])
+        self.test_source_lines = {}
+        for n in range(1, 29):
+            test_id = f"CF4-{n:02d}"
+            self.test_source_lines[test_id] = len(self.lines) + 1
+            self.lines.append(f"| {test_id} | 시험 시나리오 {n} | 실패 신호 {n} |")
         self.source.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
         self.source_sha = git_blob_sha1(self.source.read_bytes())
         self.manifest_path = self.root / "knowledge/constitution/manifest.json"
@@ -67,8 +72,16 @@ class ArticleKnowledgeTests(unittest.TestCase):
             "source_blob_sha": self.source_sha,
             "article_count": 54,
             "articles": [],
-            "legacy_test_register": {
-                "expected_count": 28,
+            "falsification_test_register": {
+                "test_count": 28,
+                "execution_status": "NOT_RUN",
+                "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+                "source_path": self.source_path,
+                "source_ref": "a" * 40,
+                "source_commit": "a" * 40,
+                "source_blob_sha": self.source_sha,
+                "source_line_start": self.test_source_lines["CF4-01"],
+                "source_line_end": self.test_source_lines["CF4-28"],
                 "tests": [],
             },
         }
@@ -90,13 +103,29 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "evidence_refs": [],
                 "competing_hypotheses": [],
                 "falsification_test_ids": [],
+                "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
                 "relations": [],
             })
-        self.index["legacy_test_register"]["tests"] = [
-            {"id": f"CF4-{n:02d}", "execution_status": "NOT_RUN",
-             "article_mapping_status": "UNMAPPED", "article_ids": []}
-            for n in range(1, 29)
-        ]
+        for n in range(1, 29):
+            test_id = f"CF4-{n:02d}"
+            self.index["falsification_test_register"]["tests"].append({
+                "id": test_id,
+                "scenario": f"시험 시나리오 {n}",
+                "failure_signal": f"실패 신호 {n}",
+                "source_line_start": self.test_source_lines[test_id],
+                "source_line_end": self.test_source_lines[test_id],
+                "source_path": self.source_path,
+                "source_ref": "a" * 40,
+                "source_commit": "a" * 40,
+                "source_blob_sha": self.source_sha,
+                "execution_status": "NOT_RUN",
+                "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+                "article_ids": ["OCP-NES-CF-001-A00"],
+                "mapping_rationale": "시험 픽스처용 제안 연결",
+                "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+                "review_note": "독립 검토 전",
+            })
+            self.index["articles"][0]["falsification_test_ids"].append(test_id)
         self.write_inputs()
         (self.output / "index.html").write_text(
             '<html><body><section><h2>전체 문서</h2></section></body></html>',
@@ -128,28 +157,33 @@ class ArticleKnowledgeTests(unittest.TestCase):
             load_and_validate(self.root, self.manifest_path, self.index_path)
 
     def test_test_execution_cannot_be_promoted_implicitly(self):
-        self.index["legacy_test_register"]["tests"][0]["execution_status"] = "PASS"
+        self.index["falsification_test_register"]["tests"][0]["execution_status"] = "PASS"
         self.write_inputs()
         with self.assertRaises(ArticleIndexError):
             load_and_validate(self.root, self.manifest_path, self.index_path)
 
     def test_missing_article_mapping_must_remain_explicit(self):
-        self.index["legacy_test_register"]["tests"][0]["article_mapping_status"] = "MAPPED"
+        self.index["falsification_test_register"]["tests"][0]["article_ids"] = []
         self.write_inputs()
         with self.assertRaises(ArticleIndexError):
             load_and_validate(self.root, self.manifest_path, self.index_path)
 
-    def test_render_creates_54_pages_and_preserves_unmapped_tests(self):
+    def test_render_creates_54_pages_and_proposed_test_crosswalk(self):
         result = build_article_pages(self.root, self.manifest_path, self.index_path, self.output)
         self.assertEqual(result["article_count"], 54)
-        self.assertEqual(result["legacy_test_count"], 28)
+        self.assertEqual(result["falsification_test_count"], 28)
+        self.assertEqual(result["falsification_test_mapping_status"], "PROPOSED_REVIEW_REQUIRED")
         self.assertTrue((self.output / "articles" / "index.html").is_file())
         self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A00.html").is_file())
         self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A53.html").is_file())
         page = (self.output / "articles" / "OCP-NES-CF-001-A00.html").read_text(encoding="utf-8")
         self.assertIn("NOT_ASSESSED", page)
         self.assertIn("#L", page)
-        self.assertIn("CF4-01", (self.output / "articles" / "index.html").read_text(encoding="utf-8"))
+        test_index = (self.output / "articles" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("CF4-01", test_index)
+        self.assertIn("PROPOSED_REVIEW_REQUIRED", test_index)
+        self.assertIn("시험 시나리오 1", test_index)
+        self.assertIn("OCP-NES-CF-001-A00", test_index)
         search = json.loads((self.output / "search-index.json").read_text(encoding="utf-8"))
         self.assertEqual(len(search), 54)
         self.assertIn("articles/OCP-NES-CF-001-A00.html", search[0]["href"])
@@ -173,11 +207,21 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.index["source_blob_sha"] = new_sha
         for article in self.index["articles"]:
             article["source_blob_sha"] = new_sha
+        self.index["falsification_test_register"]["source_blob_sha"] = new_sha
+        for test in self.index["falsification_test_register"]["tests"]:
+            test["source_blob_sha"] = new_sha
         self.index["articles"][0]["article_number"] = 54
         self.write_inputs()
         _, loaded, parsed = load_and_validate(self.root, self.manifest_path, self.index_path)
         self.assertEqual(loaded["articles"][0]["id"], "OCP-NES-CF-001-A00")
         self.assertEqual(parsed[0]["article_number"], 54)
+
+
+    def test_article_test_links_are_bidirectional(self):
+        self.index["articles"][0]["falsification_test_ids"].remove("CF4-01")
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
 
 
 if __name__ == "__main__":
