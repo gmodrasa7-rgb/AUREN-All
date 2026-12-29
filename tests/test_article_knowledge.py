@@ -72,6 +72,12 @@ class ArticleKnowledgeTests(unittest.TestCase):
             "source_blob_sha": self.source_sha,
             "article_count": 54,
             "articles": [],
+            "version_lineage": [
+                {"version": "2.0-DRAFT", "article_count": 34, "test_count": 20, "merged": False, "source_pr": 12, "source_pr_url": "https://example.invalid/pr/12"},
+                {"version": "3.0-DRAFT", "article_count": 43, "test_count": 20, "merged": False, "source_pr": 17, "source_pr_url": "https://example.invalid/pr/17"},
+                {"version": "4.0-DRAFT", "article_count": 54, "test_count": 28, "merged": True, "main_publication_pr": 20, "main_publication_pr_url": "https://example.invalid/pr/20", "source_blob_sha": self.source_sha},
+            ],
+            "historical_test_registers": [],
             "falsification_test_register": {
                 "test_count": 28,
                 "execution_status": "NOT_RUN",
@@ -126,6 +132,26 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "review_note": "독립 검토 전",
             })
             self.index["articles"][0]["falsification_test_ids"].append(test_id)
+        for version, prefix in (("2.0-DRAFT", "CF2"), ("3.0-DRAFT", "CF3")):
+            historical = {
+                "version": version,
+                "test_count": 20,
+                "test_execution_status": "NOT_RUN",
+                "test_article_mapping_status": "UNMAPPED_TO_V4",
+                "tests": [],
+            }
+            for n in range(1, 21):
+                historical["tests"].append({
+                    "id": f"{prefix}-{n:02d}",
+                    "scenario": f"{version} 역사 시험 {n}",
+                    "failure_signal": f"{version} 실패 신호 {n}",
+                    "source_line_start": 100 + n,
+                    "source_line_end": 100 + n,
+                    "execution_status": "NOT_RUN",
+                    "mapping_status": "UNMAPPED_TO_V4",
+                    "article_ids": [],
+                })
+            self.index["historical_test_registers"].append(historical)
         self.write_inputs()
         (self.output / "index.html").write_text(
             '<html><body><section><h2>전체 문서</h2></section></body></html>',
@@ -173,6 +199,8 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.assertEqual(result["article_count"], 54)
         self.assertEqual(result["falsification_test_count"], 28)
         self.assertEqual(result["falsification_test_mapping_status"], "PROPOSED_REVIEW_REQUIRED")
+        self.assertEqual(result["historical_test_count"], 40)
+        self.assertEqual(result["version_lineage_count"], 3)
         self.assertTrue((self.output / "articles" / "index.html").is_file())
         self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A00.html").is_file())
         self.assertTrue((self.output / "articles" / "OCP-NES-CF-001-A53.html").is_file())
@@ -184,8 +212,11 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.assertIn("PROPOSED_REVIEW_REQUIRED", test_index)
         self.assertIn("시험 시나리오 1", test_index)
         self.assertIn("OCP-NES-CF-001-A00", test_index)
+        self.assertIn("CF2-01", test_index)
+        self.assertIn("CF3-20", test_index)
+        self.assertIn("v2/v3", test_index)
         search = json.loads((self.output / "search-index.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(search), 54)
+        self.assertEqual(len(search), 122)
         self.assertIn("articles/OCP-NES-CF-001-A00.html", search[0]["href"])
         info = json.loads((self.output / "build-info.json").read_text(encoding="utf-8"))
         self.assertEqual(info["article_count"], 54)
