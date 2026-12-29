@@ -116,12 +116,25 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
     if not isinstance(articles, list) or len(articles) != 54 or len(parsed) != 54:
         raise ArticleIndexError("exactly 54 source articles and 54 index entries are required")
 
-    for expected_number, (entry, section) in enumerate(zip(articles, parsed)):
-        expected_id = f"OCP-NES-CF-001-A{expected_number:02d}"
-        if section["article_number"] != expected_number:
-            raise ArticleIndexError("source article numbers must be contiguous from 0 to 53")
-        if entry.get("id") != expected_id or entry.get("article_number") != expected_number:
-            raise ArticleIndexError(f"unstable or out-of-order article ID at index {expected_number}")
+    seen_ids: set[str] = set()
+    seen_numbers: set[int] = set()
+    for position, (entry, section) in enumerate(zip(articles, parsed)):
+        article_id = entry.get("id")
+        article_number = entry.get("article_number")
+        if not isinstance(article_id, str) or not ARTICLE_ID.fullmatch(article_id):
+            raise ArticleIndexError(f"invalid stable article ID at position {position}")
+        if article_id in seen_ids:
+            raise ArticleIndexError(f"duplicate stable article ID: {article_id}")
+        seen_ids.add(article_id)
+        if not isinstance(article_number, int) or article_number < 0:
+            raise ArticleIndexError(f"{article_id} has an invalid current article number")
+        if article_number in seen_numbers:
+            raise ArticleIndexError(f"duplicate current article number: {article_number}")
+        seen_numbers.add(article_number)
+        if article_number != section["article_number"]:
+            raise ArticleIndexError(f"{article_id} current article number does not match source")
+        if not isinstance(entry.get("predecessor_ids", []), list) or not isinstance(entry.get("successor_ids", []), list):
+            raise ArticleIndexError(f"{article_id} requires predecessor_ids and successor_ids lists")
         for key in ("title", "chapter", "source_line_start", "source_line_end"):
             if entry.get(key) != section[key]:
                 raise ArticleIndexError(f"{expected_id} source {key} mismatch")
