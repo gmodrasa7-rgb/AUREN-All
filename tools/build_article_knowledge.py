@@ -15,7 +15,7 @@ import markdown
 
 
 REPO_URL = "https://github.com/gmodrasa7-rgb/AUREN-All"
-ARTICLE_ID = re.compile(r"^OCP-NES-CF-001-A(\d{2})$")
+ARTICLE_ID = re.compile(r"^OCP-NES-CF-001-A\d{2,}$")
 TEST_ID = re.compile(r"^CF4-(\d{2})$")
 ALLOWED_TAGS = {
     "a", "blockquote", "br", "code", "del", "div", "em", "h1", "h2",
@@ -137,19 +137,19 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
             raise ArticleIndexError(f"{article_id} requires predecessor_ids and successor_ids lists")
         for key in ("title", "chapter", "source_line_start", "source_line_end"):
             if entry.get(key) != section[key]:
-                raise ArticleIndexError(f"{expected_id} source {key} mismatch")
+                raise ArticleIndexError(f"{article_id} source {key} mismatch")
         for key in ("source_path", "source_ref", "source_commit", "source_blob_sha"):
             if entry.get(key) != source_doc[key]:
-                raise ArticleIndexError(f"{expected_id} provenance mismatch: {key}")
+                raise ArticleIndexError(f"{article_id} provenance mismatch: {key}")
         if entry.get("normative_status") != "DRAFT":
-            raise ArticleIndexError(f"{expected_id} must remain DRAFT")
+            raise ArticleIndexError(f"{article_id} must remain DRAFT")
         if entry.get("evidence_status") != "NOT_ASSESSED":
-            raise ArticleIndexError(f"{expected_id} evidence status must remain NOT_ASSESSED")
+            raise ArticleIndexError(f"{article_id} evidence status must remain NOT_ASSESSED")
         if entry.get("verification_status") != "NOT_ASSESSED":
-            raise ArticleIndexError(f"{expected_id} verification status must remain NOT_ASSESSED")
+            raise ArticleIndexError(f"{article_id} verification status must remain NOT_ASSESSED")
         for key in ("evidence_refs", "competing_hypotheses", "falsification_test_ids", "relations"):
             if not isinstance(entry.get(key), list):
-                raise ArticleIndexError(f"{expected_id} requires list field {key}")
+                raise ArticleIndexError(f"{article_id} requires list field {key}")
 
     test_register = index.get("legacy_test_register", {})
     tests = test_register.get("tests", [])
@@ -160,9 +160,9 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
         if test.get("id") != expected_id:
             raise ArticleIndexError("legacy CF4 test IDs must be sequential CF4-01..CF4-28")
         if test.get("execution_status") != "NOT_RUN":
-            raise ArticleIndexError(f"{expected_id} must not be promoted from NOT_RUN")
+            raise ArticleIndexError(f"{article_id} must not be promoted from NOT_RUN")
         if test.get("article_mapping_status") != "UNMAPPED" or test.get("article_ids") != []:
-            raise ArticleIndexError(f"{expected_id} mapping must remain explicitly UNMAPPED")
+            raise ArticleIndexError(f"{article_id} mapping must remain explicitly UNMAPPED")
     return manifest, index, parsed
 
 
