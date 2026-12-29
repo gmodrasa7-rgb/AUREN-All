@@ -429,13 +429,18 @@ def build_article_pages(root: Path, manifest_path: Path, index_path: Path, outpu
                 f'{quote(history["source_path"], safe="/")}'
                 f'#L{test["source_line_start"]}-L{test["source_line_end"]}'
             )
+            historical_article_links = " · ".join(
+                '<a href="../articles/' + html.escape(article_id) + '.html">' +
+                html.escape(article_id) + '</a>'
+                for article_id in test["article_ids"]
+            )
             historical_rows.append(
                 f'<li id="{html.escape(test["id"])}"><strong><code>{html.escape(test["id"])}</code> '
                 f'{html.escape(test["scenario"])}</strong>'
                 f'<p>실패 신호: {html.escape(test["failure_signal"])}</p>'
                 f'<p>버전: {html.escape(history["version"])} · NOT_RUN · PROPOSED_REVIEW_REQUIRED · '
                 f'<a href="{html.escape(historical_source_url, quote=True)}">원문 시험 행</a></p>'
-                f'<p>제안된 v4 조항: {" · ".join(f"<a href=\'../articles/{html.escape(article_id)}.html\'>{html.escape(article_id)}</a>" for article_id in test["article_ids"])}</p></li>'
+                f'<p>제안된 v4 조항: {historical_article_links}</p></li>'
             )
             historical_search_docs.append({
                 "id": test["id"], "slug": test["id"],
