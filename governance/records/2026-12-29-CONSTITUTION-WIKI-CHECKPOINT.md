@@ -70,3 +70,15 @@ Original constitution Markdown files were not edited by the knowledge-index buil
 - Wiki builder now renders historical links on article pages and on the historical test register.
 - Test fixture expanded to cover reverse-link integrity and prevention of status promotion.
 - Latest code commit at checkpoint update: `77b09c655a54c9af16258d968ce6271756d764c3` (rendering fix). CI result not yet retrieved.
+
+
+## Article lineage analysis update (2026-12-29)
+
+- Added `knowledge/constitution/OCP_NES_ARTICLE_LINEAGE_V2_V3_V4_ANALYSIS_PROPOSAL.md`.
+- Compared all 34 v2, 43 v3, and 54 v4 article bodies at immutable source commits.
+- Retrieval method: NFKC-normalized character-bigram Jaccard similarity over title+body. This is candidate retrieval only, not semantic validation.
+- v2→v3: 7/34 top matches >=0.400; 19/34 >=0.200; 15/34 <0.200.
+- v3→v4: 23/43 top matches >=0.800; 31/43 >=0.500; 8/43 <0.300.
+- Reverse comparison: 17/54 v4 articles have top v3 similarity <0.200; candidates are not confirmed new articles.
+- No predecessor/successor relationships were promoted. Split/merge/deletion/continuity remain NOT_REVIEWED.
+- JSON index records method and counts with status PROPOSED_REVIEW_REQUIRED.
