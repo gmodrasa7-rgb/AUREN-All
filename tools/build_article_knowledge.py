@@ -83,6 +83,9 @@ def load_and_validate(root: Path, manifest_path: Path, index_path: Path) -> tupl
     except (OSError, json.JSONDecodeError) as exc:
         raise ArticleIndexError(f"cannot load manifest/article index: {exc}") from exc
 
+    if manifest.get("article_index") != str(index_path.relative_to(root)):
+        raise ArticleIndexError("manifest article_index path does not match the loaded index")
+
     source_doc = next(
         (d for d in manifest.get("documents", []) if d.get("id") == "OCP-NES-CF-001"),
         None,
