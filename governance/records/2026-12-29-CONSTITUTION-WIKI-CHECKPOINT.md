@@ -105,3 +105,15 @@ Original constitution Markdown files were not edited by the knowledge-index buil
 - UNESCO 2026 revenue-loss figures are labeled projections, not observed realized losses.
 - EU AI Act training-content summary/copyright-policy duties are described as EU GPAI-provider obligations, not universal per-work consent or remuneration rights.
 - All candidates remain NOT_ASSESSED; no evidence_refs or VERIFIED status was promoted.
+
+
+## 창작 기반 측정 시험 설계 추가 (2026-12-29)
+
+- 추가 파일: `knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_TESTS_PROPOSAL_20261229.md`.
+- CFP-01 창작자 유지·공급, CFP-02 다양성·희귀성·신규성, CFP-03 동의·출처·보상, CFP-04 연구 접근성과 시장 집중, CFP-05 미래 창작 역량의 5개 시험 설계를 추가.
+- 분석 단위·노출 유형(E0~E4)·주요 결과변수·교란변수·식별 전략·강건성 검사·반증 조건·실패 신호를 명시.
+- E1 데이터셋 포함/접근 가능과 E3 실제 모델 학습 사용을 구분. Unsplash 연구를 개별 작품의 실제 모델 학습이 입증된 사례로 과장하지 않도록 경계 명시.
+- v4 원문 및 CF4-01~28 원본 등록부는 변경하지 않음. 보충 CFP 시험은 별도 제안이며 기존 CF4 테스트 카운트에 합산하지 않음.
+- JSON에 `creative_foundation_test_proposal` 메타데이터 및 A13/A17/A30/A50/A53의 `supplemental_test_ids` 추가.
+- CFP 독립 검토·실행 상태는 NOT_RUN, 매핑 상태는 PROPOSED_REVIEW_REQUIRED 유지.
+- 이 변경은 연구 설계·추적성 제안이며, 창작 기반 보존 원칙의 실증 입증이나 헌법적 승인으로 간주하지 않음.
