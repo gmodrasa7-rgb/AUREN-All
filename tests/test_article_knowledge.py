@@ -135,6 +135,10 @@ class ArticleKnowledgeTests(unittest.TestCase):
         for version, prefix in (("2.0-DRAFT", "CF2"), ("3.0-DRAFT", "CF3")):
             historical = {
                 "version": version,
+                "source_commit": "a" * 40,
+                "source_path": self.source_path,
+                "source_ref": "a" * 40,
+                "source_blob_sha": self.source_sha,
                 "test_count": 20,
                 "test_execution_status": "NOT_RUN",
                 "test_article_mapping_status": "UNMAPPED_TO_V4",
