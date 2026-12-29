@@ -78,6 +78,11 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 {"version": "4.0-DRAFT", "article_count": 54, "test_count": 28, "merged": True, "main_publication_pr": 20, "main_publication_pr_url": "https://example.invalid/pr/20", "source_blob_sha": self.source_sha},
             ],
             "historical_test_registers": [],
+            "historical_crosswalk": {
+                "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+                "test_execution_status": "NOT_RUN",
+                "review_status": "NOT_INDEPENDENTLY_REVIEWED",
+            },
             "falsification_test_register": {
                 "test_count": 28,
                 "execution_status": "NOT_RUN",
@@ -109,6 +114,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "evidence_refs": [],
                 "competing_hypotheses": [],
                 "falsification_test_ids": [],
+                "historical_test_ids": [],
                 "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
                 "relations": [],
             })
@@ -141,7 +147,7 @@ class ArticleKnowledgeTests(unittest.TestCase):
                 "source_blob_sha": self.source_sha,
                 "test_count": 20,
                 "test_execution_status": "NOT_RUN",
-                "test_article_mapping_status": "UNMAPPED_TO_V4",
+                "test_article_mapping_status": "PROPOSED_REVIEW_REQUIRED",
                 "tests": [],
             }
             for n in range(1, 21):
@@ -152,10 +158,11 @@ class ArticleKnowledgeTests(unittest.TestCase):
                     "source_line_start": 100 + n,
                     "source_line_end": 100 + n,
                     "execution_status": "NOT_RUN",
-                    "mapping_status": "UNMAPPED_TO_V4",
-                    "article_ids": [],
+                    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+                    "article_ids": ["OCP-NES-CF-001-A00"],
                 })
             self.index["historical_test_registers"].append(historical)
+        self.index["articles"][0]["historical_test_ids"] = [f"CF{v}-{n:02d}" for v in (2, 3) for n in range(1, 21)]
         self.write_inputs()
         (self.output / "index.html").write_text(
             '<html><body><section><h2>전체 문서</h2></section></body></html>',
@@ -220,6 +227,9 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.assertIn("CF2-01", test_index)
         self.assertIn("CF3-20", test_index)
         self.assertIn("v2/v3", test_index)
+        self.assertIn("PROPOSED_REVIEW_REQUIRED", test_index)
+        self.assertIn("../articles/OCP-NES-CF-001-A00.html", test_index)
+        self.assertIn("CF2-01", page)
         search = json.loads((self.output / "search-index.json").read_text(encoding="utf-8"))
         self.assertEqual(len(search), 122)
         self.assertIn("articles/OCP-NES-CF-001-A00.html", search[0]["href"])
@@ -253,6 +263,18 @@ class ArticleKnowledgeTests(unittest.TestCase):
         self.assertEqual(loaded["articles"][0]["id"], "OCP-NES-CF-001-A00")
         self.assertEqual(parsed[0]["article_number"], 54)
 
+
+    def test_historical_article_test_links_are_bidirectional(self):
+        self.index["articles"][0]["historical_test_ids"].remove("CF2-01")
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
+
+    def test_historical_mapping_cannot_be_promoted_or_erased(self):
+        self.index["historical_test_registers"][0]["tests"][0]["mapping_status"] = "APPROVED"
+        self.write_inputs()
+        with self.assertRaises(ArticleIndexError):
+            load_and_validate(self.root, self.manifest_path, self.index_path)
 
     def test_article_test_links_are_bidirectional(self):
         self.index["articles"][0]["falsification_test_ids"].remove("CF4-01")
