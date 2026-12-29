@@ -68,3 +68,8 @@ python -m http.server 8000 --directory dist/knowledge-site
 ## 과거 시험 계보 제안
 
 CF2-01~20 및 CF3-01~20의 v4 조항 연결 제안은 `HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md`에 별도 보존합니다. 해당 연결은 `PROPOSED_REVIEW_REQUIRED`이며 승인된 매핑이 아닙니다. 시험 실행 상태도 `NOT_RUN`으로 유지합니다. 교차표는 기계 판독 JSON 및 조항별 위키 역링크에 통합되어 있습니다. 빌드 검증은 별도 CI 결과로 확인해야 합니다.
+
+
+## 조항 계보 분석
+
+v2→v3→v4 조항 제목·본문의 고정 원문을 비교한 탐색 보고서는 `constitution/OCP_NES_ARTICLE_LINEAGE_V2_V3_V4_ANALYSIS_PROPOSAL.md`에 있습니다. 문자 bigram 유사도는 후보 검색에만 사용했으며 의미적 승계·분할·병합·삭제를 확정하지 않습니다. predecessor/successor 관계는 독립 검토 전까지 승인하지 않습니다.
