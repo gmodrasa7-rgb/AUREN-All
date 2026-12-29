@@ -16,7 +16,9 @@ on:
     paths:
       - "knowledge/**"
       - "tools/build_knowledge_site.py"
+      - "tools/build_article_knowledge.py"
       - "tests/test_knowledge_site.py"
+      - "tests/test_article_knowledge.py"
       - "pyproject.toml"
       - ".github/workflows/knowledge-wiki.yml"
 
