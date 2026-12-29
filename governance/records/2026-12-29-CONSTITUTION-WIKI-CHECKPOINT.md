@@ -82,3 +82,14 @@ Original constitution Markdown files were not edited by the knowledge-index buil
 - Reverse comparison: 17/54 v4 articles have top v3 similarity <0.200; candidates are not confirmed new articles.
 - No predecessor/successor relationships were promoted. Split/merge/deletion/continuity remain NOT_REVIEWED.
 - JSON index records method and counts with status PROPOSED_REVIEW_REQUIRED.
+
+
+## Foundational evidence candidate update (2026-12-29)
+
+- Added `knowledge/constitution/OCP_NES_EVIDENCE_CANDIDATES_FOUNDATIONS_20261229.md`.
+- Registered five sources: UNESCO AI Ethics Recommendation (2021), OECD AI Principles (2024 update), NIST AI RMF 1.0 (2023), Long et al. Taking AI Welfare Seriously (2024), and Peter Millican (2024) counterargument abstract.
+- Added candidate IDs to nine article objects: A03, A04, A07, A08, A09, A11, A13, A14, A50.
+- Candidates remain EVIDENCE_CANDIDATES_NOT_ASSESSED. No evidence_refs or VERIFIED status was promoted.
+- Explicitly recorded the human-centered scope limitation and competing hypotheses concerning AI moral status, agency, consent, privacy, and creator diversity.
+- Builder validates candidate source IDs and prevents candidate-only links from promoting evidence_status.
+- Added tests for evidence-status promotion and source-register integrity.
