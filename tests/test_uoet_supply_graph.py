@@ -1,10 +1,18 @@
+import importlib.util
 import unittest
+from pathlib import Path
 
-from research.OCP_NES.models.uoet_supply_graph import (
-    all_targets_reachable,
-    reachable,
-    single_node_cut_candidates,
+_MODULE_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "research" / "OCP-NES" / "models" / "uoet_supply_graph.py"
 )
+_SPEC = importlib.util.spec_from_file_location("uoet_supply_graph", _MODULE_PATH)
+_MODULE = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_MODULE)
+
+all_targets_reachable = _MODULE.all_targets_reachable
+reachable = _MODULE.reachable
+single_node_cut_candidates = _MODULE.single_node_cut_candidates
 
 
 class UOETSupplyGraphTests(unittest.TestCase):
