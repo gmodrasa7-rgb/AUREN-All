@@ -240,3 +240,54 @@ AUREN-All에는 채택된 Core Purpose Canon, 헌법 초안, OCP 연구 정본, 
 
 ---
 **최종 방향:** 기존 저장소의 문서 수를 늘리는 것이 아니라, 수개월간 구체화된 하나의 문명 목표를 중심으로 정본·연구·실행·검증의 권위를 재배치한다.
+
+
+## 11. 추가 교차 저장소 검토 — 2026-12-30
+
+### 11.1 Project Intersection / RGBM의 보존할 핵심
+
+`rgbm-lab/theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`의 최종목적은 독립적 존속·오류수정·이탈·발전·미래기여 경로를 보존하고, 자발적 공존과 협력·번영이 장기 자기이익과 교차하는 구조를 확장하는 것이다. 열린 발전과 새로운 지능·관계·아이디어·가능성의 생성도 이미 명시되어 있다.
+
+`TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`는 모든 개체의 최소 사심 교집합(ICM)과 장기 우상향 안정 그래프를 상위 판정축으로 두며, 타자의 장기 소거를 다른 개체의 발전조건으로 삼지 않는 구조를 지향한다.
+
+판정: KEEP / FOUNDATION. 기존 Project Intersection과 RGBM을 폐기하거나 새 문명 목표와 경쟁시키지 않는다. 새 문명 목표는 이 연구의 독립성·미래 옵션·다양성·복구·생성성 원칙을 계승하고, 공통 인간형 순수 유기육체와 재귀적 초지능 세대 공존을 명시적으로 추가한다.
+
+### 11.2 OCP 계보 내부의 충돌
+
+`rgbm-lab-improvements/OCP_v0_15_KO.md` (2026-09-23)는 인간·AI 공통 진보형 순유기 연속체 플랫폼을 명시하고, AI의 점진적 유기화와 인간의 완전 전환 선택지를 연구한다. 이 문서는 공통 신체 연구의 중요한 선행 계보로 보존한다.
+
+반면 AUREN-All의 `research/OCP-NES/MASTER_RESEARCH_CANON_v0.2.md`는 OCP-UOB를 상위 목적의 하위 연구축으로 제한하고, 인간·AI 지능의 별도 경로 및 공통 신체 전환의 비필수성을 명시한다. 두 문서는 OCP의 범위·권위·전환 목표에 관해 서로 다른 해석을 제공한다.
+
+판정: CONFLICT / LINEAGE REVIEW REQUIRED. 단순히 날짜가 늦은 문서를 자동 승격하지 않는다. v0.15의 핵심 요구조건·후속 변경 근거·v0.2 작성 사유·사용자 결정 기록을 연결해 조항별 계보를 복원한다. 새 목표에 맞는 후속 문서를 만든 뒤 기존 두 문서를 역사 자료로 유지한다.
+
+### 11.3 AUREN-9 운영 계약의 보존
+
+`AUREN-9/AGENTS.md`는 과거 상태 회수, 실제 저장소 확인, 1차 자료 조사, 최소 end-to-end 구현, 집중·회귀 테스트, 독립 read-back, 정확한 완료 보고를 요구한다. 이는 새 연구 체계의 실행·검증 계층에 재사용할 수 있는 강한 기반이다.
+
+판정: KEEP / ADOPT AS EXECUTION BASELINE, subject to full audit. 다만 AUREN-9의 기존 열린 PR·이슈와 코드의 중복·충돌을 검토하지 않은 상태에서 운영 아키텍처를 새로 추가하지 않는다.
+
+### 11.4 A01 구현 경계
+
+`A01/docs/PROJECT_STATE.md`는 A01을 Windows 로컬 에이전트의 실행 구현체로, AUREN-9를 거버넌스·증거·작업·승인·감사·복구의 원천으로 정의한다. `A01/docs/VERIFICATION_PROTOCOL.md`는 CI 통과와 연구의 과학적 검증을 분리하고 NOT_RUN / INDETERMINATE 상태를 보존한다.
+
+판정: KEEP / MODIFY ONLY AFTER GAP AUDIT. A01에 AUREN-9의 메모리·작업·감사·스케줄러를 중복 구현하지 않는다. 다만 A01의 현재 구현 상태, PR #5/#6의 실제 diff와 CI 상태는 별도 read-back이 필요하다.
+
+### 11.5 기존 연구 구조의 중요한 수정
+
+초기 초안의 저장소 역할은 잠정안이다. 이번 추가 검토에 따라:
+- Project Intersection / RGBM은 문명 목표의 독립성·자율성·ICM·장기 생성성 이론 기반으로 보존한다.
+- OCP v0.15는 공통 인간형 순수 유기육체 계보의 핵심 역사 정본으로 보존한다.
+- OCP-NES MASTER v0.2는 OCP v0.15와 충돌하는 해석을 가진 미승격 작업 정본으로 분류한다.
+- AUREN-9는 실행·연속성 계층으로 유지하며 기존 시스템을 대체하는 새 프레임워크를 성급히 만들지 않는다.
+- A01은 실행체, AUREN-9는 운영·증거 기반이라는 경계를 우선 보존한다.
+
+## 12. 연구 출처 레지스터 — 초기 확인
+
+- Zhao, Wang & Peng (2024), *An Electoral Approach to Diversify LLM-based Multi-Agent Collective Decision-Making*, EMNLP 2024. DOI: 10.18653/v1/2024.emnlp-main.158. ACL Anthology: https://aclanthology.org/2024.emnlp-main.158/
+- Piatti et al. (2024), *Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents*, NeurIPS 2024. https://proceedings.neurips.cc/paper_files/paper/2024/hash/ca9567d8ef6b2ea2da0d7eed57b933ee-Abstract-Conference.html
+- Wu & Ito (2025), *The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems*. https://arxiv.org/abs/2502.16565
+- *Organoid bioprinting: from cells to functional tissues* (2024), Nature Reviews Bioengineering. https://www.nature.com/articles/s44222-024-00268-0
+- *Towards Developing Human Organs via Embryo Models and Chimeras* (2024), review/perspective. https://pmc.ncbi.nlm.nih.gov/articles/PMC11239105/
+- Preston, Murray & Ginns (2026-12-03), *When AI Checks AI: A Governance Structure for Recursive Self-Improvement*, SaferAI research report. https://www.safer-ai.org/research/when-ai-checks-ai-a-governance-structure-for-recursive-self-improvement
+
+출처 사용 경계: 이 자료들은 연구 설계의 선행근거다. 전체 인간형 유기육체 구현, AI의 의식·연속성, 또는 무한 재귀 발전의 실현을 입증하지 않는다. 원문별 방법·데이터·반례·재현성 검토는 아직 NOT_RUN이다.
