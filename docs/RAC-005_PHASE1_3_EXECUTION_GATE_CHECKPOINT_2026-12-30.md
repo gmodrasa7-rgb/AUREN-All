@@ -126,3 +126,26 @@ Updated disposition:
 - RAC-005 overall: **PARTIAL PASS** unchanged.
 
 Next safe execution boundary: public synthetic cases only, exact named free endpoint, provider data policy checked, paid fallbacks excluded, request count capped, raw outputs and metadata preserved. Any account setup, key creation, API use, or external data submission requires explicit user authorization.
+
+
+## 9. Public synthetic execution packet prepared (2026-12-30)
+
+- Added `docs/RAC-005_PUBLIC_SYNTHETIC_EXECUTION_PACKET_v0_1.md`.
+- Commit: `7fdba53e8b711be18fcb94a4f56983ea9c1ad47b`.
+- It contains only the 12 existing public synthetic cases with gold labels removed, a fixed receiver instruction, B0/B1/B2 condition definitions, sender prompts for plain and structured handoffs, a run receipt template, and scoring gates.
+- Candidate pinned receiver model: `z-ai/glm-5.3:free`; official OpenRouter model page lists $0 pricing and Decart as the sole provider at preparation time. The model page and endpoint/provider can change; record the actual provider and $0 price at execution.
+- Use the pinned model ID, not `openrouter/free`, because the latter randomly routes across available models and cannot support fixed-model comparability.
+- Planned feasibility pilot: 12 cases × 3 conditions (B0 direct source, B1 plain summary, B2 structured handoff) = 36 receiver responses, one run per case/condition. This is a pilot, not the full repeated-run benchmark.
+- Official free variant limits remain 20 requests/minute and 50/day on accounts below the purchased-credit threshold. No credits are to be purchased; failed attempts may count against the daily ceiling.
+- Provider-side retention policy must be reviewed separately from OpenRouter's own logging policy. Only public synthetic fixtures are permitted.
+- The packet is an execution-ready manual handoff artifact, not evidence that the receiver was invoked.
+
+Execution state:
+- Public fixture read and packet prepared: PASS (preparation only).
+- Receiver account/chat session: NOT_RUN.
+- Model inference / 36 outputs: NOT_RUN.
+- Raw output capture and SHA-256 receipts: NOT_RUN.
+- Gold scoring: NOT_RUN.
+- Independent adjudication: NOT_RUN.
+- No account setup, API key creation, API call, external model submission, credit purchase, or private-data transfer occurred.
+- RAC-005 remains PARTIAL PASS. PR #26 remains draft/unmerged.
