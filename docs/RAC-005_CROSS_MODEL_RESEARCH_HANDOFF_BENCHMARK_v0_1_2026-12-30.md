@@ -175,9 +175,9 @@ Private data stays private. Public release may contain synthetic fixtures, code,
 
 ### Phase 0 — protocol and synthetic fixture
 - Define schema, cases, scoring, threat model and acceptance gates.
-- Current status: protocol and 12 public synthetic pilot cases authored; validator added at `tools/validate_rac005_public_pilot.py`; regression tests added at `tests/test_rac005_public_pilot.py`.
+- Current status: protocol and 12 public synthetic pilot cases authored; validator added at `tools/validate_rac005_public_pilot.py`; seven regression tests added at `tests/test_rac005_public_pilot.py`; read-only workflow added at `.github/workflows/rac005-public-pilot.yml` (`contents: read` only).
 - Validation record: `docs/RAC-005_PHASE0_PUBLIC_PILOT_VALIDATION.md`.
-- Verification: fixture and validator remote read-back completed. Contract-equivalent positive test and six adversarial mutations passed locally on a reconstructed synthetic representation. Exact committed script execution against exact remote fixture bytes remains NOT_RUN; see validation record.
+- Verification: fixture and validator remote read-back completed. Contract-equivalent positive test and six adversarial mutations passed locally on a reconstructed synthetic representation. Exact committed script execution against exact remote fixture bytes and GitHub Actions execution remain NOT_RUN; see validation record.
 - Benchmark execution: NOT_RUN.
 
 ### Phase 1 — baseline instrumentation
