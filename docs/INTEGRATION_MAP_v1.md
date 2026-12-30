@@ -30,7 +30,7 @@ The integration contract is recorded in [PROJECT_INTERSECTION_UOET_INTEGRATION_R
 - The OCP↔Project Intersection link model proposes biological mechanisms that might improve practical independence; these remain hypotheses until measured.
 - Project Intersection results do not certify biological feasibility. UOET adoption does not prove a universal coexistence law.
 - Preserve Project Intersection's negative and incomplete evidence: E008 main policy comparison is NOT_EXECUTED; E009's self-run synthetic Project-v3 candidate failed 3 of 4 survival criteria; E010 is exploratory, post-hoc synthetic analysis, not independent validation.
-- AIC-05/AIC-06 × E-OCP-011 × SIR-01 draft crosswalk is recorded in the integration register. Exact test-ID overlap classification and recovery of the original AIC-05/AIC-06 detailed specifications remain NOT_RUN; do not duplicate tests or amend canon until that work is complete.
+- AIC-05/AIC-06 × E-OCP-011 × SIR-01 crosswalk is recorded in the integration register. SIR-T01–T12 versus E-OCP-011 currently classify as EXACT 0 / PARTIAL 12 at the construct/specification level. Original AIC-05/AIC-06 detailed definitions, metric-level equivalence, and execution remain NOT_RUN; do not duplicate tests or amend canon.
 
 ## 2. Operating cycle
 
