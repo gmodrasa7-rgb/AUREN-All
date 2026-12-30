@@ -114,3 +114,72 @@ The immediate engineering task is a read-only ancestry/schema/workflow overlap a
 - Local Windows end-to-end: NOT_RUN.
 - Independent adjudication: NOT_RUN.
 - Merge/deployment/privileged workflow activation: NOT_AUTHORIZED.
+
+
+## 9. P0 read-only overlap audit — first pass (2026-12-30)
+
+### Confirmed file overlaps
+
+Changed-file lists were retrieved for AUREN-9 PRs #140, #147, #4, #60, #9, #145, #148, #150, #142 and #146. The following executable/schema/workflow paths overlap:
+
+- `.github/workflows/tests.yml`: #4, #9, #60, #140, #145, #147.
+- `database/schema.sql`: #4, #9, #60.
+- `tests/test_adaptive_research.py`, `tools/auren_discovery.py`, `tools/auren_research.py`: #4, #9, #60.
+- `tools/auren_sync.py`: #9 and #147.
+- `tools/auren_kb.py`: #9 and #146.
+- `tools/auren_backup.py`, `tests/test_backup.py`: #60 and #145.
+- `.github/workflows/auren-event-driven-research.yml`, `tools/auren_event_loop.py`: #140, #145 and #147; `tests/test_auren_event_loop.py`: #140 and #145.
+
+### Exact blob comparisons and schema collision
+
+- `tools/auren_sync.py` is byte-identical on PR #9 and #147 (blob `319e6e2569384b33f1e4b492b570d3696664aace`). PR #147 adds the research bridge and integration tests; do not copy the sync module twice.
+- `tools/auren_research.py` is byte-identical on PR #9 and #60 (blob `9617d033b83caeff130b038a55a06142fb9db445`). Keep one canonical copy.
+- The three `database/schema.sql` files are not interchangeable:
+  - PR #4: schema through v4.
+  - PR #60: schema v8, where migration v6 = source lineage/snapshots/status checks, v7 = provider HTTP cache/request pacing, v8 = provider request leases.
+  - PR #9: schema v10, where migration v6 = discovery-result lineage, v7 = adjudication evidence freeze, v8 = claim snapshot freeze, v9 = adjudication seals, v10 = sync outbox/inbox/receipts/quarantine.
+- Therefore PR #60 and PR #9 have a confirmed migration-number semantic collision at versions 6–8. Their full schema files cannot be merged or layered by copying SQL. A deliberate migration rebase/renumber plus upgrade tests from every supported prior schema is required before integration. This is a blocking conflict, not a cosmetic overlap.
+- PR #4 schema is older (v4) and its execution harness is a distinct subsystem. It must be tested against the selected canonical schema, not assumed compatible because it shares the research table names.
+
+### Event-worker and backup conflict
+
+- PR #140's event loop includes the trusted author-association allowlist; PR #145's copied event-loop file does not. PR #147 retains the allowlist and adds the task-to-session bridge. PR #145's copies are stale and must not overwrite #140/#147.
+- PR #140 and #147 event-worker workflow files both declare `contents: write` and a six-hour schedule. These remain unmerged branch content and must stay disabled/unpromoted until a separate permission, event-trigger, cost, external-write and explicit-approval review.
+- PR #145 backup code is format v1 and uses SQLite `user_version` as schema_version. PR #60 backup code is format v2 and reads the actual maximum `schema_migrations.version` separately from SQLite `user_version`. PR #145's signing changes are potentially valuable, but its older backup implementation must not replace the v2 schema-provenance behavior. Selectively port signing onto v2 and test legacy compatibility, tampering, wrong-key, Drive bridge, and disposable restore.
+- PR #145's previous CI note says 85/88 passed with three Drive bridge failures; rerun is pending in its PR description. No live restore has been performed.
+
+### Current disposition
+
+| PR | First-pass disposition |
+|---|---|
+| #140 | Canonical event-worker base candidate; do not merge/activate before security review and #147 reconciliation |
+| #147 | Preferred task-to-session bridge candidate; stack only after exact base/head ancestry reconciliation |
+| #4 | Distinct isolated harness; retain, then validate against chosen canonical schema and wire as bounded evaluation boundary |
+| #60 | Useful provider reliability/source lineage work; migration v6-v8 collision blocks direct merge with #9 |
+| #9 | Useful adjudication freeze/seal and sync receipt work; migration v6-v8 collision blocks direct merge with #60 |
+| #145 | Selectively port Ed25519 signing to backup v2; reject stale event-loop/workflow copies and backup-v1 replacement |
+| #148 | Documentation/benchmark scope only; no executable overlap identified in this changed-file pass |
+| #150 | Separate local Windows assistant; actual Windows end-to-end remains NOT_RUN |
+| #142 | Separate candidate archive; no direct path overlap in this pass |
+| #146 | Korean retrieval change; overlaps #9's KB CLI and needs rebase/compatibility review, not blind replacement |
+
+### Audit boundary
+
+This was a read-only first-pass audit of selected PR metadata, changed-file lists and selected exact file blobs. It is not a full Git ancestry proof, complete schema semantic diff, migration execution, workflow permission audit, independent code review, or merge approval. Exact branch ancestry and migration replay remain NOT_RUN. No PR was merged, no workflow activated, no user database touched, and no paid/external model action taken.
+
+P0 is therefore **PARTIAL / BLOCKING CONFLICTS FOUND**, not PASS.
+
+## 10. Updated immediate engineering direction
+
+The next implementation unit is not a new subsystem. It is a migration reconciliation design that preserves both PR #60's source/provider reliability work and PR #9's adjudication/sync integrity without reusing migration numbers with different meanings.
+
+Required sequence:
+1. Select a single canonical base commit and schema owner.
+2. Produce a migration crosswalk for v1-v10, assigning unique monotonic migration IDs to all distinct changes.
+3. Implement additive migration scripts, not a replacement full schema file.
+4. Test clean install and upgrade paths from v4, v8-PR60 and v10-PR9 snapshots in disposable databases.
+5. Run `PRAGMA integrity_check`, `foreign_key_check`, table/index/trigger inventory comparison, row-count and byte-level preservation checks.
+6. Rebase #140/#147/#4/#60/#9/#145/#146 in dependency order and inspect exact resulting diff.
+7. Only then consider PR review readiness. Merge remains a separate explicit decision.
+
+The immediate blocker is now precisely identified: migration v6-v8 namespace collision between PR #60 and PR #9. Resolve this before integrating provider discovery, adjudication seals, sync transport or the isolated harness.
