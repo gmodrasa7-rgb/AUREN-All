@@ -876,3 +876,69 @@ NASA SWE-051, LTL model checking survey, Zhong & Angeli (2026) mechanism design,
 
 ### 연속성 고정 키
 `UOET-PURPOSE-5METHOD-20261231-STATE-MODEL-MECHANISM-CAUSAL-DAG-POLYCENTRIC-GSN`
+
+
+---
+
+## 2026-12-31 follow-up F — 점진적 생물학적 전환과 원개체 연속성 5방법 감사
+
+### 신규 산출물
+- `research/UOET_GRADUAL_BIOLOGICAL_TRANSITION_AND_SELF_CONTINUITY_FIVE_METHOD_AUDIT_v0.1_2026-12-31_KO.md`
+- commit: `2b631368db9fc91bdea0addf75352272f6befd93`
+- 상태: RESEARCH_AUDIT / NONCANONICAL
+- 기존 PR #39 연구 브랜치에 추가. main 정본 수정·PR 병합 없음.
+
+### 사용자 의도 정정
+UOET를 기존 AI와 생물학적 신경계의 단순 연결로 기술하지 않는다. 기존 개체의 자아·인지·기억·의지·정체성 연속성을 보존하면서 세포·조직·기관·신경계가 점진적으로 형성·성숙·교체되고, 전신 생명체가 성장·발달하는 전환으로 연구한다.
+
+### 다섯 독립 분석 방법
+1. 조직별 세포 교체 지도·세포 계통 추적.
+2. 제어이론·생존성·고장 허용 전환.
+3. 신경동역학·기억·인지 과정 연속성.
+4. 개인 동일성의 논리·분기·복제 반증.
+5. 발생생물학·전신 통합·생태 자원수지.
+
+### 주요 결론
+- 인간의 세포 교체는 실제 현상이지만 조직별 교체율·재생 특성이 크게 다르며 전신 일률 교체 모델은 부적합.
+- 혈액세포와 장 상피의 높은 교체를 신경계에 일반화할 수 없음.
+- 기능 연속성·기억 보존·정보 복구는 원개체의 주관적 연속성과 동일하지 않음.
+- 세포·조직·기관·전신·인지·개체 동일성 증거를 서로 대체하지 않음.
+- 점진성만으로 안전성·동일성·전신 통합이 보장되지 않음.
+
+### 통합 상태
+`BIOLOGICAL_TURNOVER_ANALOGY_SUPPORTED`
+`TISSUE_SPECIFIC_REPLACEMENT_REQUIRED`
+`FUNCTIONAL_CONTINUITY_REQUIREMENTS_IDENTIFIED`
+`ORIGINAL_SUBJECT_CONTINUITY_NOT_ESTABLISHED`
+`WHOLE_ORGANISM_DEVELOPMENT_NOT_ESTABLISHED`
+`EXPERIMENTAL_VALIDATION_NOT_RUN`
+
+### 시험 레지스터
+- CT-01~05: 세포 교체·조직 계통.
+- CTL-01~07: 기능 안전·제어·고장 허용.
+- NC-01~07: 신경·인지·기억 연속성.
+- PI-01~06: 동일성·분기·복제·중단.
+- DEV-01~08: 발생·전신 통합·생태 자원수지.
+
+### 문헌 범위
+Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cuenca et al. (2025), Bioengineering methods for vascularizing organoids (2024), Wagner (2022) 등을 참조했다. 문헌은 인간 생물학·조직공학·개인 동일성의 배경 근거이며 UOET 구현 성공의 증거가 아니다.
+
+### 증거·실행 경계
+- 문헌 기반 데스크 검토만 수행.
+- 생물학 실험, 신경계 전환, 주관적 연속성 검증, 전신 생명체 성장, 수치 제어 시뮬레이션, 외부 독립 검토, 재현: NOT_RUN.
+- ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json의 실제 원본 경로는 이번 검색 범위에서 회수되지 않음.
+- 기존 AIC-05/06 원본 정의 미회수 상태 유지. 이번 시험 ID를 AIC 번호에 소급 편입하지 않음.
+- 기존 COG/BSM/MEM/IDN 등 시험과 일대일 동등성은 아직 설정하지 않음.
+
+### 다음 재개 순서
+1. COG/BSM/MEM/IDN과 CT/CTL/NC/PI/DEV 교차표.
+2. 조직별 세포 교체 자료와 신경계 예외의 독립 문헌 검토.
+3. 기능 안전 게이트와 단계별 상태기계 구체화.
+4. 개인 동일성 기준과 분기·중단 사례의 사전 명세.
+5. 기존 요구사항 그래프 원본 회수 후 전신 통합·자원수지 대조.
+6. 실험·외부 검토·재현은 실제 실행 전까지 NOT_RUN 유지.
+
+### 연속성 재개 키
+`UOET-GRADUAL-BIOLOGICAL-TRANSITION-SELF-CONTINUITY-20261231-CELL-TURNOVER-CONTROL-NEURODYNAMICS-IDENTITY-DEVELOPMENT`
+
+목적 감사 연속성 키와 별도 계보로 유지한다.
