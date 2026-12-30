@@ -12,6 +12,13 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 - 우선순위: **P0**. AUREN·OCP-NES·IVS-0R·기술·자원·운영 체계는 모두 이 목적을 지원하는 하위 수단이다.
 - 전환은 자발적이어야 하며 거부·중단·이탈을 보장한다. 기술적 실현 여부는 별도 증거로 검증한다.
 
+## Cross-project integration — Project Intersection
+
+- [UOET × Project Intersection 통합 등록부 v0.1](docs/PROJECT_INTERSECTION_UOET_INTEGRATION_REGISTER_v0.1_KO.md): UOET P0 목적과 Project Intersection의 자발적 공존·비지배·실질적 거부/이탈·독립 존속 연구를 연결한다. 도메인별 정본·증거·부정 결과는 각 저장소에 유지한다.
+- [Project Intersection public research and evidence](https://github.com/gmodrasa7-rgb/project-intersection-public): 독립 연구 질문, 공개 증거 색인, 실험 및 실패 결과.
+- [OCP ↔ Project Intersection link model](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md): 유기육체가 독립성·실질 이탈에 기여할 수 있는 가설과 반증.
+- 통합은 저장소 병합이나 원문 복제가 아니다. UOET는 P0 목적, Project Intersection은 공존 조건의 독립 연구·검증을 소유한다.
+
 ## Current public implementation
 
 - [Seven-day AUREN integration record (2026-12-12)](docs/SEVEN_DAY_AUREN_INTEGRATION_2026-12-12.md): privacy-safe synthesis of recovered AUREN/AG/IVS-0R work and the bio-inspired research proposal; proposals and unverified work remain explicitly labeled.
