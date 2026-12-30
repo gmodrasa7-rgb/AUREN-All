@@ -226,11 +226,11 @@ RAC-005 is not claimed to be a novel general memory benchmark. Its proposed cont
 | Prior work recovered | PASS for cited AUREN records and listed benchmark papers |
 | Primary source identity recorded | PASS for opened papers and exact repository blobs |
 | Competing hypotheses and falsification conditions | PASS at protocol level |
-| Synthetic pilot cases authored | PASS at document/data creation level; execution NOT_RUN |
+| Synthetic pilot fixture integrity | PASS: exact CLI run, 12 cases, privacy-pattern checks, 7/7 regression tests, receipt artifact uploaded |
 | Private dataset and qrels privacy | PASS by exclusion; private data not accessed |
 | Local AUREN database benchmark | NOT_RUN |
 | Cross-model paired execution | NOT_RUN |
 | Independent scoring reproduction | NOT_RUN |
-| Overall RAC-005 | PARTIAL PASS — protocol prepared; empirical validation pending |
+| Overall RAC-005 | PARTIAL PASS — Phase 0 fixture integrity PASS; Phase 1 private retrieval baseline, Phase 2 paired-model transfer, and Phase 3 independent scoring remain NOT_RUN |
 
 No claim of improved model performance, successful cross-model transfer, or production deployment is made.
