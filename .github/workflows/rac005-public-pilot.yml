@@ -1,0 +1,29 @@
+name: RAC-005 public pilot fixture validation
+
+on:
+  push:
+    branches:
+      - docs/research-asset-continuity-20261230
+  pull_request:
+    paths:
+      - "docs/RAC-005_PUBLIC_PILOT_CASES_v0_1.json"
+      - "tools/validate_rac005_public_pilot.py"
+      - "tests/test_rac005_public_pilot.py"
+      - ".github/workflows/rac005-public-pilot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-public-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run fixture integrity regression tests
+        run: python -m unittest discover -s tests -p "test_rac005_public_pilot.py" -v
