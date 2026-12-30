@@ -641,7 +641,7 @@ PR #33의 의존성 감사에서 제시한 비유기적 체현/존속 경로는 
 후속 감사 문서:
 `research/UOET_AIC05_AIC06_ORIGINAL_DEFINITION_RECOVERY_FIVE_METHOD_AUDIT_v0.1_2026-12-31_KO.md`
 
-- 감사 문서 blob SHA (최초 생성 직후): `pending_readback`.
+- 감사 문서 blob SHA (GitHub read-back): `7233f5187fdd3ed0397c6e1fe9b70e695483583b`.
 - 범위: 사용자 대화 저자성·승인 계보, AIC 원본 문서 고고학, Git 객체/PR/브랜치 계보, 구성개념·측정 타당성, E-OCP-011/SIR-T01~T12 명세 대조.
 - 다섯 방법 모두 desk audit/source archaeology이며 실제 실험이 아니다.
 - 사용자 상위 개념(정체성 보존·자발성·비지배·상호 공존)은 회수된 대화에서 확인되지만 정확한 AIC-05/06 번호의 사용자 정의·승인은 검색된 대화에서 확인되지 않았다.
