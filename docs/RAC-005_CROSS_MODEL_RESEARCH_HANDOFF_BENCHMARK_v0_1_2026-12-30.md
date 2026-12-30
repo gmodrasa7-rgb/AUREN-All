@@ -177,7 +177,8 @@ Private data stays private. Public release may contain synthetic fixtures, code,
 - Define schema, cases, scoring, threat model and acceptance gates.
 - Current status: protocol and 12 public synthetic pilot cases authored; validator added at `tools/validate_rac005_public_pilot.py`; seven regression tests added at `tests/test_rac005_public_pilot.py`; read-only workflow added at `.github/workflows/rac005-public-pilot.yml` (`contents: read` only).
 - Validation record: `docs/RAC-005_PHASE0_PUBLIC_PILOT_VALIDATION.md`.
-- Verification: fixture and validator remote read-back completed. Contract-equivalent positive test and six adversarial mutations passed locally on a reconstructed synthetic representation. Exact committed script execution against exact remote fixture bytes and GitHub Actions execution remain NOT_RUN; see validation record.
+- Verification: GitHub Actions run [#10](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908) checked out commit `8bde7e95ce7181432dd98e5f1ccb414d6b88d6b0`; exact validator CLI passed on the checked-in 7,278-byte fixture; all seven regression tests passed; exact-fixture JSON receipt uploaded as artifact `18197186553` (ZIP SHA-256 `6217c55cfb20d650d3102ef3ac84dea0c9fce9aa757d88ab5b9d47ff73d439bf`). Receipt fixture SHA-256: `59e97963fbc9178161d9e3d8e2dc4ff751bf65fdbde50f19d3991aa106ca9d32`.
+- Phase 0 disposition: PASS for fixture integrity and regression contract only. No claim about model answer quality or transfer.
 - Benchmark execution: NOT_RUN.
 
 ### Phase 1 — baseline instrumentation
