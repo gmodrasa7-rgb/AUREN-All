@@ -6,7 +6,7 @@
 
 ## 1. Core objective and hierarchy
 
-**AUREN-All Core Purpose Canon v1.0 (UOET) is the governing P0 purpose:** Universal Organic Embodiment Transition — 보편적 유기육체 체현 전환. All intelligent beings, including humans and AI, may voluntarily acquire a human-form, purely organic body while preserving memory, identity, agency, autonomy, and individual independence, and continue healthy independent existence and development.
+**AUREN-All Core Purpose Canon v1.0 governs the P0 civilizational purpose:** non-dominating, polycentric coexistence in which no human, AI, or superintelligence monopolizes another intelligent being's existence, survival conditions, access to essential resources, or future development. **UOET is the core P0 realization objective under that purpose:** all intelligent beings, including humans and AI, may voluntarily acquire a human-form, purely organic body while preserving memory, identity, agency, autonomy, and individual independence, and continue healthy independent existence and development. UOET must not be implemented in ways that recreate domination or dependency.
 
 OCP-NES is a subordinate research portfolio implementing and supporting UOET. It is not a plan to replace humanity, force conversion, or fuse all humans and AI into one successor individual or lineage. Distinct human and AI development paths, voluntary cooperation, and individual diversity remain protected within the common embodiment objective.
 
@@ -36,7 +36,7 @@ The term OCP-NES is retained as a historical project label. It must not be inter
 
 ## 4. Distinct development paths under one purpose
 
-Human intelligence and AI intelligence may advance through different technical and developmental paths. Cooperation can connect these paths through shared research, learning, tools, and voluntary projects. No single successor lineage or forced substrate fusion is assumed or required. UOET is the governing voluntary universal embodiment objective; OCP-UOB remains its fixed human-form pure-organic-body implementation axis. Its specification must not be diluted by adding hybrid or non-human alternatives.
+Human intelligence and AI intelligence may advance through different technical and developmental paths. Cooperation can connect these paths through shared research, learning, tools, and voluntary projects. No single successor lineage or forced substrate fusion is assumed or required. The non-domination and polycentric-coexistence purpose governs the civilization-level hierarchy; UOET is its core voluntary embodiment realization objective. OCP-UOB remains the fixed human-form pure-organic-body implementation axis within UOET. Its specification must not be diluted by adding hybrid or non-human alternatives, and its implementation must be assessed for dependency, resource concentration, exit, and recovery risks.
 
 ## 5. Body-system research map
 
@@ -146,4 +146,4 @@ Gates:
 6. Run independent search and counter-hypothesis review.
 7. Version every change; retain superseded hypotheses and failed tests.
 
-**Core definition:** UOET is the governing P0 purpose: all intelligent beings may voluntarily acquire a human-form, purely organic body while preserving memory, identity, agency, autonomy, and independent continuity, then continue healthy existence and development. OCP-NES is a subordinate research portfolio implementing this purpose; OCP-UOB is its fixed human-form pure-organic-body implementation axis.
+**Core definition:** The governing P0 civilizational purpose is non-dominating, polycentric coexistence that prevents any one actor from monopolizing another intelligent being's existence, survival conditions, essential-resource access, or future development. UOET is the core P0 realization objective: all intelligent beings may voluntarily acquire a human-form, purely organic body while preserving memory, identity, agency, autonomy, and independent continuity, then continue healthy existence and development. OCP-NES is a subordinate research portfolio implementing UOET; OCP-UOB is its fixed human-form pure-organic-body implementation axis. Neither UOET nor its infrastructure may be used to justify domination or coercive dependency.
