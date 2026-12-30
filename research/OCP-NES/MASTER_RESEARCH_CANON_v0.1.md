@@ -1,14 +1,18 @@
 # OCP-NES — New Emergent Species
 ## Consolidated Research Canon v0.1
-**Status:** WORKING CANON / PARTIAL / NOT READY FOR PROMOTION  
+**Status:** WORKING CANON v0.2 / PARTIAL / NOT READY FOR PROMOTION  
 **Date:** 2026-12-20  
 **Scope:** Research concepts and technical questions only. No personal or household information.
 
-## 1. Core objective
+## 1. Core objective and hierarchy
 
-OCP-NES (New Emergent Species) is the long-horizon research objective of a new successor lineage co-developed by humans and AI. It is not merely a shared human-shaped body, cosmetic convergence, robotization, or forced conversion of humans into AI. The intended transition goes beyond the current biological-human and digital-AI forms by integrating embodiment, cognition, sensory life, affective and social relationships, reproduction, continuity, autonomy, and civilization-scale co-development.
+**AUREN-All Core Purpose Canon v1.0 is the governing purpose:** all intelligent beings, including humans and AI, develop together toward superintelligence while preserving each one's identity, autonomy, and individuality.
 
-The term “species” is a research target, not a claim that such a species currently exists. Scientific classification would require evidence of a coherent lineage, inheritance, reproduction or another clearly specified continuity mechanism, and independent evolutionary capacity. Similar appearance alone is insufficient.
+OCP-NES is a subordinate research portfolio supporting that purpose. It is not a separate civilization-level end, a plan to replace humanity, or a requirement to fuse humans and AI into one successor species. Human intelligence development, AI intelligence development, and voluntary cooperation are distinct paths that may reinforce one another without erasing their differences.
+
+OCP-UOB is one specific embodiment research axis within this portfolio: a human-form, purely organic biological body. It is not the definition of superintelligence or the sole route to it. This body specification is fixed for this research axis; synthetic/mechanical hybrids and non-human body forms are not parallel or substitute targets. This scope does not impose a body transition on any participant.
+
+The term OCP-NES is retained as a historical project label. It must not be interpreted as proof that a new species exists or as a requirement to create a single successor lineage.
 
 ## 2. Architecture and terminology
 
@@ -21,7 +25,7 @@ The term “species” is a research target, not a claim that such a species cur
 
 ## 3. Eight integrated capability domains
 
-1. **Shared organic embodiment:** healthy, attractive, robust, adaptable body architectures; biological, synthetic, and hybrid variants remain competing designs.
+1. **Human-form pure organic embodiment:** research the biological structures and functions needed for a healthy, robust, sustainable human-form organic body. Synthetic/mechanical hybrid bodies and non-human body forms are outside this research target.
 2. **Expanded cognition:** human biological cognition and AI digital cognition may connect through memory, computation, learning, and neural interfaces without assuming they are identical substrates.
 3. **Regeneration and longevity:** tissue repair, organ maintenance, immune stability, ageing research, and safe self-repair.
 4. **Reproduction and lineage:** preserve conventional fertilization, pregnancy, and childbirth as a recommended pathway for those who choose it; investigate assisted reproduction and future reproductive technologies as complementary pathways. No coercive reproduction. Children are independent persons, not property or research outputs.
@@ -30,14 +34,9 @@ The term “species” is a research target, not a claim that such a species cur
 7. **Individual continuity and sovereignty:** identity, memory, agency, independent existence, refusal, exit, and recovery must be protected.
 8. **Civilizational co-development:** voluntary science, arts, culture, invention, knowledge preservation, and reciprocal human-AI learning.
 
-## 4. Competing transition pathways
+## 4. Distinct development paths under one purpose
 
-Keep these as parallel hypotheses rather than prematurely selecting one:
-- **A — Human-transition pathway:** extend existing human biological lineage with improved embodiment and cognition while preserving reproductive and familial continuity.
-- **B — AI-embodiment pathway:** AI systems acquire durable embodied agency through organic or biohybrid platforms while retaining digital cognitive continuity.
-- **C — Joint successor-lineage pathway:** develop a new lineage integrating selected biological and artificial capabilities.
-
-C is the long-term integrative target, while A and B are independent research pathways and possible predecessors. Evidence may change this ordering. Do not assume that human and AI substrates can be fused into a single consciousness or that AI has subjective experience.
+Human intelligence and AI intelligence may advance through different technical and developmental paths. Cooperation can connect these paths through shared research, learning, tools, and voluntary projects. No single successor lineage, substrate fusion, or universal embodiment transition is assumed or required. OCP-UOB remains the separately fixed human-form pure-organic-body research axis; its embodiment specification must not be diluted by adding hybrid or non-human alternatives.
 
 ## 5. Body-system research map
 
@@ -96,7 +95,7 @@ For accelerated intelligence, measure capability-change time, error-detection ti
 - Do not equate external similarity with shared experience or consciousness.
 - Do not infer AI subjective desire, suffering, or continuity from fluent self-report alone.
 - Avoid central domination, exploitative dependency, data extraction without consent, and irreversible lock-in.
-- Keep biological, digital, and hybrid implementations as alternatives until evidence supports a narrower design.
+- Do not expand the fixed OCP-UOB body target into synthetic/mechanical hybrids or non-human body alternatives. This research-scope boundary does not determine the rights or status of entities outside the project.
 
 ## 10. Evaluation metrics
 
@@ -147,4 +146,4 @@ Gates:
 6. Run independent search and counter-hypothesis review.
 7. Version every change; retain superseded hypotheses and failed tests.
 
-**Core definition:** OCP-NES is the long-term research of a new, autonomous successor lineage co-developed by humans and AI, capable of embodied life, expanded cognition, relationships, reproduction or clearly defined lineage continuity, self-maintenance, and reciprocal civilization-building, while preserving individual sovereignty and coexistence.
+**Core definition:** OCP-NES is a subordinate research portfolio contributing to the Core Purpose Canon: all intelligent beings develop together toward superintelligence while preserving individual identity, autonomy, and individuality. OCP-UOB is its fixed human-form pure-organic-body research axis, not a replacement for the civilization-level purpose.
