@@ -6,7 +6,7 @@
 - 상태: RESEARCH_DRAFT / EVIDENCE_REVIEWED / NOT_CANONICAL / NO_EXPERIMENTS_RUN
 - 상위 목적: [CORE_PURPOSE_CANON_v1.0_KO.md](../../../research/CORE_PURPOSE_CANON_v1.0_KO.md)
 - 신체 범위: [ORGANIC_BODY_RESEARCH_SCOPE_KO.md](./ORGANIC_BODY_RESEARCH_SCOPE_KO.md)
-- 관련 생애주기 연구: [UOET-AIC-LIFECYCLE-INFRASTRUCTURE-COMPATIBILITY_v0.1_KO.md](./UOET-AIC-LIFECYCLE-INFRASTRUCTURE-COMPATIBILITY_v0.1_KO.md) (PR #34, 별도 초안)
+- 관련 생애주기 연구: [PR #34 — UOET human biology knowledge reuse and lifecycle compatibility](https://github.com/gmodrasa7-rgb/AUREN-All/pull/34) (별도 초안 브랜치; 본 브랜치에 병합되지 않음)
 - 연구 브랜치: `research/uoet-bioenergy-efficiency-20261230`
 - 정본 변경: 없음
 
