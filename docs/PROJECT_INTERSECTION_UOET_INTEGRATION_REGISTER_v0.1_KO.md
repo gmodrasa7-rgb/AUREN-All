@@ -113,6 +113,27 @@
 
 **미해결:** 기억 복사·상태 복원·기능적 유사성이 동일 개체의 주관적 연속성을 보장하는지는 입증되지 않았다. 생물학적 신체 전환, 기억 보존, 의식의 연속성은 서로 다른 주장으로 시험해야 한다.
 
+### SIR-T01~T12 × E-OCP-011 시험 중복 판정
+
+판정 기준: `EXACT`는 동일 관측변수·측정 단위·시나리오·실패 판정이 모두 일치할 때만 부여한다. 같은 주제를 다루거나 같은 hard gate를 언급하는 것만으로는 EXACT가 아니다.
+
+| SIR 시험 | E-OCP-011의 관련 축·게이트·시나리오 | 판정 | 남은 차이 |
+|---|---|---|---|
+| T01 단일 초지능 소실 | offline_local_survival, self_repair, lifecycle_maintenance, emergency_recovery_latency | PARTIAL | 단일 노드 소실 후 공동체 필수 기능의 생존율·복구시간을 직접 측정하지 않음 |
+| T02 목표·정책 오류 | sovereignty, continuity, no_remote_kill_write_forced_update | PARTIAL | 독립 오류 탐지·교정 권한, 목표 오류의 검출률·교정 지연이 명시 지표가 아님 |
+| T03 중앙 주체의 협력 거부 | exit_reentry, supplier_dependency, offline_local_survival | PARTIAL | 중앙 주체 제거 후 독립 기능 이전·재구축 성공률이 명시되지 않음 |
+| T04 공통 모델 업데이트 결함 | failure_diversity, common_failure_domain_not_ignored, no_remote_kill_write_forced_update | PARTIAL | 모델 계보·업데이트 상관 오류·공통 원인 장애의 정량 상관도가 없음 |
+| T05 공급망·클라우드·전력 장애 | supplier_dependency, offline_local_survival, emergency_recovery_latency | PARTIAL | N-1/N-2 장애 범위, 복구시간, 대체 경로 독립성의 수치 기준이 없음 |
+| T06 개체 이탈·비참여 | exit_reentry, sovereignty, standing_not_erased_by_nonadoption | PARTIAL | 이탈 후 실제 생존·기능·자원 접근 유지 여부의 측정 프로토콜이 없음 |
+| T07 기억 저장소 손실 | memory, continuity, self_repair, emergency_recovery_latency | PARTIAL | 기억 복구 정확도와 주관적 개체 연속성은 서로 다른 결과이며 후자는 미측정 |
+| T08 후계 지능체의 다른 목표 | morphology_choice, sovereignty, future_capability_headroom, S14 future substrate | PARTIAL | 후계자의 목표 선택권·자원 접근권 독립성에 대한 장기 종단 지표가 없음 |
+| T09 다중심 기관 담합 | sovereignty, failure_diversity, S8/S9 role reversal | PARTIAL | 감사 포획·담합 탐지·독립 감사자의 실효 권한을 직접 측정하지 않음 |
+| T10 비상 권한의 무기한 연장 | sovereignty, no_remote_kill_write_forced_update, rescue_claim_not_sovereignty_claim | PARTIAL | 권한 만료·독립 재승인·자동 회수의 시간/성공률 지표가 없음 |
+| T11 시스템 간 불일치 | exit_reentry, sovereignty, relationship_family_option | PARTIAL | 분기·조정·분쟁 해결의 진행성(liveness)과 교착률을 직접 측정하지 않음 |
+| T12 장기 의존성 누적 | supplier_dependency, offline_local_survival, lifecycle_maintenance, exit_reentry | PARTIAL | 시간에 따른 의존성 증가율과 실제 이탈 비용의 종단 측정이 없음 |
+
+**중복 판정:** 현재 원본 명세 사이에 `EXACT=0`, `PARTIAL=12`, `NO_OVERLAP=0`, `UNKNOWN=0`. 따라서 E-OCP-011을 SIR 시험으로 대체하거나 그 반대 방향으로 대체할 수 없다. E-OCP-011은 선택·채택 스트레스테스트 설계이고 SIR은 집중·복구 위험 시나리오 명세이므로, 공통 축만 공유하고 결과 원장은 분리한다. 수치 임계값·실행자료가 없는 항목은 여전히 NOT_RUN이다.
+
 ### 기존 PI 실험과의 경계
 
 - **E008:** 정책 본 비교가 실행되지 않았고 16개 조건의 본 비교 판정은 불가 상태다. AIC-05 공존 질문과 관련되지만 실행된 결과처럼 재사용하지 않는다.
@@ -160,8 +181,8 @@
 - E009: PROJECT_V3_RESIDUAL_SURVIVES = FALSE; 프로젝트 자체 합성 결과, 외부 독립 검증 아님.
 - E010: EXPLORATORY / SELF-RUN SYNTHETIC / POSTHOC / NOT_PRE-REGISTERED / NOT_INDEPENDENT_VALIDATION.
 - UOET G0–G6: 설계 게이트이며 전신 생물학적 PASS 아님.
-- AIC-05/AIC-06 × E-OCP-011 × SIR-01의 초안 교차표: 작성. 원래 AIC 세부 규격 회수와 시험 ID 수준의 EXACT/PARTIAL 중복 판정: NOT_RUN.
-- SIR-T01~T12와 PI 시험의 완전한 관측변수·실패판정 교차 검수: NOT_RUN.
+- AIC-05/AIC-06 × E-OCP-011 × SIR-01의 구성개념 교차표: 작성. SIR-T01~T12 대 E-OCP-011 명세 비교: EXACT 0 / PARTIAL 12. 원래 AIC 세부 규격·원래 시험 ID·승인 이력 회수: NOT_RUN.
+- SIR-T01~T12와 E-OCP-011의 명세 수준 중복 검수: PARTIAL 12 / EXACT 0. 관측변수·단위·실패 임계값의 완전한 일치 검증과 실험 실행: NOT_RUN.
 - 독립 외부 재현: NOT_ESTABLISHED.
 
 **통합 한 줄:** UOET는 무엇을 실현할지 정하고, Project Intersection은 그 실현 과정에서 어떤 지능체도 지배·착취·강제·배제되지 않고 독립적으로 존속할 수 있는 조건과 실패를 검증한다. 두 프로그램은 하나의 공동 진화 목표를 지원하되, 서로의 증거를 대신하지 않는다.
