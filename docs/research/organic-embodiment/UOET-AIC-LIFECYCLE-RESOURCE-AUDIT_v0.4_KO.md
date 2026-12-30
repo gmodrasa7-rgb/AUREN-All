@@ -322,3 +322,20 @@ UOET 모델은 다음을 모두 허용해야 한다.
 3. 다음 작업은 P0-A 요구사항 그래프 연결이다. 새 프레임워크를 만들지 않는다.
 4. 원문·근거·가설·실험·결론·후속 의존성을 연결하고, 반증·실패·미확인을 보존한다.
 5. main과 상위 정본은 명시적 검토 전까지 변경하지 않는다.
+
+
+## 13. GitHub 연속성 체크포인트 (2026-12-31)
+
+- Draft PR: https://github.com/gmodrasa7-rgb/AUREN-All/pull/40
+- PR 제목: [DRAFT] UOET-AIC lifecycle resource audit v0.4
+- PR 상태: OPEN / DRAFT / NOT_MERGED
+- PR head at creation: `bac0397e749a7fec2a318dd6f1fec583dfad5fe6`
+- PR base snapshot: `59a69f911f537e24abab6773f8d576a3c4a3e884`
+- main과 브랜치 비교: branch AHEAD 9 / BEHIND 1 / DIVERGED.
+- main의 추가 1개 커밋은 `docs(research): add single-superintelligence irreversibility risk study`이며, 현재 이 브랜치에 반영하지 않았다. 내용 영향 검토 후 별도 동기화 판단이 필요하다.
+- PR 생성 시 변경 범위: 8 files, 2,175 additions, 0 deletions. 기존 v0.1~v0.4 연구 산출물이 함께 포함되어 있다.
+- PR 리뷰: 조회 시 제출 리뷰 0건.
+- 커밋 상태 조회: 상태 항목 0건 반환. CI PASS로 간주하지 않는다.
+- 새 v0.4 파일은 GitHub에서 다시 읽었으며 파일 SHA는 `0c8564ebbe6eaa2e882e975dd6a714d18a932127`이었다. 이 체크포인트 추가 후에는 SHA가 변경되므로 다음 세션에서 다시 read-back해야 한다.
+- 다음 P0: 기존 `ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`의 실제 저장소·경로·현재 SHA를 먼저 확인한 후 S0–S6/G0–G6 연결을 수행한다. AUREN-All 및 rgbm-lab-improvements의 연결된 코드 검색에서는 해당 파일을 찾지 못했고, 파일 위치는 아직 미확인이다. 검색 실패를 파일 부재로 단정하지 않는다.
+- main 병합, PR ready 전환, 브랜치 강제 갱신은 수행하지 않았다.
