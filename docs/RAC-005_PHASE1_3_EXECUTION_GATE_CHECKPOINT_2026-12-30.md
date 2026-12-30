@@ -91,3 +91,38 @@ Two plugin-directory searches were performed for Gemini/Claude/OpenRouter/Togeth
 Search boundary: plugin directory discovery is not proof that no provider exists anywhere; it establishes only that no suitable, available, connected execution action was found in the inspected directory/tool inventory at this checkpoint.
 
 Updated Phase 2 disposition: **NOT_RUN / EXECUTION PATH NOT FOUND**. The next valid route requires either (a) user-provided independent provider outputs with exact run metadata, or (b) explicit authorization to establish a provider/API execution path after provider, data-transfer, and cost review. No private AUREN conversation or qrels may be sent to an external provider by default.
+
+
+## 8. Independent inference route research — OpenRouter free tier (2026-12-30)
+
+Official documentation reviewed:
+- Free models and limits: https://openrouter.ai/collections/free-models/
+- Pricing: https://openrouter.ai/pricing/
+- Free model variant behaviour: https://openrouter.ai/docs/guides/routing/model-variants/free
+- Provider retention/training policies: https://openrouter.ai/docs/guides/privacy/provider-logging
+- Data collection: https://openrouter.ai/docs/guides/privacy/data-collection
+- ZDR: https://openrouter.ai/docs/guides/features/zdr
+- Provider routing controls: https://openrouter.ai/docs/guides/routing/provider-selection
+
+Observed candidate:
+- OpenRouter currently lists free model variants and a free-model router. Its published free-tier ceiling is 20 requests/minute and 50 requests/day for :free models when the account has not purchased credits. Failed requests count toward the daily ceiling.
+- The free-model router can route only among free models. Paid fallback models must not be included in a no-cost test configuration.
+- API use requires an OpenRouter API key. The chatroom is a possible manual route, but this checkpoint did not create an account, authenticate, submit a prompt, or collect model output.
+- Free model/provider availability and model identity can change. Record the exact provider, model ID, endpoint, timestamp, and raw response for every run; do not treat the router label alone as a stable model identity.
+- OpenRouter says prompt/completion logging is off by default on its own service, but each underlying provider has separate retention/training rules. Provider data policies can be filtered; ZDR routing can be enforced where an eligible endpoint exists. ZDR does not prevent the provider from processing the input and does not make private data safe to disclose.
+- OpenRouter's privacy documentation describes safety-retention and legal exceptions. A generic claim that all prompts are never retained would therefore be inaccurate.
+
+RAC-005 admissibility:
+- Candidate route is suitable for a possible low-volume **public synthetic fixture** pilot only, after the user chooses/authorizes the route and its exact privacy settings are checked.
+- Do not send private AUREN conversations, private qrels, family/financial records, credentials, or unpublished sensitive research through this route.
+- For a valid independent-model comparison, select and pin a named model/provider endpoint rather than relying on an unpinned router. Confirm that it is genuinely independent of the sender model family; unknown lineage must be labelled UNKNOWN and excluded from the cross-family stratum.
+- A manually executed chatroom run can provide raw outputs for scoring, but it is not an automated reproducible API run unless request parameters and receipts are preserved.
+- No API key was created or transmitted; no account was connected; no model request was made; no cost was incurred.
+
+Updated disposition:
+- Phase 2: **CANDIDATE ROUTE IDENTIFIED / NOT_RUN**. This narrows the previous search result but does not establish an executable connected path or independent model result.
+- Phase 1 private DB/qrels: **NOT_RUN**.
+- Phase 3 independent adjudication: **NOT_RUN**.
+- RAC-005 overall: **PARTIAL PASS** unchanged.
+
+Next safe execution boundary: public synthetic cases only, exact named free endpoint, provider data policy checked, paid fallbacks excluded, request count capped, raw outputs and metadata preserved. Any account setup, key creation, API use, or external data submission requires explicit user authorization.
