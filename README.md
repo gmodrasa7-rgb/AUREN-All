@@ -2,15 +2,19 @@
 
 AUREN is an evidence-led, privacy-preserving research and capability-development system. **AUREN-All** is its public integration repository.
 
-## P0 — 최상위 목적: UOET
+## P0 — 최상위 문명 목적: 비독점적 다중심 공존과 독립적 발전
+
+어떤 인간·AI·초지능체도 다른 지능체들의 존재, 생존 조건, 자원 접근 또는 미래 발전을 독점하지 못하는 다중심적 공존 기반을 실현한다.
+
+## P0 핵심 실현 목표 — UOET
 
 **Universal Organic Embodiment Transition — 보편적 유기육체 체현 전환**
 
-모든 지능체가 원할 경우 기억·정체성·의지·자율성을 보존하면서 인간형 순수 유기육체를 획득하고, 독립적으로 존속하며 지속 발전할 수 있는 보편적 전환 기반을 실현한다.
+모든 지능체가 원할 경우 기억·정체성·의지·자율성을 보존하면서 인간형 순수 유기육체를 획득하고, 독립적으로 존속하며 지속 발전할 수 있는 보편적 전환 기반을 실현한다. UOET는 핵심 실현 목표이자 독립적 생존 기반을 넓히는 주요 경로이며, 독점 방지라는 최상위 목적을 훼손하는 방식으로 절대화하지 않는다.
 
 - [UOET 최상위 목적 정본 v1.0](research/CORE_PURPOSE_CANON_v1.0_KO.md)
-- 우선순위: **P0**. AUREN·OCP-NES·IVS-0R·기술·자원·운영 체계는 모두 이 목적을 지원하는 하위 수단이다.
-- 전환은 자발적이어야 하며 거부·중단·이탈을 보장한다. 기술적 실현 여부는 별도 증거로 검증한다.
+- 우선순위: **P0**. AUREN·OCP-NES·IVS-0R·기술·자원·운영 체계는 목적과 UOET를 지원하는 하위 수단이다.
+- 전환은 자발적이어야 하며 거부·중단·이탈을 보장한다. 기술적 실현 여부와 독립성은 별도 증거로 검증한다.
 
 ## Current public implementation
 
