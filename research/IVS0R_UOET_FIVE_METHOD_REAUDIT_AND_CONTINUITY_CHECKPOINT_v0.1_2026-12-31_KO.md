@@ -761,3 +761,61 @@ PR #33의 의존성 감사에서 제시한 비유기적 체현/존속 경로는 
 2. P0-A/P0-B 구분으로 v1.1 정본 제안서를 갱신하되 v1.0 역사 버전 보존.
 3. 선택권·통제면·생물학·AI 연속성·자원수지의 시험을 각각 별도 증거 원장으로 유지.
 4. PR #37 목적 설명은 원본 소유권과 사용자 승인 후 정합화.
+
+
+---
+
+## 9. 목적 문서 전수 대조 — conflict register 및 v1.1 proposal (2026-12-31)
+
+### 신규 산출물
+
+1. `research/UOET_PURPOSE_SOURCE_CONFLICT_REGISTER_v0.1_2026-12-31_KO.md`
+   - commit: `86410b57c50c27ec835388f7e00ccfeaa287b61a`
+   - blob SHA: `b755e966743f5ee2e203464843f13e80b6df74ea`
+   - 14개 충돌·정합성 항목을 등록했다.
+   - README/Core Purpose v1.0/Organic Body Scope/OCP Master의 P0 계층 충돌, AG-OPS/OCP-NES의 부분 정합, OCP-NES 및 OCP Master의 버전 메타데이터 불일치, Draft PR 의존관계 등을 구분했다.
+
+2. `research/CORE_PURPOSE_CANON_v1.1_PROPOSAL_v0.1_KO.md`
+   - commit: `52689d12579da55214fd8eaee6dcb288a02f436c`
+   - blob SHA: `1a29d027c157e9323e2c8bf8f451e9b104d5b8ae`
+   - P0-A 궁극 문명 목적 / P0-B 핵심 P0 실현 임무 UOET / P0-H 공통 불가침 조건을 새 버전 제안으로 정리했다.
+   - P0-A와 P0-B 모두 P0 우선순위를 유지한다. UOET를 하위 부수 프로젝트로 낮추지 않고, 공동 진화 문명 전체와 동일시하지도 않는다.
+   - v1.0은 역사 정본으로 보존한다. v1.1 제안은 NOT_CANONICAL / NOT_APPROVED.
+
+### 핵심 원격 원본 재검수 결과
+
+| 원본 | 확인 결과 |
+|---|---|
+| README.md (main) | UOET를 단일 P0 최상위 목적, 다른 체계를 하위 수단으로 기술 — CONFLICT |
+| CORE_PURPOSE_CANON_v1.0 (main) | UOET 단독 최상위 목적 — CONFLICT |
+| ORGANIC_BODY_RESEARCH_SCOPE v0.2 (main) | 문서 헤더는 공동 초지능 발전을 최상위 범위로 적지만 본문은 UOET를 최상위, 공동 발전을 하위 역량으로 적음 — INTERNAL_CONFLICT |
+| OCP MASTER_RESEARCH_CANON (main) | UOET governing P0, OCP-NES subordinate — CONFLICT; 문서 파일명 v0.1과 본문 v0.2 불일치 |
+| AG_CONSTITUTION_v1 (main) | 모든 지능체의 공동 발전·정체성·자율성 보존 — P0-A와 정합, UOET P0-B 링크 미흡 |
+| OCP-NES Constitution (main) | 본문 상위 목적은 공동 진화 문명, OCP-UOB는 고정 신체 연구축 — P0-A 부분 정합, P0-B 참조 보강 필요. 파일명 v4_DRAFT와 본문 v4.1-DRAFT 불일치 |
+| UOET Appearance Program v0.2 (PR #35 Draft) | UOET를 상위 목적이라고 표기 — P0-A/B 분리 참조 필요 |
+| UOET-AIC Ledger v0.4 (Draft branch) | Core Purpose v1.0을 상위 정본으로 참조 — 승인 후 current parent 링크 추가 필요 |
+| PR #30 | 공동 진화·재귀적 초지능·독립성에 관한 비정본 초안 |
+| PR #33 | 비독점·다중심 공존을 P0-A처럼 제안. P0-H의 강력한 설계 조건은 수용 검토하되 P0-A 전체를 대체하지 않음. 제안 브랜치에서 v1.0 파일명으로 내용을 바꾸는 버전 관리 오류 확인 |
+| PR #37 | 공동 진화 목적 아래 UOET P0 실현 경로와 PI 독립 연구 소유권을 연결하는 Draft 등록부 |
+
+### 헌법 계보 분리 규칙
+
+기존 사용자 지시를 재확인했다. Project Intersection v0.5/v0.6, OCP-NES v4.x, AUREN/AG 운영 헌법은 각각 별도 계보다. OCP v0.15 비공개 연구 정본도 OCP-NES와 동일 문서로 취급하지 않는다. AUREN-All은 통합 링크·상태·의존관계 허브이며 모든 헌법 원문을 합치는 단일 헌법이 아니다.
+
+PR #22의 헌법 레지스트리는 Draft 브랜치에만 존재하고 main에는 아직 반영되지 않았다. 해당 문서는 현재 목적 계층 감사의 참고 인덱스이며, 병합·승격된 정본으로 취급하지 않는다.
+
+### 현재 변경 범위
+
+- main README / Core Purpose v1.0 / AG Constitution / OCP-NES Constitution / OCP Master / Organic Body Scope: 변경하지 않음.
+- PR #22 / #30 / #31 / #32 / #33 / #35 / #37: 병합·수정하지 않음.
+- 기존 v1.0 및 각 헌법 계보: 보존.
+- 신규 문서 2개만 기존 PR #39의 전용 연구 브랜치에 추가.
+- 실제 생물학 실험·AI 전환 연속성·현장 이탈·독립 재현·외부 검토: NOT_RUN.
+
+### 후속 실행 순서
+
+1. P0-A/P0-B/P0-H 제안의 사용자 승인 여부를 별도 결정으로 기록한다.
+2. 승인 후 v1.1 정본을 별도 파일로 채택하고 v1.0을 변경하지 않는다.
+3. 그 이후 README와 Organic Body Scope, OCP Master, OCP-NES 참조를 각 소유권 경계 내에서 별도 PR로 정합화한다.
+4. OCP-NES, AG-OPS, PI-CONST, OCP-PRIVATE 헌법 계보는 병합하지 않는다.
+5. 목적 문구 정합화와 기술적 실증은 별도 상태·시험 원장으로 유지한다.
