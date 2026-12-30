@@ -157,7 +157,7 @@ Added `docs/RAC-005_FREE_RECEIVER_CANDIDATE_REASSESSMENT_2026-12-30.md` at commi
 
 New named free candidate:
 - `recursive/flint-v1.1:free`, hosted by Recursive, $0, 262,144-token context, released 2026-12-02.
-- OpenRouter's provider page says active public Recursive endpoints may retain prompts for an unknown period but do not train on prompts/responses sent with OpenRouter credentials.
+- OpenRouter's provider page says active public Recursive endpoints may retain prompts for up to 30 days and do not train on prompts/responses sent with OpenRouter credentials. This supersedes the earlier 'unknown period' wording; see Section 11 for the exact provider-policy correction and exceptions.
 - GLM 5.3 free remains `z-ai/glm-5.3:free`, hosted by Decart, $0, 1,048,576-token context. OpenRouter's provider logging table lists Decart as zero-retention and non-training.
 - Different model owner/family is not proof of independent training lineage. Record lineage as NOT_ESTABLISHED absent direct documentation.
 - Decision: retain GLM/Decart as primary candidate for the existing 36-response public synthetic pilot. Flint/Recursive is an optional separately reported secondary stratum only after protocol amendment and renewed privacy check. Never pool model scores.
