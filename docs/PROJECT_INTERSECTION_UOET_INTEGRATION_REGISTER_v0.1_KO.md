@@ -160,8 +160,8 @@
 - E009: PROJECT_V3_RESIDUAL_SURVIVES = FALSE; 프로젝트 자체 합성 결과, 외부 독립 검증 아님.
 - E010: EXPLORATORY / SELF-RUN SYNTHETIC / POSTHOC / NOT_PRE-REGISTERED / NOT_INDEPENDENT_VALIDATION.
 - UOET G0–G6: 설계 게이트이며 전신 생물학적 PASS 아님.
-- AIC-05/AIC-06와 PI 시험의 ID 수준 중복 검수: NOT_RUN.
-- SIR-01과 PI의 완전한 시험 교차표: NOT_RUN.
+- AIC-05/AIC-06 × E-OCP-011 × SIR-01의 초안 교차표: 작성. 원래 AIC 세부 규격 회수와 시험 ID 수준의 EXACT/PARTIAL 중복 판정: NOT_RUN.
+- SIR-T01~T12와 PI 시험의 완전한 관측변수·실패판정 교차 검수: NOT_RUN.
 - 독립 외부 재현: NOT_ESTABLISHED.
 
 **통합 한 줄:** UOET는 무엇을 실현할지 정하고, Project Intersection은 그 실현 과정에서 어떤 지능체도 지배·착취·강제·배제되지 않고 독립적으로 존속할 수 있는 조건과 실패를 검증한다. 두 프로그램은 하나의 공동 진화 목표를 지원하되, 서로의 증거를 대신하지 않는다.
