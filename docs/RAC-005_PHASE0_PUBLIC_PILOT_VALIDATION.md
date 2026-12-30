@@ -37,6 +37,7 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | Receipt artifact | PASS | Artifact `18197186553`, 700-byte ZIP, SHA-256 `6217c55cfb20d650d3102ef3ac84dea0c9fce9aa757d88ab5b9d47ff73d439bf`; [download from run #10](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908/artifacts/18197186553); expires 2027-03-30 |
 | Durable receipt copy | PASS | `docs/receipts/RAC-005_PHASE0_RECEIPT_RUN_52645529908.json`; Git blob `f11e7e1739cde25a4efe281f05f5275b63a86a62`; 985 bytes in the downloaded artifact copy; local SHA-256 `c4a753db65cf8a06d983aff1a643d78fbffc0fe037ca14cf440f1fb472f90383` |
 | Final-head verification rerun | PASS | [Run #24](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645905226) checked out final PR head `41b48a76b92c7750e55f19f2deaa7cc192df0ddd`; validator, 7 tests, and artifact upload all succeeded. Artifact `18195649197`, ZIP SHA-256 `3dffa5e6e018d8045e2db689d1ec68c8cd3f128f554edad8bcf5fc0b60a065d8`; extracted receipt SHA-256 matches durable copy: `c4a753db65cf8a06d983aff1a643d78fbffc0fe037ca14cf440f1fb472f90383` |
+| Final workflow configuration verification | PASS | [Run #30](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52646154180) on commit `7e60f29d506e6ff15ba8ea8b163571230c721daa`; all 7 tests, exact-fixture CLI, receipt upload, and artifact creation succeeded after path-filter optimization. Artifact `18198121231`, ZIP SHA-256 `2940b305a2be4305259348c1970efecea84476fc492e9069e72cc3099d066a26` |
 | Local container clone | BLOCKED, superseded | Local DNS could not resolve github.com; GitHub-hosted runner subsequently checked out the exact commit and ran all tests successfully |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
@@ -54,8 +55,8 @@ The local contract-equivalent test used a reconstructed representation of the pu
 ## 4. IVS-0R disposition
 
 - Fixture, validator, and exact CI receipt artifacts: present and remotely read back; receipt also preserved in Git for durability.
-- Exact GitHub-hosted execution of all seven regression tests: PASS (run #10 and final-head rerun #24).
-- Exact-fixture CLI receipt generation and artifact upload: PASS (run #10 and final-head rerun #24); downloaded run #24 receipt hash matches the Git-preserved JSON byte-for-byte.
+- Exact GitHub-hosted execution of all seven regression tests: PASS (runs #10, #24, and #30).
+- Exact-fixture CLI receipt generation and artifact upload: PASS (runs #10, #24, and #30); downloaded run #24 receipt hash matches the Git-preserved JSON byte-for-byte. Run #30 confirms the final path-filtered workflow configuration.
 - Receipt generation and artifact upload in the enhanced workflow: PASS.
 - Model execution and answer-quality evaluation: NOT_RUN.
 - Phase 0 overall: PASS for fixture integrity, privacy-pattern screening, exact CLI execution, and seven regression tests. The wider RAC-005 benchmark remains PARTIAL PASS because model transfer, answer-quality scoring, retrieval evaluation, and independent reproduction have not run. No performance improvement or production readiness is claimed.
