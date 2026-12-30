@@ -164,3 +164,32 @@ New named free candidate:
 - No inference tool was found in the inspected connected plugin/tool inventory. No account, key, request, or paid action was created; no data was submitted.
 - Candidate discovery/policy comparison: PASS (source review only). GLM and Flint inference: NOT_RUN. Lineage independence: NOT_ESTABLISHED. Scoring/adjudication: NOT_RUN.
 - RAC-005 overall remains PARTIAL PASS; PR #26 remains open/draft/unmerged.
+
+
+## 11. Provider-policy correction and manual scoring infrastructure (2026-12-30)
+
+### Provider-policy correction
+Reopened the exact current OpenRouter model/provider pages and official rate-limit documentation. Updated the candidate reassessment document at commit `d67091c5dbf5c51e6b8176be50c3bb81cc355677`, blob `d5525f22e6bce264732be1abb341624c1519457a`.
+
+Correction to Section 10 / earlier candidate note:
+- Recursive public endpoints using OpenRouter credentials may retain prompts **up to 30 days**, and do not train on prompts/responses. Earlier wording "unknown period" was inaccurate.
+- Decart public endpoints using OpenRouter credentials do not routinely retain prompts/responses (ZDR), subject to safety/abuse, user-enabled logging, and legal exceptions.
+- Exact current model pages each show one provider: Flint 1.1 free → Recursive; GLM 5.3 free → Decart. Both currently list $0 input/output.
+- Official free-variant cap below $10 lifetime credits purchased: 20 requests/minute and 50 requests/day. At/above the threshold, 1,000/day. No credits are to be purchased. Keep paid fallback and paid plugins disabled.
+- Official sources: https://openrouter.ai/recursive/flint-v1.1:free ; https://openrouter.ai/z-ai/glm-5.3:free ; https://openrouter.ai/provider/recursive ; https://openrouter.ai/provider/decart ; https://openrouter.ai/docs/guides/privacy/provider-logging ; https://openrouter.ai/docs/api_reference/limits
+
+### Manual scoring infrastructure
+Added:
+- `docs/RAC-005_MANUAL_SCORING_LEDGER_v0_1.csv` (36 rows: H01–H12 × B0/B1/B2), commit `33abe3aaeea40c970f1acb9b0a97819ee57ad81a`.
+- `docs/RAC-005_MANUAL_SCORING_RULES_v0_1.md`, commit `ee4851fb90565957b79e97055fc7729fe2357222`.
+
+The scoring design requires frozen raw outputs, exact hashes, blind condition labels where feasible, atomic required-assertion scoring, separate forbidden-assertion and critical-failure reporting, exact quote evidence, and independent adjudication. No model grades itself. One run per case/condition remains a feasibility pilot only; no statistical winner claim.
+
+### Updated status
+- Provider policy source review and correction: PASS (documentation review only).
+- 36-row scoring ledger and scoring rules prepared: PASS (template only).
+- Receiver inference / raw responses: NOT_RUN.
+- Gold scoring: NOT_RUN.
+- Independent adjudication: NOT_RUN.
+- No account, API key, inference request, credit purchase, or external data submission occurred.
+- RAC-005 remains PARTIAL PASS. PR #26 remains open/draft/unmerged.
