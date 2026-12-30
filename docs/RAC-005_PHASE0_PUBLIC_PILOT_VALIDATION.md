@@ -32,6 +32,7 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | Exact committed script execution against exact GitHub fixture bytes | NOT_RUN | No repository checkout/runtime bridge was available in this run |
 | Regression tests and workflow files | PRESENT | `tests/test_rac005_public_pilot.py`; read-only workflow `.github/workflows/rac005-public-pilot.yml` with `contents: read` only |
 | GitHub Actions run | NOT_RUN | No push- or pull_request-triggered run was returned for workflow commit `19a2ae6c3e40ddff08e610b041d59591a650b9e0` |
+| Clean checkout and exact local test execution | BLOCKED | `git clone` attempted against the public repository; runtime DNS resolution failed (`Could not resolve host: github.com`), so the committed test suite could not be executed in this container |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
 
@@ -55,4 +56,4 @@ The local contract-equivalent test used a reconstructed representation of the pu
 
 ## 5. Next required execution gate
 
-Obtain a GitHub Actions run for the read-only workflow, confirm all seven regression tests pass against the exact checked-in fixture, and retain stdout and receipt bytes. Only after that should the locked H01-H12 cases be run through B0-B4 with frozen prompts, model identifiers, token budgets, and raw receipts. Keep the private AUREN dataset out of Git and out of this public pilot.
+Restore a runtime path to GitHub or obtain a GitHub Actions run for the read-only workflow; confirm all seven regression tests pass against the exact checked-in fixture, and retain stdout and receipt bytes. The present execution environment cannot resolve github.com, and the connected GitHub tools expose run lookup but no workflow-dispatch action. Only after that should the locked H01-H12 cases be run through B0-B4 with frozen prompts, model identifiers, token budgets, and raw receipts. Keep the private AUREN dataset out of Git and out of this public pilot.
