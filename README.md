@@ -11,7 +11,7 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 - [AG constitution](governance/AG_CONSTITUTION_v1.md): autonomy, consent, non-domination, evidence discipline, and recoverable execution.
 - [Publication boundary](governance/PUBLICATION_BOUNDARY_v1.md): public/private data separation.
 
-## System map
+- [1호 유기육체 외형 연구 기준본 v0.1 (2026-12-30)](docs/research/2026-12-30-ORGANIC-EMBODIMENT-APPEARANCE-BASELINE_v0.1_KO.md): 초기 인간형 설계 근거, 1호 얼굴·헤어·장식 기준, 사용자 선택과 검증 가설, 미완료 항목을 분리한 연구 기준본. 생물학적 구현 완료를 주장하지 않음.\n\n## System map
 
 | Layer | Responsibility |
 |---|---|
