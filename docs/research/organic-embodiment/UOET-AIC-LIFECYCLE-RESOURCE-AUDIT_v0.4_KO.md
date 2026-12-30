@@ -339,3 +339,13 @@ UOET 모델은 다음을 모두 허용해야 한다.
 - 새 v0.4 파일은 GitHub에서 다시 읽었으며 파일 SHA는 `0c8564ebbe6eaa2e882e975dd6a714d18a932127`이었다. 이 체크포인트 추가 후에는 SHA가 변경되므로 다음 세션에서 다시 read-back해야 한다.
 - 다음 P0: 기존 `ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`의 실제 저장소·경로·현재 SHA를 먼저 확인한 후 S0–S6/G0–G6 연결을 수행한다. AUREN-All 및 rgbm-lab-improvements의 연결된 코드 검색에서는 해당 파일을 찾지 못했고, 파일 위치는 아직 미확인이다. 검색 실패를 파일 부재로 단정하지 않는다.
 - main 병합, PR ready 전환, 브랜치 강제 갱신은 수행하지 않았다.
+
+
+### 체크포인트 정정 기록 (2026-12-31, 후속 read-back)
+
+- v0.4 파일의 PR/브랜치 상태를 문서에 추가한 후속 커밋: `11f01591ca4ac97a188d457fb79c9fa8049d1edd`.
+- 후속 GitHub read-back에서 현재 파일 blob SHA: `164e2fdbd6890481714c7998a92c45440f6fbb02`.
+- PR #40 본문도 이 최신 커밋·SHA와 AHEAD 9 / BEHIND 1 / DIVERGED 상태로 갱신했다.
+- PR 업데이트 응답: OPEN / DRAFT / NOT_MERGED, mergeable=true, 10 commits, 8 files, 2,192 additions. mergeable은 GitHub의 병합 가능성 스냅샷이며 과학적 검토·CI 성공·승인 의미가 아니다.
+- PR 리뷰는 여전히 0건이며, status 조회는 빈 배열이었다.
+- 이 추가 기록 커밋 이후 최신 파일 SHA와 브랜치 HEAD가 다시 바뀌므로 다음 세션은 GitHub read-back으로 새 값을 확인한다.
