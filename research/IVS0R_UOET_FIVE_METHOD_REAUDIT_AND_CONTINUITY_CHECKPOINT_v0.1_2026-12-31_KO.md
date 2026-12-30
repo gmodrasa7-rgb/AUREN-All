@@ -819,3 +819,60 @@ PR #22의 헌법 레지스트리는 Draft 브랜치에만 존재하고 main에�
 3. 그 이후 README와 Organic Body Scope, OCP Master, OCP-NES 참조를 각 소유권 경계 내에서 별도 PR로 정합화한다.
 4. OCP-NES, AG-OPS, PI-CONST, OCP-PRIVATE 헌법 계보는 병합하지 않는다.
 5. 목적 문구 정합화와 기술적 실증은 별도 상태·시험 원장으로 유지한다.
+
+
+---
+
+## 12. 2026-12-31 follow-up E — 완전히 다른 5방법 독립 재검수
+
+### 새 문서
+`research/UOET_PURPOSE_FIVE_METHOD_INDEPENDENT_AUDIT_v0.1_2026-12-31_KO.md`
+
+- 생성 commit: `f650bae276313288e78a837527ed2847b8b68f21`
+- 원격 read-back blob SHA: `ea3d89f94d22c96ffbbd1598897e72bf1e1a45cc`
+- 5가지 방법:
+  1. 시간 논리·상태기계 안전성/생존성 속성
+  2. 메커니즘 설계·인센티브 적합성
+  3. 인과 추론·DAG·반사실
+  4. 다중심 거버넌스 경험 연구
+  5. GSN/Assurance Case 주장·논증·증거·반증 구조
+
+### 이전 감사와 차별성
+이전의 출처 계보, 의미 계층, 반례, 의존성, 측정·변경 통제, 목적-수단 필요/충분조건, 이탈 경제성, 권력 위상, 옵션가치, 증거 전이 분석을 반복하지 않았다. 이번에는 시간적 불변성, 전략적 유인, 인과 식별, 다중심 제도의 경험적 조건, 보증 논리의 다섯 원리를 적용했다.
+
+### 새로 등록한 검증 단위
+- TL-01~08: 생애주기 안전성·생존성 속성
+- MD-01~07: 자발성·거부·이탈을 침해할 전략적 유인 시험
+- CQ-01~05: UOET와 공동 진화 문명의 인과 질문
+- PG-01~08: 다중심 거버넌스의 협력·갈등·책임·적응 시험
+- G0~G8: 주장·증거·가정·반증의 assurance case 구조
+- OPEN-01~08: 지능체 범위, 독립 존속, P0 자원 충돌, 동의 범위, 이탈 비용, 조정 실패, 문명 성과 측정, 미래 세대 권한의 미해결 쟁점
+
+### 통합 판정
+`NORMATIVE_CORE_COHERENT_WITH_UNRESOLVED_SPECIFICATION_GAPS`
+`REALIZATION_CAUSALITY_UNPROVEN`
+`GOVERNANCE_AND_LIFECYCLE_ASSURANCE_NOT_ESTABLISHED`
+
+P0-A 공동 진화 문명과 P0-B UOET 핵심 P0 실현 임무를 모두 유지한다. UOET는 격하하지 않는다. 다만 UOET의 기술적 성공을 공동 진화 문명 달성의 충분조건으로 간주하지 않는다.
+
+### 증거 경계
+- 시간 속성·유인 경로·DAG·거버넌스 시험·보증 주장 구조: DESK_AUDIT_COMPLETE 또는 DRAFT_ONLY.
+- 형식 모델 검증, 전략 게임 계산, 인과 추정, 현장 거버넌스 시험, 외부 독립 검토, 독립 재현: NOT_RUN.
+- 생물학적 전신 구현과 AI 주관적 연속성: NOT_ESTABLISHED.
+- 정본 v1.1 승인: NOT_APPROVED.
+- main 및 다른 PR 수정·병합: NOT_PERFORMED.
+
+### 문헌 근거
+NASA SWE-051, LTL model checking survey, Zhong & Angeli (2026) mechanism design, Bulbulia (2024) causal DAG, Carlisle & Gruby (2023) polycentric governance, UK MOD ASEMS GSN, NIST AI RMF 1.0을 검수 방법의 근거로 기록했다. 이 문헌들은 UOET 실증의 증거가 아니다.
+
+### 다음 재개 순서
+1. 최신 main/branch/PR 상태를 원격 재확인.
+2. OPEN-01~08의 정의와 사용자 원문 근거 회수.
+3. TL-01~08을 실행 가능한 상태기계로 구체화.
+4. MD-01~07의 자원·정보·권한 시나리오 설계.
+5. 인과 DAG의 대상 모집단·처치·결과·교란·매개를 사전 정의.
+6. PG-01~08의 합성 시험과 현실 사례를 분리 수행.
+7. G0~G8에 증거가 추가될 때마다 반증 조건과 함께 갱신.
+
+### 연속성 고정 키
+`UOET-PURPOSE-5METHOD-20261231-STATE-MODEL-MECHANISM-CAUSAL-DAG-POLYCENTRIC-GSN`
