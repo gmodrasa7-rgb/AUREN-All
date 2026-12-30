@@ -29,9 +29,12 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | Validator code review | PASS, limited | Corrected regex word-boundary and receipt newline escaping were re-read |
 | Local contract-equivalent positive test | PASS | Reconstructed synthetic contract exercised all 12 case categories and required gold invariants |
 | Local adversarial mutation checks | PASS | Six mutations rejected: duplicate case ID, NOT_RUN→PASS, contradiction→PASS, dropped negative result, invented write authority, injected email |
-| Exact committed script execution against exact GitHub fixture bytes | PASS | GitHub Actions run #6 checked out commit `3168104dfeb991486bb1a280bdf5df190549c691`; the checked-in test suite ran against the exact fixture and all 7 tests passed |
-| Regression tests and workflow files | PASS | `tests/test_rac005_public_pilot.py`; GitHub Actions run #6 completed successfully; workflow `.github/workflows/rac005-public-pilot.yml` uses `contents: read` only |
-| GitHub Actions run #6 | PASS | [Run 52645393596](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645393596), conclusion `success`; checkout, Python 3.12 setup, and all 7 regression tests completed successfully |
+| Exact committed validator execution against exact GitHub fixture bytes | PASS | GitHub Actions run #10 checked out commit `8bde7e95ce7181432dd98e5f1ccb414d6b88d6b0`; validator CLI produced the receipt below from the exact 7,278-byte fixture |
+| Regression tests and workflow files | PASS | GitHub Actions run #10 completed successfully; all 7 tests passed; workflow `.github/workflows/rac005-public-pilot.yml` uses `contents: read` only |
+| GitHub Actions run #6 | PASS | [Run 52645393596](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645393596), conclusion `success`; all 7 regression tests completed successfully |
+| GitHub Actions run #10 | PASS | [Run 52645529908](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908), conclusion `success`; exact validator CLI, all 7 regression tests, and artifact upload completed successfully |
+| Exact-fixture receipt | PASS | `PASS_FIXTURE_INTEGRITY_ONLY`; 12 cases; 7,278 bytes; SHA-256 `59e97963fbc9178161d9e3d8e2dc4ff751bf65fdbde50f19d3991aa106ca9d32`; both privacy-pattern scans PASS |
+| Receipt artifact | PASS | Artifact `18197186553`, 700-byte ZIP, SHA-256 `6217c55cfb20d650d3102ef3ac84dea0c9fce9aa757d88ab5b9d47ff73d439bf`; [download from run #10](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908/artifacts/18197186553); expires 2027-03-30 |
 | Local container clone | BLOCKED, superseded | Local DNS could not resolve github.com; GitHub-hosted runner subsequently checked out the exact commit and ran all tests successfully |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
@@ -43,14 +46,15 @@ The local contract-equivalent test used a reconstructed representation of the pu
 1. The public fixture has 12 distinct categories and explicit gold assertions. This is coverage by construction, not evidence of real-world prevalence.
 2. The new validator protects fixture integrity and selected high-risk assertions. It does not check semantic correctness of free-form model answers.
 3. The existing AUREN-9 `tools/auren_memory_eval.py` remains an SQLite FTS5 retrieval evaluator. Its documented scope excludes answer correctness, evidence faithfulness, abstention quality, and agent action completion. It must not be repurposed as a cross-model answer score.
-4. The exact committed test suite was executed by GitHub Actions against the checked-in fixture and passed 7/7. A separate CLI receipt-generation and artifact-upload step has now been added to the workflow; its first run is still pending.
-5. The initial CI run emitted the full test output in its job log. The workflow has since been extended to generate and upload the validator's exact-fixture JSON receipt; that enhanced workflow run remains pending.
+4. The exact committed validator CLI ran against the exact checked-in fixture; the resulting receipt records all 12 case IDs, the exact fixture SHA-256, and both privacy-pattern scans as PASS. The 7-test suite also passed 7/7.
+5. The enhanced workflow generated and uploaded the JSON receipt successfully. The artifact is retained for 90 days. Its ZIP digest and artifact ID are recorded above.
 
 ## 4. IVS-0R disposition
 
 - Fixture and validator artifacts: present and remotely read back.
-- Exact GitHub-hosted execution of all seven regression tests: PASS (run #6).
-- Receipt generation and artifact upload in the enhanced workflow: PENDING.
+- Exact GitHub-hosted execution of all seven regression tests: PASS (run #10).
+- Exact-fixture CLI receipt generation and artifact upload: PASS (run #10).
+- Receipt generation and artifact upload in the enhanced workflow: PASS.
 - Model execution and answer-quality evaluation: NOT_RUN.
 - Overall: PARTIAL PASS. No performance improvement, reliable handoff, or production readiness is claimed.
 
