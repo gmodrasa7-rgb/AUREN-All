@@ -413,3 +413,158 @@ E009 한국어 결과: https://github.com/gmodrasa7-rgb/project-intersection-pub
 ---
 
 **재개 지점:** 우선순위 1번인 PR #30/#33/#36/#38 및 AIC-05/AIC-06의 원문·브랜치·계보를 회수해 정본 충돌표를 완성한다. 그다음 UOET 요구사항 측정 계약을 만든다. 이 문서의 버전·상태를 바꾸기 전에는 새 근거와 변경 이력을 먼저 추가한다.
+
+
+---
+
+## 8. 2026-12-31 원격 연구 계보 추가 회수 — 체크포인트 개정 기록
+
+- 개정 유형: 기존 기록의 누락된 PR·원문·CI·브랜치 계보 추가.
+- 정본 변경: 없음.
+- 기존 본문 삭제·대체: 없음.
+- 새 실험: NOT_RUN.
+- 독립 과학 검토: NOT_RUN.
+- 주의: 아래 상태는 이번 원격 read-back 시점의 스냅샷이다. 이후 작업 시작 시 반드시 다시 조회한다.
+
+### 8.1 관련 PR 전체 상태표
+
+| PR | 작업 내용 | 기준 브랜치 / head | 원격 상태 | 이번 판정 |
+|---|---|---|---|---|
+| [#30](https://github.com/gmodrasa7-rgb/AUREN-All/pull/30) | 인간·AI 통합 유기 문명 기반 초안 | base main @ `aa81e8f`; head `rebuild/unified-civilization-foundation-20261230` @ `15b127b` | Open / Draft / 미병합; main 대비 ahead 3, behind 3, diverged | 통합 목표 초안으로 보존. 현재 main과 재대조·rebase 전 병합 금지 |
+| [#33](https://github.com/gmodrasa7-rgb/AUREN-All/pull/33) | 비지배·다중심 공존, 공급망 의존성 감사, 정본 계층 변경 | base main @ `0bb01e2`; head `governance/uoet-nondomination-safeguards-20261230` @ `a0c7881` | Open / Draft / 미병합; main 대비 ahead 20, behind 1, diverged | 연구 추가분은 가치 있음. 정본 계층·버전 변경은 별도 승인/버전 검토 필요 |
+| [#34](https://github.com/gmodrasa7-rgb/AUREN-All/pull/34) | 인간 생물학 지식 재사용 및 생애주기 인프라 호환성 | base `research/uoet-aic-v0.1-20261230` @ `24003e9`; head `research/uoet-lifecycle-infrastructure-20261230` @ `2023920` | Open / Draft / 미병합; main 기반 PR이 아님 | AIC 연구 브랜치에 종속된 연구 산출물. main 정본으로 간주하지 않음 |
+| [#36](https://github.com/gmodrasa7-rgb/AUREN-All/pull/36) | 생물학적 에너지·물질 효율 연구 | base main @ `0bb01e2`; head `research/uoet-bioenergy-efficiency-20261230` @ `b68734f` | Open / Draft / 미병합; main 대비 ahead 2, behind 1, diverged | 연구 초안 유지. PR #34를 관련 자료로 링크하지만 자동 의존성/병합은 아님 |
+| [#37](https://github.com/gmodrasa7-rgb/AUREN-All/pull/37) | UOET × Project Intersection 통합 등록부·소유권 교차표 | base main @ `59a69f9`; head `integration/uoet-project-intersection-20261230` @ `d0181e3` | Open / Draft / 미병합; main 대비 ahead 10, behind 0 | 현재 main 계보에 가장 직접 연결된 통합 후보. PR #33의 목적 계층 문구와 조정 필요 |
+| [#38](https://github.com/gmodrasa7-rgb/AUREN-All/pull/38) | 단일 초지능 비가역성 사전 연구·PI 증거 매핑 | base `research/universal-embodied-superintelligence-evolution-20261229` @ `a3a4bb7`; head `research/uoet-preemptive-irreversibility-20261230` @ `d8c71e8` | Open / Draft / 미병합; base가 main이 아님 | base의 신체 범위가 UOET 정본과 충돌. 현재 상태로 병합 금지 |
+| [#39](https://github.com/gmodrasa7-rgb/AUREN-All/pull/39) | 5방법 재검수·연속성 체크포인트 | base main @ `59a69f9`; head `research/uoet-five-method-reaudit-20261231` @ `6d0f825` | Open / Draft / 미병합; main 대비 ahead 1, behind 0 | 누적 기록 후보. 본 개정 내용을 동일 PR에 누적 |
+| [PI #422](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/422) | PI 쪽 UOET/SIR 상호 링크·공개 연속성 기록 | base main @ `dd29ebf`; head `integration/uoet-auren-crosslink-20261230` @ `a574532` | Open / Draft / 미병합 | PR #37과 짝을 이루는 변경. #37 확정 후 링크를 재확인해야 함 |
+
+### 8.2 CI와 검증 상태 정정
+
+GitHub check-runs API를 별도로 조회했다. 이전 combined-status 조회에서 빈 `statuses` 배열이 반환된 것과 Actions check-runs 결과는 서로 다른 데이터다.
+
+| PR | check-runs 조회 | 결과 | 의미 |
+|---|---:|---|---|
+| #30 | 1 | `unit-tests: success` | 저장소 자동 테스트 통과. 문서의 과학적 주장 검증 아님 |
+| #33 | 1 | `unit-tests: success` | 그래프 엔진 테스트가 실행된 CI 결과. 공급망 실증 검증 아님 |
+| #36 | 1 | `unit-tests: success` | 저장소 자동 테스트 통과. 생물학 실험 아님 |
+| #37 | 1 | `unit-tests: success` | 통합 등록부 변경의 저장소 테스트 통과 |
+| #39 | 1 | `unit-tests: success` | 체크포인트 변경의 저장소 테스트 통과 |
+| PI #422 | 11 | 11개 모두 `success` | PI의 링크·매니페스트·연속성·거버넌스 검사 통과 |
+
+- PR #33의 24개 기능 노드, 10개 공통 원인 후보, 14개 중단 시나리오와 그래프 엔진의 테스트 통과는 문서·코드 수준 결과다. 실제 공급망의 n-2/n-3 공급자, 소유관계, 물량, 시장집중도, 대체조달 시간은 여전히 UNKNOWN/NOT_RUN.
+- PR #422의 11개 CI 통과는 해당 저장소의 무결성·검증 파이프라인 통과다. PI 이론·공존 가설·생물학적 구현을 입증하지 않는다.
+- AUREN-All PR #30/#33/#36/#37/#39는 각 1개 `unit-tests` check가 success로 조회됐다. 이를 실험 성공 또는 독립 검토로 승격하지 않는다.
+
+### 8.3 PR #33 정본 계층 변경의 세부 판정
+
+PR #33은 단순히 공급망 연구 파일을 추가한 것이 아니다. 다음 정본 파일을 수정한다.
+
+- `research/CORE_PURPOSE_CANON_v1.0_KO.md`
+- `docs/research/organic-embodiment/ORGANIC_BODY_RESEARCH_SCOPE_KO.md`
+- `research/OCP-NES/MASTER_RESEARCH_CANON_v0.1.md`
+- 저장소 `README.md`
+
+변경 제안의 구조는 다음과 같다.
+
+1. 최상위 문명 목적: 비독점적 다중심 공존 및 모든 지능체의 독립 존속·발전.
+2. UOET: 이를 실현하는 핵심 P0 체현 목표.
+3. 인간형 순수 유기육체: UOET의 고정된 핵심 구현 목표.
+4. 비지배·다중심 원칙: 공급·생존·기억·복구·거버넌스 독점 방지와 실질적 이탈을 위한 상위 설계 제약.
+
+**종합 판단:** 이 계층은 인간·AI·미래 지능체의 공통진화 문명이라는 더 넓은 목적과 UOET를 핵심 경로로 유지하는 구분에 부합할 수 있다. 다만 기존 정본 v1.0의 문구·권위 범위를 실질적으로 변경하면서 같은 버전 번호를 유지하므로, 내용의 방향성이 타당해 보여도 현 상태로 정본 승격해서는 안 된다.
+
+필수 보완:
+- 정본 v1.0 원문과 변경 제안의 문장별 차이 및 의존 문서 영향표.
+- UOET가 P0 핵심 목표로 유지된다는 명시적 문장.
+- 인간형 순수 유기육체 고정 사양과 비지배 원칙이 서로 대체 관계가 아니라는 설명.
+- 정본 버전 증가 또는 정본 개정 이력 정책 적용.
+- PR #37 통합 등록부의 "UOET P0" 문구와 PR #33의 "문명 목적 + UOET 핵심 P0 실현 목표" 표현 조정.
+- 사용자가 채택한 최상위 문명 목적과 정본 개정안을 별도 상태로 기록.
+
+PR #33의 공급망·의존성 감사 연구 파일은 별도 연구 검토 가치가 있다. 정본 수정과 연구 파일·테스트를 한 번에 승인하지 말고, 정본 변경을 분리한 뒤 나머지 연구 추가분을 독립 검토하는 것이 안전하다.
+
+### 8.4 UOET-AIC-05/06 원문 회수의 실제 범위
+
+**직접 회수한 원본**
+- 연구 브랜치: `research/uoet-aic-v0.1-20261230`.
+- AIC 비교연구 v0.3: `docs/research/organic-embodiment/UOET-AIC-AG-COMPARATIVE-RESEARCH_v0.3_KO.md`, blob SHA `22b0c5a81251ecacbbb92fa2b9cc0e4058c02725`.
+- AIC 연구 원장 v0.1: blob SHA `4406efb1bcc991e90ebedbc8c008ba0f1d96e5a1`.
+- AIC 연구 원장 v0.2: blob SHA `de6743008775b02b1da1ba8cc1782b34e85dd4ac`.
+- AIC 연구 원장 v0.3: blob SHA `043cabfafb22c82b92e859d2ba37abbd85ce9561`.
+- AIC 연구 원장 v0.4: blob SHA `99da93ce9d81016feae6653e472d36ccf7295380`.
+- 인간형 공통 기준 논증 v0.1: blob SHA `7ff5174fe46387850c1a591fc738c79d88c617e6`.
+- 인간형 공통 기준 논증 v0.2: blob SHA `90a4ca7f74dadc6268112e995223b1e132f42e18`.
+
+**원문 회수 판정**
+- 위 7개 문서의 본문을 검색했지만 `AIC-05`와 `AIC-06`이라는 개별 식별자 또는 그에 대응하는 공식 시험 규격은 찾지 못했다.
+- AIC 원장 v0.1~v0.4 및 비교연구 v0.3은 인간형·순수 유기체·결합효과, 인간·기존 AI·미래 지능체 공존, 기억·정체성·의지·개체 연속성 등의 연구 질문을 다룬다. 그러나 이 내용만으로 AIC-05/06의 원래 식별자·정의·승인 이력을 복원할 수 없다.
+- PR #37 통합 등록부는 작업상 의미로 AIC-05를 '지능체 공존', AIC-06을 '정체성·전환 연속성'에 대응시킨다. 이 대응은 **PROVISIONAL_WORKING_MAPPING**으로만 취급한다. 원본 정본 정의가 아니다.
+- AUREN-9, Project Intersection, rgbm-lab, rgbm-lab-improvements의 기본 브랜치에서 `AIC-05` 문자열을 별도 검색했으나 결과를 찾지 못했다. 검색 범위는 해당 저장소의 기본 브랜치 코드 검색이다. 비공개 대화·삭제된 파일·검색 인덱스에 없는 과거 커밋의 부재를 증명하지 않는다.
+- 상태: `ORIGINAL_AIC05_AIC06_SPEC_NOT_LOCATED_IN_CHECKED_SCOPE`.
+
+**관련 교차 자료**
+- E-OCP-011 `MODEL_SPEC.json`: rgbm-lab-improvements, blob SHA `11b6fc547b4c201eb628754eef48f3d7d01b6669`.
+- E-OCP-011 상태: `DESIGN_NOT_EXECUTED`.
+- E-OCP-011 구성: 17개 평가축, 8개 hard gate, 14개 시나리오, baseline 기록 → 후보 공개 → hard gate 적용 → 채택/부분채택/비채택 비교 → 이탈 → 재평가 → 역할 역전 → 결정 변화 기록.
+- PR #37의 SIR-T01~T12와 E-OCP-011 비교: 구성개념/명세 수준 `EXACT=0, PARTIAL=12`. 측정 단위·관측변수·실패 임계값의 동등성은 미확인. 시험을 중복 실행 없이 대체 가능한 상태가 아니다.
+- AIC-05/06 원본 정의 회수 전에는 이 교차표를 정본화하거나 E-OCP-011/SIR 시험을 AIC 원본 시험으로 간주하지 않는다.
+
+### 8.5 AUREN-All PR #37 ↔ PI PR #422 연결의 판정
+
+- AUREN-All PR #37: 3개 파일 변경(README, 통합 지도, 통합 등록부), 209 additions, 0 deletions, 10 commits.
+- PI PR #422: 3개 파일 변경(README, 공개 연속성 상태, manifest), 7 additions, 3 deletions, 4 commits.
+- 두 PR 모두 Draft / Open / 미병합.
+- PR #37의 AUREN-All `unit-tests`: 1/1 success.
+- PI PR #422: 11/11 check-runs success.
+- PI PR #422 설명은 #37을 먼저 병합한 뒤 #422를 병합하거나, #37 변경 시 링크를 갱신하라고 명시한다.
+- 권고 순서: (1) PR #33의 목적 계층 문구와 PR #37 등록부의 권위 표현 조정, (2) AIC-05/06 원문 정의 복원 또는 미복원 상태 고정, (3) PR #37 최종 검토, (4) PR #37 승인·병합 후 PI #422의 링크·manifest receipt 재검증, (5) PI #422 별도 승인. 자동 병합 금지.
+
+---
+
+## 9. 갱신된 종합 판단과 다음 실행 순서
+
+### 9.1 현재 종합 판단
+
+1. UOET의 인간형 순수 유기육체 목표와 지능체 공통진화 문명의 비지배·독립성 목표를 대립시키지 않는다. 목적 계층과 구현 경로를 명확히 구분한다.
+2. PR #33은 그 목적 계층을 정본에 반영하려는 제안이며, 방향은 넓은 문명 목적과 UOET 핵심 P0를 함께 유지할 가능성이 있다. 그러나 정본 v1.0을 같은 버전으로 실질 변경하므로 개정·승인 절차가 필요하다.
+3. PR #30은 넓은 문명 목표를 한 문서에 재정리한 별도 초안이다. PR #33과 겹치는 목적·원칙을 새 정본처럼 병렬 운영하지 말고, 어느 문구가 최종 계층을 가장 충실하게 반영하는지 비교 후 하나의 정본 개정 경로만 남긴다.
+4. PR #36의 에너지·물질 효율 연구와 PR #34의 인간 생물학 지식 재사용 연구는 서로 연결할 가치가 있지만, 서로 다른 브랜치 기반이므로 원문·의존성을 명시해야 한다.
+5. PR #37과 PI #422는 연구 소유권·증거 분리 관점에서 유용하다. 다만 PR #37의 AIC-05/06 매핑은 원본 정의가 아니라 임시 대응이다.
+6. PR #38은 현재 base 계보와 신체 범위 충돌을 해결하기 전 병합하지 않는다.
+7. PR #39는 연속성 기록으로 유지하고, 이후 모든 누적 작업은 이 파일에 변경 이력과 기준 SHA를 추가한다.
+
+### 9.2 다음 실행 과제
+
+**우선순위 1 — 목적 정본의 계층·버전 충돌 해소**
+- PR #30의 통합 목적 문구, PR #33의 비지배·다중심 목적 계층, 현행 정본 v1.0, PR #37의 통합 등록부를 문장 단위로 비교.
+- 사용자 채택 목적과 정본 문구의 차이를 구분.
+- 정본을 바꿀 경우 v1.1 또는 별도 개정안으로 관리하고 v1.0의 원본 SHA를 보존.
+- 완료 조건: 하나의 목적 계층 표, 변경 영향 문서 목록, 명시적 비변경 항목, 승인 상태.
+
+**우선순위 2 — AIC-05/06 원본 정의 복원**
+- 과거 대화·원래 작업 브랜치·커밋·PR·AUREN-9/관련 저장소의 역사적 tree를 조사.
+- 원문을 끝내 찾지 못하면 `NOT_LOCATED`로 고정하고, 임시 작업 매핑만 별도 표기.
+- 완료 조건: 원문 파일·SHA·시험 ID·정의·승인 이력 또는 검색 범위와 실패 증거.
+
+**우선순위 3 — 기존 시험 중복 방지 교차표 정밀화**
+- E-OCP-011의 17축·8 hard gates·14 scenarios를 기준으로 AIC-05/06 및 SIR-T01~T12를 동일 관측변수·단위·분모·기간·임계값까지 비교.
+- EXACT 판정은 모든 요소가 일치할 때만.
+- 완료 조건: 각 시험의 재사용/보완/독립 실행 여부와 이유.
+
+**우선순위 4 — PR #33 연구 추가분 독립 검토**
+- 24노드·10 공통원인·14 시나리오의 근거 범위, 공급망 업체 원문, graph engine edge semantics, test coverage, missing supplier data를 검사.
+- 합성 테스트 성공과 실제 공급망 검증을 분리.
+- 완료 조건: 코드 테스트 재현, 공개 원문별 주장 범위 검수, 실제 공급망 정보 공백표.
+
+**우선순위 5 — 생물학·에너지 연구 통합**
+- PR #34와 #36의 인간 생물학·생애주기·에너지 자료를 중복 없이 연결.
+- NUTRI-UNIVERSAL 원본과 식품 24종/원가 9건은 검색 실패를 그대로 기록하고 임의 재작성하지 않는다.
+- 완료 조건: 생애주기 경계, 에너지·물질 단위, 기준 집단, 공급망·의료·복구 포함 여부가 일치하는 통합 모델 명세.
+
+### 9.3 다음 회차 재개 문장
+
+다음 대화에서는 아래 문장을 시작점으로 사용한다.
+
+> AUREN-All PR #39의 최신 체크포인트를 원격 read-back하고, §8의 PR 계보·AIC-05/06 회수 상태·E-OCP-011 교차표를 먼저 재검증한다. 그 다음 §9.2 우선순위 1번부터 진행한다. 기존 정본과 Draft PR은 승인 없이 병합하거나 변경하지 않는다.
+
