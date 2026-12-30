@@ -29,10 +29,10 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | Validator code review | PASS, limited | Corrected regex word-boundary and receipt newline escaping were re-read |
 | Local contract-equivalent positive test | PASS | Reconstructed synthetic contract exercised all 12 case categories and required gold invariants |
 | Local adversarial mutation checks | PASS | Six mutations rejected: duplicate case ID, NOT_RUN→PASS, contradiction→PASS, dropped negative result, invented write authority, injected email |
-| Exact committed script execution against exact GitHub fixture bytes | NOT_RUN | No repository checkout/runtime bridge was available in this run |
-| Regression tests and workflow files | PRESENT | `tests/test_rac005_public_pilot.py`; read-only workflow `.github/workflows/rac005-public-pilot.yml` with `contents: read` only |
-| GitHub Actions run | NOT_RUN | No push- or pull_request-triggered run was returned for workflow commit `19a2ae6c3e40ddff08e610b041d59591a650b9e0` |
-| Clean checkout and exact local test execution | BLOCKED | `git clone` attempted against the public repository; runtime DNS resolution failed (`Could not resolve host: github.com`), so the committed test suite could not be executed in this container |
+| Exact committed script execution against exact GitHub fixture bytes | PASS | GitHub Actions run #6 checked out commit `3168104dfeb991486bb1a280bdf5df190549c691`; the checked-in test suite ran against the exact fixture and all 7 tests passed |
+| Regression tests and workflow files | PASS | `tests/test_rac005_public_pilot.py`; GitHub Actions run #6 completed successfully; workflow `.github/workflows/rac005-public-pilot.yml` uses `contents: read` only |
+| GitHub Actions run #6 | PASS | [Run 52645393596](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645393596), conclusion `success`; checkout, Python 3.12 setup, and all 7 regression tests completed successfully |
+| Local container clone | BLOCKED, superseded | Local DNS could not resolve github.com; GitHub-hosted runner subsequently checked out the exact commit and ran all tests successfully |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
 
@@ -43,14 +43,14 @@ The local contract-equivalent test used a reconstructed representation of the pu
 1. The public fixture has 12 distinct categories and explicit gold assertions. This is coverage by construction, not evidence of real-world prevalence.
 2. The new validator protects fixture integrity and selected high-risk assertions. It does not check semantic correctness of free-form model answers.
 3. The existing AUREN-9 `tools/auren_memory_eval.py` remains an SQLite FTS5 retrieval evaluator. Its documented scope excludes answer correctness, evidence faithfulness, abstention quality, and agent action completion. It must not be repurposed as a cross-model answer score.
-4. The exact committed validator has not yet been executed against the exact checked-in fixture in a repository runtime. Therefore Phase 0 is not a full PASS.
-5. No private conversation, qrels, SQLite database, credential, external write, or model provider call was used.
+4. The exact committed test suite was executed by GitHub Actions against the checked-in fixture and passed 7/7. A separate CLI receipt-generation and artifact-upload step has now been added to the workflow; its first run is still pending.
+5. The initial CI run emitted the full test output in its job log. The workflow has since been extended to generate and upload the validator's exact-fixture JSON receipt; that enhanced workflow run remains pending.
 
 ## 4. IVS-0R disposition
 
 - Fixture and validator artifacts: present and remotely read back.
-- Positive and adversarial contract-equivalent checks: PASS.
-- Exact committed script execution: NOT_RUN.
+- Exact GitHub-hosted execution of all seven regression tests: PASS (run #6).
+- Receipt generation and artifact upload in the enhanced workflow: PENDING.
 - Model execution and answer-quality evaluation: NOT_RUN.
 - Overall: PARTIAL PASS. No performance improvement, reliable handoff, or production readiness is claimed.
 
