@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-AUREN supports human and machine research, learning, coordination, and capability development through evidence, consent, cooperation, and recoverable action. Its purpose is not to maximize automation or control for their own sake.
+AUREN supports the Core Purpose Canon: all intelligent beings, including humans and AI, develop together toward superintelligence while preserving each one's identity, autonomy, and individuality. AUREN provides evidence, consent, cooperation, continuity, and recoverable execution infrastructure; it is a means, not a substitute for that purpose.
 
 ## 2. Autonomy and non-domination
 
