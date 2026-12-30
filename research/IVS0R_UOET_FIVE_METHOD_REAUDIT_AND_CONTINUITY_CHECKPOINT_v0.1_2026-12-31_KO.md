@@ -632,3 +632,23 @@ PR #33의 의존성 감사에서 제시한 비유기적 체현/존속 경로는 
 - PR #37 통합 등록부의 UOET P0 표현을 P0-C/P0-U 구조에 맞춰 조정한 뒤 PI PR #422의 링크를 확정한다.
 - 사용자가 이미 채택한 상위 목적과 문서상 표현의 정확한 일치 여부를 마지막으로 확인하기 전에는 어떤 PR도 병합하지 않는다.
 
+
+
+---
+
+## 11. AIC-05/06 원본 정의 회수 5방법 재검수 누적 (2026-12-31)
+
+후속 감사 문서:
+`research/UOET_AIC05_AIC06_ORIGINAL_DEFINITION_RECOVERY_FIVE_METHOD_AUDIT_v0.1_2026-12-31_KO.md`
+
+- 감사 문서 blob SHA (최초 생성 직후): `pending_readback`.
+- 범위: 사용자 대화 저자성·승인 계보, AIC 원본 문서 고고학, Git 객체/PR/브랜치 계보, 구성개념·측정 타당성, E-OCP-011/SIR-T01~T12 명세 대조.
+- 다섯 방법 모두 desk audit/source archaeology이며 실제 실험이 아니다.
+- 사용자 상위 개념(정체성 보존·자발성·비지배·상호 공존)은 회수된 대화에서 확인되지만 정확한 AIC-05/06 번호의 사용자 정의·승인은 검색된 대화에서 확인되지 않았다.
+- 확인 가능한 최초의 정확한 번호 대응은 assistant 작성 연구축 표다. PR #37의 AIC-05=지능체 공존, AIC-06=정체성·전환 연속성은 `PROVISIONAL_WORKING_MAPPING`으로 유지한다.
+- AIC 원장 v0.1~v0.4, 비교연구 v0.3, 공통 기준 논증 v0.1/v0.2 및 추가 역사 자료에서 공식 개별 ID·시험 규격·승인 이력은 찾지 못했다.
+- E-OCP-011 실제 원본 회수: `experiments/E-OCP-011_voluntary_adoption_intersection/MODEL_SPEC.json`, blob SHA `11b6fc547b4c201eb628754eef48f3d7d01b6669`; 17 axes, 8 hard gates, 14 scenarios, `DESIGN_NOT_EXECUTED`.
+- E-OCP-011/SIR-T01~T12: 기존 명세 중첩 `EXACT=0 / PARTIAL=12` 유지. 단위·분모·기간·임계값의 동등성은 미입증.
+- 통합 판정: `ORIGINAL_AIC05_AIC06_SPEC_NOT_LOCATED_IN_CHECKED_SCOPE`. 부재를 전역적으로 증명한 것은 아니며, 미확인 저장소·삭제 객체·비공개 원문 가능성을 남긴다.
+- 다음 우선순위: AIC 원본 상태를 provisional/NOT_LOCATED로 고정한 뒤 CORE_PURPOSE_CANON v1.1 목적 계층과 PR #37 등록부 문구를 대조한다. 사용자 승인 전 정본·PR 병합 금지.
+- 정본 변경·기존 PR 수정·병합: 수행하지 않음.
