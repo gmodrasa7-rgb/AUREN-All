@@ -942,3 +942,15 @@ Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cu
 `UOET-GRADUAL-BIOLOGICAL-TRANSITION-SELF-CONTINUITY-20261231-CELL-TURNOVER-CONTROL-NEURODYNAMICS-IDENTITY-DEVELOPMENT`
 
 목적 감사 연속성 키와 별도 계보로 유지한다.
+
+
+### Follow-up F remote verification receipt
+- Audit document remote read-back blob SHA: `7a73f3c29ee1d49fb18437d7df58f33eb736d458`.
+- Checkpoint follow-up F content remote read-back confirmed before this receipt update; latest checkpoint blob SHA will be recorded after final read-back.
+- Research branch head at audit verification: `12905a0caf4b7e1fc9144ecaf671cfb98055d45b`.
+- Main head: `59a69f911f537e24abab6773f8d576a3c4a3e884`.
+- Compare at that point: 18 commits ahead / 0 behind; eight research files added; zero deletions.
+- PR #39: Draft / Open / Unmerged; no canonical file changed.
+- Workflow run for audit commit `12905a0caf4b7e1fc9144ecaf671cfb98055d45b`: run ID `52865705804`, AUREN Core Tests, QUEUED at verification time. No PASS claim.
+- The earlier run #364 success recorded in follow-up D belongs to an earlier commit and does not establish CI success for follow-up F.
+- The remote read-back verifies repository content and Git object identity only; it does not validate scientific correctness or biological feasibility.
