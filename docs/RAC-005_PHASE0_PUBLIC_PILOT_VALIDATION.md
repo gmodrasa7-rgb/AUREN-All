@@ -35,6 +35,7 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | GitHub Actions run #10 | PASS | [Run 52645529908](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908), conclusion `success`; exact validator CLI, all 7 regression tests, and artifact upload completed successfully |
 | Exact-fixture receipt | PASS | `PASS_FIXTURE_INTEGRITY_ONLY`; 12 cases; 7,278 bytes; SHA-256 `59e97963fbc9178161d9e3d8e2dc4ff751bf65fdbde50f19d3991aa106ca9d32`; both privacy-pattern scans PASS |
 | Receipt artifact | PASS | Artifact `18197186553`, 700-byte ZIP, SHA-256 `6217c55cfb20d650d3102ef3ac84dea0c9fce9aa757d88ab5b9d47ff73d439bf`; [download from run #10](https://github.com/gmodrasa7-rgb/AUREN-All/actions/runs/52645529908/artifacts/18197186553); expires 2027-03-30 |
+| Durable receipt copy | PASS | `docs/receipts/RAC-005_PHASE0_RECEIPT_RUN_52645529908.json`; Git blob `f11e7e1739cde25a4efe281f05f5275b63a86a62`; 985 bytes in the downloaded artifact copy; local SHA-256 `c4a753db65cf8a06d983aff1a643d78fbffc0fe037ca14cf440f1fb472f90383` |
 | Local container clone | BLOCKED, superseded | Local DNS could not resolve github.com; GitHub-hosted runner subsequently checked out the exact commit and ran all tests successfully |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
@@ -51,7 +52,7 @@ The local contract-equivalent test used a reconstructed representation of the pu
 
 ## 4. IVS-0R disposition
 
-- Fixture and validator artifacts: present and remotely read back.
+- Fixture, validator, and exact CI receipt artifacts: present and remotely read back; receipt also preserved in Git for durability.
 - Exact GitHub-hosted execution of all seven regression tests: PASS (run #10).
 - Exact-fixture CLI receipt generation and artifact upload: PASS (run #10).
 - Receipt generation and artifact upload in the enhanced workflow: PASS.
