@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - docs/research-asset-continuity-20261230
+    paths:
+      - "docs/RAC-005_PUBLIC_PILOT_CASES_v0_1.json"
+      - "tools/validate_rac005_public_pilot.py"
+      - "tests/test_rac005_public_pilot.py"
+      - ".github/workflows/rac005-public-pilot.yml"
   pull_request:
     paths:
       - "docs/RAC-005_PUBLIC_PILOT_CASES_v0_1.json"
