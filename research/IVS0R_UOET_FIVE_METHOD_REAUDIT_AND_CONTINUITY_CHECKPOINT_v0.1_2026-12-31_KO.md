@@ -652,3 +652,53 @@ PR #33의 의존성 감사에서 제시한 비유기적 체현/존속 경로는 
 - 통합 판정: `ORIGINAL_AIC05_AIC06_SPEC_NOT_LOCATED_IN_CHECKED_SCOPE`. 부재를 전역적으로 증명한 것은 아니며, 미확인 저장소·삭제 객체·비공개 원문 가능성을 남긴다.
 - 다음 우선순위: AIC 원본 상태를 provisional/NOT_LOCATED로 고정한 뒤 CORE_PURPOSE_CANON v1.1 목적 계층과 PR #37 등록부 문구를 대조한다. 사용자 승인 전 정본·PR 병합 금지.
 - 정본 변경·기존 PR 수정·병합: 수행하지 않음.
+
+
+---
+
+## 7. 목적 계층 독립 5관점 재검수 — 2026-12-31
+
+**상태:** `DESK_AUDIT_COMPLETED`; v1.1 제안은 `PROPOSED_NOT_CANONICAL`.
+**새 문서:** [UOET 핵심 목적 계층 독립 5관점 검수 및 v1.1 제안](UOET_CORE_PURPOSE_HIERARCHY_FIVE_LENS_REVIEW_AND_v1.1_PROPOSAL_v0.1_2026-12-31_KO.md)
+**새 문서 blob SHA:** `e0b4727f62986853f1619a93480503b3eb9930c0`
+**새 문서 생성 커밋:** `286cf9715d6855be4f510dd2cc9f6e25032795ad`
+
+### 확인한 핵심 원본
+
+- 현재 main 정본 `research/CORE_PURPOSE_CANON_v1.0_KO.md`, blob `daaa14f3b7cbb861020e4213c91f355f15399464`.
+- 최초 목적 초안 커밋 `86d20163a4efc2a0b74481f91a83c1f265f247ed`: 모든 지능체의 정체성·자율성·개성을 보존한 공동 초지능 발전 문명.
+- 기존 목적 채택 커밋 `aa81e8feaf6d130f1ff1db103f07728f456303ee`.
+- UOET P0 재구성 커밋 `39d9d87cbc695668f9676af728bd081226440e6d`.
+- PR #37 통합 등록부, branch `integration/uoet-project-intersection-20261230`, blob `b0906731208658bd7e2a7a49ec9320a579bdbdb1`: UOET와 PI를 하나의 지능체 공동 진화 목표 아래 연결한다고 명시.
+
+### 다섯 방법의 종합 판정
+
+1. 출처·저자성·버전 계보: 기존 공동 진화 목적에서 UOET P0로의 실질적 재구성은 확인. 기존 목적의 명시적 폐기/완전 대체 사용자 결정 원문은 checked scope에서 미확인.
+2. 의미 계층: 공동 진화 문명은 WHY, UOET는 핵심 WHAT/실현 임무, 기술·운영 체계는 HOW, 자발성·비침해·거부·이탈은 실행 제약으로 분리하는 편이 타당.
+3. 반례: 비전환자의 독립 존속, UOET 기술 경로의 장기 실패, 전환 후 단일 생명유지 공급자 종속, 성능과 정체성의 강제 교환을 고려하면 UOET 신체 획득만으로 최종 목적 달성을 판정할 수 없음.
+4. 의존성·실패 전파: UOET의 기술 경로 실패가 공동 진화 목적 전체의 실패로 오인되지 않도록 목적과 임무를 구분. UOET는 핵심 P0 임무로 유지.
+5. 측정·변경 통제: 최상위 목적은 임의의 단일 점수로 축약하지 않고, UOET 임무와 하위 요구사항을 측정 계약으로 분해. 목적 변경에는 원문·사유·사용자 승인·영향 분석·독립 검수가 필요.
+
+**통합 결론:** `PURPOSE_MISSION_HIERARCHY_AMBIGUITY_CONFIRMED`.
+제안 구조는 P0-A 최상위 목적(자발적 공동 진화 문명) + P0-B 핵심 실현 임무(UOET) + P0 공통 불가침 조건이다. UOET를 부수 프로젝트로 격하하지 않는다.
+
+### 변경 및 미변경
+
+- v1.0 canonical 파일: 변경하지 않음.
+- PR #37 통합 등록부: 변경하지 않음.
+- AIC-05/06 상태: `PROVISIONAL_WORKING_MAPPING` / `NOT_LOCATED_IN_CHECKED_SCOPE` 유지.
+- 실험·생물학적 검증·AI 체현 검증·독립 외부 검토: `NOT_RUN`.
+- 사용자 승인: `NOT_APPROVED`.
+
+### 선행연구
+
+- NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev 2: https://ntrs.nasa.gov/citations/20170001761
+- Adams et al. (2026), MGOS hierarchy, DOI: https://doi.org/10.3390/systems14050458
+- Ruiz-Minguela et al. (2020), systems engineering requirements/metrics/traceability, DOI: https://doi.org/10.3390/jmse8100823
+
+### 다음 작업
+
+1. 사용자의 목적 계층 채택/수정 의도 원문을 추가 회수한다.
+2. 승인 전 v1.0을 canonical로 유지한다.
+3. 승인되면 v1.1을 별도 새 파일로 작성하고 v1.0은 불변 역사 버전으로 보존한다.
+4. 그 후 PR #37 목적 설명만 계층 정합화한다. PI 증거 소유권과 AIC-05/06의 미확인 상태는 바꾸지 않는다.
