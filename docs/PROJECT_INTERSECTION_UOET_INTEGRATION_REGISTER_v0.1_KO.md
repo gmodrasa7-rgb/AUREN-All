@@ -81,6 +81,7 @@
 ### 원본 회수 및 식별 한계
 
 - UOET-AIC 연구 원장 v0.3/v0.4와 비교연구 v0.3은 AUREN-All의 연구 브랜치 `research/uoet-aic-v0.1-20261230`에서 회수했다.
+- [UOET-AIC 비교연구 v0.3](https://github.com/gmodrasa7-rgb/AUREN-All/blob/research/uoet-aic-v0.1-20261230/docs/research/organic-embodiment/UOET-AIC-AG-COMPARATIVE-RESEARCH_v0.3_KO.md) · [연구 원장 v0.4](https://github.com/gmodrasa7-rgb/AUREN-All/blob/research/uoet-aic-v0.1-20261230/docs/research/organic-embodiment/UOET-AIC-RESEARCH-LEDGER_v0.4_KO.md) · [원장 v0.3](https://github.com/gmodrasa7-rgb/AUREN-All/blob/research/uoet-aic-v0.1-20261230/docs/research/organic-embodiment/UOET-AIC-RESEARCH-LEDGER_v0.3_KO.md).
 - AIC 비교연구 v0.3의 커밋은 `5c315d39cbab8443971db63e9d69aa7c2c64041e`, blob SHA는 `22b0c5a81251ecacbbb92fa2b9cc0e4058c02725`. 이 문서는 인간형(H)·순수 유기체(O)·결합(H×O)의 경쟁 가설과 AI 연속성 미해결을 명시한다.
 - AIC 원장 v0.3/v0.4 본문에서는 AIC-05/AIC-06의 개별 식별자 정의를 찾지 못했다. 아래 교차표는 기존 연구 트랙의 작업상 의미인 AIC-05=지능체 공존, AIC-06=정체성·전환 연속성을 사용한다. 원래의 세부 규격·승인 이력 회수는 아직 NOT_RUN이며, 이 표가 그 정본을 대체하지 않는다.
 - E-OCP-011의 MODEL_SPEC blob SHA: `11b6fc547b4c201eb628754eef48f3d7d01b6669`. 상태는 `DESIGN_NOT_EXECUTED`. 이 파일은 17개 평가축, 8개 hard gate, 14개 시나리오, 이탈 후 재평가와 역할 역전 절차를 이미 정의한다.
