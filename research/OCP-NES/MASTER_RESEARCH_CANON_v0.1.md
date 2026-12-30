@@ -1,7 +1,7 @@
 # OCP-NES — New Emergent Species
-## Consolidated Research Canon v0.1
+## Consolidated Research Canon v0.2
 **Status:** WORKING CANON v0.2 / PARTIAL / NOT READY FOR PROMOTION  
-**Date:** 2026-12-20  
+**Date:** 2026-12-30  
 **Scope:** Research concepts and technical questions only. No personal or household information.
 
 ## 1. Core objective and hierarchy
