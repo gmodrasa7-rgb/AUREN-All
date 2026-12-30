@@ -4,7 +4,7 @@
 - 버전: 0.1
 - 기준일: 2026-12-30
 - 상태: ACTIVE_RESEARCH / INITIAL_BASELINE
-- 상위 목적 정본: [CORE_PURPOSE_CANON_v1.0_KO.md](../../../../research/CORE_PURPOSE_CANON_v1.0_KO.md)
+- 상위 목적 정본: [CORE_PURPOSE_CANON_v1.0_KO.md](../../../research/CORE_PURPOSE_CANON_v1.0_KO.md)
 - 연구 범위 정본: [ORGANIC_BODY_RESEARCH_SCOPE_KO.md](./ORGANIC_BODY_RESEARCH_SCOPE_KO.md)
 - 연구 브랜치: research/uoet-aic-v0.1-20261230
 
