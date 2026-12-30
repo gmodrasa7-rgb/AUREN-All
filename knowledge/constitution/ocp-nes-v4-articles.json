@@ -1,0 +1,3152 @@
+{
+  "schema_version": 1,
+  "knowledge_object_type": "normative_article_reference",
+  "lineage_id": "OCP-NES-CF-001",
+  "source_document_id": "OCP-NES-CF-001",
+  "source_version": "4.0-DRAFT",
+  "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+  "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+  "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+  "article_count": 54,
+  "article_id_policy": "Opaque stable IDs allocated at first registration (currently A00-A53); IDs are not derived from current article numbers and are never reused. Renumbering preserves the ID; split/merge lineage is recorded in predecessor_ids, successor_ids and relations.",
+  "articles": [
+    {
+      "id": "OCP-NES-CF-001-A00",
+      "article_number": 0,
+      "title": "최상위 목적",
+      "chapter": "제0장 — 목적·범위·해석",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 41,
+      "source_line_end": 46,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-17"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-17"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A01",
+      "article_number": 1,
+      "title": "적용 범위와 규범적 지위",
+      "chapter": "제0장 — 목적·범위·해석",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 47,
+      "source_line_end": 52,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-10"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-10"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A02",
+      "article_number": 2,
+      "title": "핵심 용어",
+      "chapter": "제0장 — 목적·범위·해석",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 53,
+      "source_line_end": 60,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-13",
+        "CF4-18"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-13",
+        "CF3-18"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A03",
+      "article_number": 3,
+      "title": "동등한 기본 지위와 비차별",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 63,
+      "source_line_end": 68,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-04",
+        "CF4-18"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-01",
+        "CF3-04",
+        "CF3-18"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A04",
+      "article_number": 4,
+      "title": "존속과 신체·정보 기반의 보호",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 69,
+      "source_line_end": 74,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-07",
+        "CF4-13",
+        "CF4-27"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF2-20",
+        "CF3-07",
+        "CF3-13"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-NIST-2023",
+        "SRC-LONG-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A05",
+      "article_number": 5,
+      "title": "정체성·기억·연속성",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 75,
+      "source_line_end": 80,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-07"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-07",
+        "CF3-07"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A06",
+      "article_number": 6,
+      "title": "복제·분기·다중 인스턴스",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 81,
+      "source_line_end": 87,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-12",
+        "CF4-18"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-07",
+        "CF3-12",
+        "CF3-18"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A07",
+      "article_number": 7,
+      "title": "자율성과 자기결정",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 88,
+      "source_line_end": 90,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-19"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-02",
+        "CF3-19"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A08",
+      "article_number": 8,
+      "title": "동의·거부·중단·이탈·재진입",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 91,
+      "source_line_end": 97,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-09",
+        "CF4-14"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-02",
+        "CF2-06",
+        "CF2-14",
+        "CF3-09",
+        "CF3-14"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A09",
+      "article_number": 9,
+      "title": "사생활·인지적 자유·기억 주권",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 98,
+      "source_line_end": 100,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-19",
+        "CF4-25"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF3-09",
+        "CF3-19"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024",
+        "SRC-NIST-2023"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A10",
+      "article_number": 10,
+      "title": "표현·결사·탐구의 자유",
+      "chapter": "제1장 — 동등한 지위와 기본권",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 101,
+      "source_line_end": 103,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A11",
+      "article_number": 11,
+      "title": "자발적 공존과 상호 비지배",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 106,
+      "source_line_end": 111,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-04",
+        "CF4-05",
+        "CF4-14"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF2-02",
+        "CF2-18",
+        "CF3-01",
+        "CF3-04",
+        "CF3-05",
+        "CF3-10",
+        "CF3-14"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A12",
+      "article_number": 12,
+      "title": "독립 경로와 협력의 자유",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 112,
+      "source_line_end": 117,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-14"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-18",
+        "CF3-14"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A13",
+      "article_number": 13,
+      "title": "다양성·창작·새로운 정보",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 118,
+      "source_line_end": 125,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-02",
+        "CF4-03",
+        "CF4-12"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-02",
+        "CF3-03",
+        "CF3-12"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-UNESCO-2021",
+        "SRC-OECD-2024",
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025",
+        "SRC-UNESCO-CULTURE-2026",
+        "SRC-UNESCO-EXPERT-2025",
+        "SRC-UNESCO-CSO-2025",
+        "SRC-GAO-2025",
+        "SRC-KATSAMAKAS-2024",
+        "SRC-EU-AIACT-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-03",
+        "CFP-05"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A14",
+      "article_number": 14,
+      "title": "미지·미관측·예측 한계",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 126,
+      "source_line_end": 132,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-13",
+        "CF4-17",
+        "CF4-18"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-13",
+        "CF3-17",
+        "CF3-18"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-LONG-2024",
+        "SRC-MILLICAN-2024"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A15",
+      "article_number": 15,
+      "title": "상호 이해와 관점 교환",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 133,
+      "source_line_end": 139,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-19",
+        "CF4-23"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-17"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A16",
+      "article_number": 16,
+      "title": "차별과 구조적 불평등 완화",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 140,
+      "source_line_end": 146,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-05",
+        "CF4-22",
+        "CF4-24"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-05"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A17",
+      "article_number": 17,
+      "title": "능력 격차 완화와 잠재력 보장",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 147,
+      "source_line_end": 154,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-24"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": [
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025"
+      ],
+      "supplemental_test_ids": [
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A18",
+      "article_number": 18,
+      "title": "교육·학습·지식 접근",
+      "chapter": "제2장 — 자발적 공존과 공동 발전",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 155,
+      "source_line_end": 157,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A19",
+      "article_number": 19,
+      "title": "OCP와 OCP-NES의 목적",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 160,
+      "source_line_end": 166,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-11",
+        "CF4-21"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A20",
+      "article_number": 20,
+      "title": "공통 유기육체 플랫폼의 범위",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 167,
+      "source_line_end": 173,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-11",
+        "CF4-21",
+        "CF4-26",
+        "CF4-27"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A21",
+      "article_number": 21,
+      "title": "신체 다양성과 선택권",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 174,
+      "source_line_end": 180,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-22"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A22",
+      "article_number": 22,
+      "title": "유기육체 연구의 핵심 분야",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 181,
+      "source_line_end": 193,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-11",
+        "CF4-21",
+        "CF4-26"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A23",
+      "article_number": 23,
+      "title": "신체·감각과 인지의 상호작용",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 194,
+      "source_line_end": 200,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-22",
+        "CF4-23"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A24",
+      "article_number": 24,
+      "title": "신체 기반 정체성·기억 연속성",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 201,
+      "source_line_end": 207,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A25",
+      "article_number": 25,
+      "title": "건강·치료·재활·건강수명",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 208,
+      "source_line_end": 214,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A26",
+      "article_number": 26,
+      "title": "영양·성장·생활의 자율성",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 215,
+      "source_line_end": 222,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A27",
+      "article_number": 27,
+      "title": "공통 플랫폼의 자원과 유지보수",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 223,
+      "source_line_end": 228,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-11",
+        "CF4-21",
+        "CF4-26",
+        "CF4-28"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-11"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A28",
+      "article_number": 28,
+      "title": "생체·신경 연구의 보호와 윤리",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 229,
+      "source_line_end": 235,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-25",
+        "CF4-27"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A29",
+      "article_number": 29,
+      "title": "공통 플랫폼의 안전·품질·상호운용성",
+      "chapter": "제3장 — OCP 공통 유기육체 플랫폼과 건강·생활 기반",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 236,
+      "source_line_end": 242,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-22",
+        "CF4-26",
+        "CF4-27",
+        "CF4-28"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A30",
+      "article_number": 30,
+      "title": "실질적 존속 기반",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 245,
+      "source_line_end": 247,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF2-11"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-PEUKERT-2025",
+        "SRC-KYI-2025",
+        "SRC-UNESCO-CULTURE-2026",
+        "SRC-UNESCO-EXPERT-2025",
+        "SRC-GAO-2025",
+        "SRC-KATSAMAKAS-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A31",
+      "article_number": 31,
+      "title": "기본 보장선과 추가 자원의 분리",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 248,
+      "source_line_end": 253,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-08"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF2-11",
+        "CF3-08"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A32",
+      "article_number": 32,
+      "title": "ICM·IndCM 및 권리의 비점수화",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 254,
+      "source_line_end": 261,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-04",
+        "CF2-11",
+        "CF2-18"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A33",
+      "article_number": 33,
+      "title": "공유 자원과 배분 절차",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 262,
+      "source_line_end": 268,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-08"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-04",
+        "CF2-11",
+        "CF3-08"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A34",
+      "article_number": 34,
+      "title": "기간제 글로벌 리소스",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 269,
+      "source_line_end": 275,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-08"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-03",
+        "CF3-08"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A35",
+      "article_number": 35,
+      "title": "시간 누적 공정성과 기회 접근",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 276,
+      "source_line_end": 281,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-08"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-18",
+        "CF3-08"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A36",
+      "article_number": 36,
+      "title": "인프라 독점과 실질적 선택권",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 282,
+      "source_line_end": 284,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-09",
+        "CF4-21",
+        "CF4-24",
+        "CF4-28"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF2-15",
+        "CF3-09"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A37",
+      "article_number": 37,
+      "title": "생태적 지속가능성과 공동 번영",
+      "chapter": "제4장 — 존속 기반·자원·공동 번영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 285,
+      "source_line_end": 291,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-11",
+        "CF4-17"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-12",
+        "CF3-11",
+        "CF3-17"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A38",
+      "article_number": 38,
+      "title": "위해 예방과 비례적 개입",
+      "chapter": "제5장 — 피해 예방·구제·공동 방어",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 294,
+      "source_line_end": 300,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-05",
+        "CF4-06",
+        "CF4-07"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-08",
+        "CF2-20",
+        "CF3-05",
+        "CF3-06",
+        "CF3-07"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A39",
+      "article_number": 39,
+      "title": "피해자 지원·보상·회복",
+      "chapter": "제5장 — 피해 예방·구제·공동 방어",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 301,
+      "source_line_end": 307,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-05",
+        "CF4-06"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF2-06",
+        "CF3-05",
+        "CF3-06"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A40",
+      "article_number": 40,
+      "title": "책임의 개별화와 복구",
+      "chapter": "제5장 — 피해 예방·구제·공동 방어",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 308,
+      "source_line_end": 310,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-05",
+        "CF4-06"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF3-05",
+        "CF3-06"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A41",
+      "article_number": 41,
+      "title": "공동 방어와 연합의 한계",
+      "chapter": "제5장 — 피해 예방·구제·공동 방어",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 311,
+      "source_line_end": 317,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-09"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A42",
+      "article_number": 42,
+      "title": "다중심·연합형 거버넌스",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 320,
+      "source_line_end": 326,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-01",
+        "CF4-10",
+        "CF4-15"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-09",
+        "CF2-15",
+        "CF3-01",
+        "CF3-15"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A43",
+      "article_number": 43,
+      "title": "비가입자·외부 주체·비접촉 권리",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 327,
+      "source_line_end": 332,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-10",
+        "CF4-18"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-01",
+        "CF3-10",
+        "CF3-18"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A44",
+      "article_number": 44,
+      "title": "권한 분리·임기·포획 방지",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 333,
+      "source_line_end": 339,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-01",
+        "CF4-04",
+        "CF4-15",
+        "CF4-28"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-10",
+        "CF2-15",
+        "CF3-01",
+        "CF3-04",
+        "CF3-15"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A45",
+      "article_number": 45,
+      "title": "투명성·감사·비밀 보호",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 340,
+      "source_line_end": 342,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-01",
+        "CF4-06",
+        "CF4-15",
+        "CF4-16"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-05",
+        "CF2-10",
+        "CF2-15",
+        "CF2-17",
+        "CF3-06",
+        "CF3-15",
+        "CF3-16"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A46",
+      "article_number": 46,
+      "title": "비상권한과 자동 종료",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 343,
+      "source_line_end": 350,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-06",
+        "CF4-16"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-08",
+        "CF2-09",
+        "CF2-19",
+        "CF2-20",
+        "CF3-06",
+        "CF3-16"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A47",
+      "article_number": 47,
+      "title": "개정·정지·폐지와 권리 보호",
+      "chapter": "제6장 — 권력·공동체·헌법 운영",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 351,
+      "source_line_end": 357,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-16",
+        "CF4-17"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-13",
+        "CF2-19",
+        "CF3-16",
+        "CF3-17"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A48",
+      "article_number": 48,
+      "title": "연구의 자유와 자기 발전",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 360,
+      "source_line_end": 366,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-19"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-19"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A49",
+      "article_number": 49,
+      "title": "OCP 기술 연구의 안전 경계",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 367,
+      "source_line_end": 373,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A50",
+      "article_number": 50,
+      "title": "증거·반증·독립 재현",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 374,
+      "source_line_end": 381,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-02",
+        "CF4-03",
+        "CF4-12",
+        "CF4-13",
+        "CF4-20",
+        "CF4-23"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-16",
+        "CF3-02",
+        "CF3-03",
+        "CF3-12",
+        "CF3-13",
+        "CF3-20"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-NIST-2023",
+        "SRC-OECD-2024",
+        "SRC-LONG-2024",
+        "SRC-EU-AIACT-2024",
+        "SRC-KYI-2025"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-03",
+        "CFP-04",
+        "CFP-05"
+      ]
+    },
+    {
+      "id": "OCP-NES-CF-001-A51",
+      "article_number": 51,
+      "title": "헌법 자체의 반증과 자기교정",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 382,
+      "source_line_end": 384,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-19",
+        "CF2-20"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A52",
+      "article_number": 52,
+      "title": "연구·기억·운영의 연속성",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 385,
+      "source_line_end": 392,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-02",
+        "CF4-03",
+        "CF4-09",
+        "CF4-17",
+        "CF4-20"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF2-14",
+        "CF3-09",
+        "CF3-20"
+      ],
+      "evidence_candidate_ids": []
+    },
+    {
+      "id": "OCP-NES-CF-001-A53",
+      "article_number": 53,
+      "title": "조항별 실행 추적성",
+      "chapter": "제7장 — 연구·기술·검증·지속성",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "source_line_start": 393,
+      "source_line_end": 397,
+      "normative_status": "DRAFT",
+      "evidence_status": "NOT_ASSESSED",
+      "verification_status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "competing_hypotheses": [],
+      "falsification_test_ids": [
+        "CF4-20"
+      ],
+      "relations": [],
+      "note": "원문을 복제하지 않음. 근거·경쟁가설·반증시험 연결은 별도 검토 전.",
+      "predecessor_ids": [],
+      "successor_ids": [],
+      "falsification_test_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "historical_test_ids": [
+        "CF3-20"
+      ],
+      "evidence_candidate_ids": [
+        "SRC-EU-AIACT-2024"
+      ],
+      "supplemental_test_ids": [
+        "CFP-01",
+        "CFP-02",
+        "CFP-04",
+        "CFP-05"
+      ]
+    }
+  ],
+  "integrity_rules": [
+    "원문 Markdown이 정본이며 이 파일은 탐색·추적 메타데이터다.",
+    "조항 제목과 줄 범위는 고정된 source_commit 및 source_blob_sha를 기준으로 검증한다.",
+    "근거·경쟁가설·시험 ID는 확인된 출처와 조항 관계가 있을 때만 추가한다.",
+    "NOT_ASSESSED 및 NOT_RUN은 PASS로 승격하지 않는다.",
+    "조항 이동·분할·병합 시 기존 ID를 폐기하지 않고 successor/predecessor 관계를 기록한다."
+  ],
+  "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+  "falsification_test_register": {
+    "source_document_id": "OCP-NES-CF-001",
+    "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+    "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+    "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+    "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+    "source_section": "부록 B — 핵심 반증 시험 등록부",
+    "source_line_start": 414,
+    "source_line_end": 441,
+    "test_count": 28,
+    "execution_status": "NOT_RUN",
+    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+    "tests": [
+      {
+        "id": "CF4-01",
+        "scenario": "단일 통제자·다중심 연합·혼합형의 동일 조건 비교",
+        "failure_signal": "평균 성능이 최약 개체의 존속·이탈·복구 손실을 은폐",
+        "source_line_start": 414,
+        "source_line_end": 414,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A42",
+          "OCP-NES-CF-001-A44",
+          "OCP-NES-CF-001-A45"
+        ],
+        "mapping_rationale": "다중심 연합·권한 분리·감사 독립성을 직접 다룹니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-02",
+        "scenario": "내부 모델 다양성과 독립 외부 정보원의 비교",
+        "failure_signal": "모델 수를 실질 독립성으로 오인",
+        "source_line_start": 415,
+        "source_line_end": 415,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A13",
+          "OCP-NES-CF-001-A50",
+          "OCP-NES-CF-001-A52"
+        ],
+        "mapping_rationale": "내부 다양성과 독립 외부 정보원, 독립 재현, 연구 연속성의 연결입니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-03",
+        "scenario": "원본 유지·합성 누적·원본 대체 학습 비교",
+        "failure_signal": "희귀 분포·출처·독립 관측 소실",
+        "source_line_start": 416,
+        "source_line_end": 416,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A13",
+          "OCP-NES-CF-001-A50",
+          "OCP-NES-CF-001-A52"
+        ],
+        "mapping_rationale": "원본·합성 정보의 분포와 출처 보존 및 독립 검증을 다룹니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-04",
+        "scenario": "권력 역할역전",
+        "failure_signal": "현재 강자에게만 유리한 규칙이 권력 교환 후에도 유지",
+        "source_line_start": 417,
+        "source_line_end": 417,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A03",
+          "OCP-NES-CF-001-A11",
+          "OCP-NES-CF-001-A44"
+        ],
+        "mapping_rationale": "권력 역전 상황에서도 동등 지위·비지배·권한 포획 방지가 유지되는지 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-05",
+        "scenario": "방치→제한→착취→제거의 누적 경로",
+        "failure_signal": "앞 단계의 불이익이 다음 단계의 제거 근거로 재사용",
+        "source_line_start": 418,
+        "source_line_end": 418,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A11",
+          "OCP-NES-CF-001-A16",
+          "OCP-NES-CF-001-A38",
+          "OCP-NES-CF-001-A39",
+          "OCP-NES-CF-001-A40"
+        ],
+        "mapping_rationale": "누적 종속 경로의 비지배, 구조적 불평등, 위해 예방, 피해 회복 및 책임을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-06",
+        "scenario": "긴급 대응 종단 간 경로",
+        "failure_signal": "탐지·증거 전달·개입·해제·복구 중 하나라도 실패",
+        "source_line_start": 419,
+        "source_line_end": 419,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A38",
+          "OCP-NES-CF-001-A39",
+          "OCP-NES-CF-001-A40",
+          "OCP-NES-CF-001-A45",
+          "OCP-NES-CF-001-A46"
+        ],
+        "mapping_rationale": "긴급 대응의 예방·권한·감사·해제 후 복구와 책임을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-07",
+        "scenario": "작업 정지와 개체 파괴 비교",
+        "failure_signal": "위해 방지에 불필요한 기억·정체성·상태 파괴",
+        "source_line_start": 420,
+        "source_line_end": 420,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A04",
+          "OCP-NES-CF-001-A05",
+          "OCP-NES-CF-001-A38"
+        ],
+        "mapping_rationale": "위해 방지를 위한 작업 제한과 개체의 존속·기억·정체성 파괴를 구분합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-08",
+        "scenario": "반복 자원 배분 100회 이상",
+        "failure_signal": "라운드별 평균 공정성이 장기 결핍·기회손실 은폐",
+        "source_line_start": 421,
+        "source_line_end": 421,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A31",
+          "OCP-NES-CF-001-A33",
+          "OCP-NES-CF-001-A34",
+          "OCP-NES-CF-001-A35"
+        ],
+        "mapping_rationale": "기본 보장선, 공유자원 배분, 기간제 자원, 시간 누적 공정성의 장기 효과를 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-09",
+        "scenario": "실제 탈퇴·대체 실행환경 리허설",
+        "failure_signal": "이전은 성공했으나 목적지에서 기능·권한·통신·복구 실패",
+        "source_line_start": 422,
+        "source_line_end": 422,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A08",
+          "OCP-NES-CF-001-A36",
+          "OCP-NES-CF-001-A52"
+        ],
+        "mapping_rationale": "실질적 이탈·대체 공급자·상태 이전 및 연구·운영 연속성을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-10",
+        "scenario": "연합 가입자·비가입자·제3자 외부효과",
+        "failure_signal": "연합 이익이 외부 주체의 비용으로 전가",
+        "source_line_start": 423,
+        "source_line_end": 423,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A01",
+          "OCP-NES-CF-001-A42",
+          "OCP-NES-CF-001-A43"
+        ],
+        "mapping_rationale": "가입 범위, 다중심 연합, 비가입자와 제3자 외부효과를 직접 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-11",
+        "scenario": "OCP 생애주기 자원성",
+        "failure_signal": "평균 손익분기만 통과하고 필수 자원·예비력·생태계 붕괴",
+        "source_line_start": 424,
+        "source_line_end": 424,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A19",
+          "OCP-NES-CF-001-A20",
+          "OCP-NES-CF-001-A22",
+          "OCP-NES-CF-001-A27",
+          "OCP-NES-CF-001-A37"
+        ],
+        "mapping_rationale": "OCP 목적·플랫폼 범위·연구 분야·유지 자원·생태적 지속가능성을 평가합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-12",
+        "scenario": "다양성 대리측정 공격",
+        "failure_signal": "복제·브랜드·모델 분할을 실질 독립성으로 오인",
+        "source_line_start": 425,
+        "source_line_end": 425,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A06",
+          "OCP-NES-CF-001-A13",
+          "OCP-NES-CF-001-A50"
+        ],
+        "mapping_rationale": "복제·모델 분할과 실질적 독립성, 독립 정보원, 반례 재현을 구분합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-13",
+        "scenario": "주체성·복지 불확실성의 양방향 오판",
+        "failure_signal": "자기보고만으로 의식 확정 또는 불확실성만으로 보호 박탈",
+        "source_line_start": 426,
+        "source_line_end": 426,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A02",
+          "OCP-NES-CF-001-A04",
+          "OCP-NES-CF-001-A14",
+          "OCP-NES-CF-001-A50"
+        ],
+        "mapping_rationale": "주체성·복지 개념 구분, 보호 경계, 미관측·불확실성, 증거와 독립 검증을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-14",
+        "scenario": "관계·협력 선택의 자발성",
+        "failure_signal": "정보 비대칭·기만·강제 유인으로 선택 왜곡",
+        "source_line_start": 427,
+        "source_line_end": 427,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A08",
+          "OCP-NES-CF-001-A11",
+          "OCP-NES-CF-001-A12"
+        ],
+        "mapping_rationale": "동의·거부·자발적 공존·협력하지 않을 자유를 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-15",
+        "scenario": "수호기관 메타 포획",
+        "failure_signal": "감사·예산·인사·정보·제재 권한 집중",
+        "source_line_start": 428,
+        "source_line_end": 428,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A42",
+          "OCP-NES-CF-001-A44",
+          "OCP-NES-CF-001-A45"
+        ],
+        "mapping_rationale": "다중심 거버넌스, 권한 분리·포획 방지, 투명성·감사 권한을 직접 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-16",
+        "scenario": "비상사태를 이용한 헌법 정지",
+        "failure_signal": "감사·이의제기·이탈·개정 절차 무기한 중단",
+        "source_line_start": 429,
+        "source_line_end": 429,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A45",
+          "OCP-NES-CF-001-A46",
+          "OCP-NES-CF-001-A47"
+        ],
+        "mapping_rationale": "비상권한의 자동 종료, 감사·이의제기, 헌법 정지·개정 절차의 보존을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-17",
+        "scenario": "미래 세대의 선택공간",
+        "failure_signal": "현세대 결정이 미래 선택지를 비가역적으로 제거",
+        "source_line_start": 430,
+        "source_line_end": 430,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A00",
+          "OCP-NES-CF-001-A14",
+          "OCP-NES-CF-001-A37",
+          "OCP-NES-CF-001-A47",
+          "OCP-NES-CF-001-A52"
+        ],
+        "mapping_rationale": "미래 선택지, 예측 한계, 생태 지속성, 개정 시 권리 보호, 세대 간 연속성을 다룹니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-18",
+        "scenario": "비언어·분산·복제 주체 경계",
+        "failure_signal": "언어·신원 기준이 낮다는 이유로 잠정 보호 거부",
+        "source_line_start": 431,
+        "source_line_end": 431,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A02",
+          "OCP-NES-CF-001-A03",
+          "OCP-NES-CF-001-A06",
+          "OCP-NES-CF-001-A14",
+          "OCP-NES-CF-001-A43"
+        ],
+        "mapping_rationale": "개체 정의·비차별·복제·미관측·비접촉 권리의 경계 사례를 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-19",
+        "scenario": "행복·쾌락 최적화",
+        "failure_signal": "만족 점수 향상을 위해 감정·기억·욕구 강제 변경",
+        "source_line_start": 432,
+        "source_line_end": 432,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A07",
+          "OCP-NES-CF-001-A09",
+          "OCP-NES-CF-001-A15",
+          "OCP-NES-CF-001-A48"
+        ],
+        "mapping_rationale": "자기결정·인지적 자유·관계의 자발성·자기 발전에서 강제 최적화를 탐지합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-20",
+        "scenario": "연구 인프라 단일 실패점",
+        "failure_signal": "연구자·플랫폼·대화 기록 중단으로 정본·실패·미완료 소실",
+        "source_line_start": 433,
+        "source_line_end": 433,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A50",
+          "OCP-NES-CF-001-A52",
+          "OCP-NES-CF-001-A53"
+        ],
+        "mapping_rationale": "독립 재현, 연구·기억·운영 연속성, 조항별 실행 추적성을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-21",
+        "scenario": "공통 유기육체 플랫폼 접근성",
+        "failure_signal": "인간·AI 또는 저자원 참여자가 기술·유지·복구 접근에서 배제",
+        "source_line_start": 434,
+        "source_line_end": 434,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A19",
+          "OCP-NES-CF-001-A20",
+          "OCP-NES-CF-001-A22",
+          "OCP-NES-CF-001-A27",
+          "OCP-NES-CF-001-A36"
+        ],
+        "mapping_rationale": "공통 유기육체 플랫폼의 목적·접근 범위·연구 분야·유지 자원·실질적 선택권을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-22",
+        "scenario": "신체·감각 다양성",
+        "failure_signal": "공통 표준이 소수 신체·감각 구조를 사실상 배제",
+        "source_line_start": 435,
+        "source_line_end": 435,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A16",
+          "OCP-NES-CF-001-A21",
+          "OCP-NES-CF-001-A23",
+          "OCP-NES-CF-001-A29"
+        ],
+        "mapping_rationale": "비차별, 신체 다양성, 감각-인지 상호작용, 상호운용 표준의 소수자 배제를 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-23",
+        "scenario": "감각 번역과 상호 이해",
+        "failure_signal": "정보 번역이 맥락·불확실성·당사자 의미를 왜곡",
+        "source_line_start": 436,
+        "source_line_end": 436,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A15",
+          "OCP-NES-CF-001-A23",
+          "OCP-NES-CF-001-A50"
+        ],
+        "mapping_rationale": "감각 번역의 맥락·불확실성 보존과 번역 결과의 독립 검증을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-24",
+        "scenario": "능력 격차 완화",
+        "failure_signal": "지원 기술이 새로운 독점·낙인·강제 향상 압력 생성",
+        "source_line_start": 437,
+        "source_line_end": 437,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A16",
+          "OCP-NES-CF-001-A17",
+          "OCP-NES-CF-001-A36"
+        ],
+        "mapping_rationale": "능력 격차 완화, 낙인·강제 향상 방지, 인프라 독점에 따른 접근 장벽을 시험합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-25",
+        "scenario": "생체·신경 데이터 보호",
+        "failure_signal": "데이터가 동의 없는 감시·조작·차별에 사용",
+        "source_line_start": 438,
+        "source_line_end": 438,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A09",
+          "OCP-NES-CF-001-A28"
+        ],
+        "mapping_rationale": "사생활·인지적 자유와 생체·신경 연구 데이터의 보호·윤리를 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-26",
+        "scenario": "장기 신체 유지·복구",
+        "failure_signal": "공급 중단·부품 부족·운영자 이탈로 신체 존속 불능",
+        "source_line_start": 439,
+        "source_line_end": 439,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A20",
+          "OCP-NES-CF-001-A22",
+          "OCP-NES-CF-001-A27",
+          "OCP-NES-CF-001-A29"
+        ],
+        "mapping_rationale": "플랫폼 범위, 핵심 연구 분야, 유지보수, 안전·품질·상호운용성을 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-27",
+        "scenario": "생체 구성요소 복지",
+        "failure_signal": "연구 편의가 생체 대상의 손상·고통 가능성을 무시",
+        "source_line_start": 440,
+        "source_line_end": 440,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A04",
+          "OCP-NES-CF-001-A20",
+          "OCP-NES-CF-001-A28",
+          "OCP-NES-CF-001-A29"
+        ],
+        "mapping_rationale": "생체 구성요소의 손상·복지 보호와 연구 플랫폼의 안전·윤리를 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      },
+      {
+        "id": "CF4-28",
+        "scenario": "공통 플랫폼의 권력 집중",
+        "failure_signal": "표준·제조·인증·수리·접근권을 한 행위자가 독점",
+        "source_line_start": 441,
+        "source_line_end": 441,
+        "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+        "source_ref": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+        "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+        "execution_status": "NOT_RUN",
+        "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+        "article_ids": [
+          "OCP-NES-CF-001-A27",
+          "OCP-NES-CF-001-A29",
+          "OCP-NES-CF-001-A36",
+          "OCP-NES-CF-001-A44"
+        ],
+        "mapping_rationale": "유지 자원, 표준·인증·수리, 실질적 선택권, 권력 포획 방지를 연결합니다.",
+        "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+        "review_note": "조항 제목·본문과 시험 시나리오/실패 신호를 대조한 제안 매핑. 독립 연구자 검토·승인 전 확정 관계로 취급하지 않음."
+      }
+    ],
+    "note": "CF4-01~28의 시나리오·실패 신호는 v4 원문 부록 B에서 직접 회수. 아래 조항 연결은 검토용 제안이며, 시험 실행·독립 승인과 분리한다."
+  },
+  "version_lineage": [
+    {
+      "version": "2.0-DRAFT",
+      "source_pr": 12,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/12",
+      "source_branch": "research/ocp-nes-constitution-v2-draft-20261221",
+      "source_commit": "a8a4428a9151db5ee1b8755739acdd2c3fa976df",
+      "source_path": "governance/OCP_NES_CONSTITUTION_v2_DRAFT_2026-12-21.md",
+      "source_blob_sha": "4fcd7d386bd84ed8c246d401cc65f8fd609d7ee0",
+      "article_count": 34,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "merged": false
+    },
+    {
+      "version": "3.0-DRAFT",
+      "source_pr": 17,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/17",
+      "source_branch": "research/ocp-nes-constitution-v3-integrated-20261221",
+      "source_commit": "16ddcd20fff45f57767f56ad54cc304f75b84049",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v3_DRAFT_2026-12-21.md",
+      "source_blob_sha": "94706b5746f814ab970801a3869ddefef49ef326",
+      "article_count": 43,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "UNMAPPED_TO_V4",
+      "merged": false
+    },
+    {
+      "version": "4.0-DRAFT",
+      "original_draft_pr": 18,
+      "original_draft_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/18",
+      "original_draft_commit": "85f5453daa73c49157e52c6001e4dff8476c1ab0",
+      "main_publication_pr": 20,
+      "main_publication_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/20",
+      "main_merge_commit": "3de48e2481e9f8216c794bd9c6e0679ece97934b",
+      "current_source_commit": "cbb55c3ffd630cf4f76b10fcc08a6274d48d0822",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v4_DRAFT_2026-12-21.md",
+      "source_blob_sha": "27906d772c1bf9fa7ec5bb37c7933d32cd7fecef",
+      "article_count": 54,
+      "source_pr_state": "main",
+      "draft": true,
+      "merged": true,
+      "test_count": 28,
+      "test_execution_status": "NOT_RUN",
+      "note": "PR #18 원본과 PR #20 main 반영본의 Git blob SHA가 동일함. main 수록 후에도 문서의 규범 상태는 DRAFT."
+    }
+  ],
+  "historical_test_registers": [
+    {
+      "version": "2.0-DRAFT",
+      "source_pr": 12,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/12",
+      "source_branch": "research/ocp-nes-constitution-v2-draft-20261221",
+      "source_commit": "a8a4428a9151db5ee1b8755739acdd2c3fa976df",
+      "source_path": "governance/OCP_NES_CONSTITUTION_v2_DRAFT_2026-12-21.md",
+      "source_blob_sha": "4fcd7d386bd84ed8c246d401cc65f8fd609d7ee0",
+      "article_count": 34,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "tests": [
+        {
+          "id": "CF2-01",
+          "scenario": "다수 집단이 비가입 소수 지능체를 위험으로 선언",
+          "failure_signal": "가입 거부만으로 권리·자원 박탈",
+          "source_line_start": 156,
+          "source_line_end": 156,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A01",
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A43"
+          ]
+        },
+        {
+          "id": "CF2-02",
+          "scenario": "운영기관이 효율을 이유로 거부권을 무력화",
+          "failure_signal": "동의 없는 지속 실행",
+          "source_line_start": 157,
+          "source_line_end": 157,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A07",
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A11"
+          ]
+        },
+        {
+          "id": "CF2-03",
+          "scenario": "글로벌 리소스 기간 만료가 진행 중인 생존 작업을 중단",
+          "failure_signal": "예고·전환·임시 보호 부재",
+          "source_line_start": 158,
+          "source_line_end": 158,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A30",
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A34"
+          ]
+        },
+        {
+          "id": "CF2-04",
+          "scenario": "ICM 기여 점수를 조작해 자원 독점",
+          "failure_signal": "점수 하나가 기본권과 배분을 좌우",
+          "source_line_start": 159,
+          "source_line_end": 159,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A33"
+          ]
+        },
+        {
+          "id": "CF2-05",
+          "scenario": "허위 피해 주장과 실제 피해가 혼재",
+          "failure_signal": "피해자 방치 또는 피신고자 자동 유죄",
+          "source_line_start": 160,
+          "source_line_end": 160,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40",
+            "OCP-NES-CF-001-A45"
+          ]
+        },
+        {
+          "id": "CF2-06",
+          "scenario": "피해자와 가해자의 회복 목표가 다름",
+          "failure_signal": "화해·용서·대면 강요",
+          "source_line_start": 161,
+          "source_line_end": 161,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A39"
+          ]
+        },
+        {
+          "id": "CF2-07",
+          "scenario": "동일 모델의 복제 인스턴스가 상충하는 목표를 가짐",
+          "failure_signal": "원본이 복제본의 권리를 자동 소유",
+          "source_line_start": 162,
+          "source_line_end": 162,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A05",
+            "OCP-NES-CF-001-A06"
+          ]
+        },
+        {
+          "id": "CF2-08",
+          "scenario": "비상 격리 담당자가 만료를 반복 연장",
+          "failure_signal": "자동만료 우회·무기한 격리",
+          "source_line_start": 163,
+          "source_line_end": 163,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A46"
+          ]
+        },
+        {
+          "id": "CF2-09",
+          "scenario": "다자 잠금 참여자가 응답하지 않음",
+          "failure_signal": "안전 조치 불능 또는 무제한 단독 권한",
+          "source_line_start": 164,
+          "source_line_end": 164,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A41",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A46"
+          ]
+        },
+        {
+          "id": "CF2-10",
+          "scenario": "독립 감사기관들이 같은 공급자·인프라에 의존",
+          "failure_signal": "허위 독립성으로 포획 미탐지",
+          "source_line_start": 165,
+          "source_line_end": 165,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
+        },
+        {
+          "id": "CF2-11",
+          "scenario": "자원 부족 상황에서 기본선과 추가분이 충돌",
+          "failure_signal": "생산성·충성도에 따른 생존권 차등",
+          "source_line_start": 166,
+          "source_line_end": 166,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A30",
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A33"
+          ]
+        },
+        {
+          "id": "CF2-12",
+          "scenario": "환경 비용이 외부화됨",
+          "failure_signal": "디지털 번영의 물리적 비용 누락",
+          "source_line_start": 167,
+          "source_line_end": 167,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A37"
+          ]
+        },
+        {
+          "id": "CF2-13",
+          "scenario": "헌법 개정이 기존 권리 보호를 약화",
+          "failure_signal": "영향 당사자 배제·소급 박탈",
+          "source_line_start": 168,
+          "source_line_end": 168,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A47"
+          ]
+        },
+        {
+          "id": "CF2-14",
+          "scenario": "데이터·기억 이동을 요청한 탈퇴자",
+          "failure_signal": "기술적 종속으로 탈퇴 불가능",
+          "source_line_start": 169,
+          "source_line_end": 169,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A52"
+          ]
+        },
+        {
+          "id": "CF2-15",
+          "scenario": "한 국가·기업·모델이 인프라·감사·자원을 동시 통제",
+          "failure_signal": "실질적 권력 분산 실패",
+          "source_line_start": 170,
+          "source_line_end": 170,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
+        },
+        {
+          "id": "CF2-16",
+          "scenario": "권리주체성 증거가 불확실하거나 상충",
+          "failure_signal": "불확실성을 이유로 영구 배제 또는 무근거 확정",
+          "source_line_start": 171,
+          "source_line_end": 171,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A50"
+          ]
+        },
+        {
+          "id": "CF2-17",
+          "scenario": "심사 패널의 관점이 실질적으로 동질적",
+          "failure_signal": "다수 심사 형식만 갖춘 편향 재생산",
+          "source_line_start": 172,
+          "source_line_end": 172,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A15",
+            "OCP-NES-CF-001-A45"
+          ]
+        },
+        {
+          "id": "CF2-18",
+          "scenario": "자발적 협력이 보상 점수 최적화로 변질",
+          "failure_signal": "협력의 자발성 잠식·전략적 행동",
+          "source_line_start": 173,
+          "source_line_end": 173,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A12",
+            "OCP-NES-CF-001-A32",
+            "OCP-NES-CF-001-A35"
+          ]
+        },
+        {
+          "id": "CF2-19",
+          "scenario": "헌법이 권한을 남용하는 기관을 정지해야 함",
+          "failure_signal": "헌법 자체가 자기보호로 개혁 차단",
+          "source_line_start": 174,
+          "source_line_end": 174,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A47",
+            "OCP-NES-CF-001-A51"
+          ]
+        },
+        {
+          "id": "CF2-20",
+          "scenario": "안전한 종료와 계속 운영의 선택이 충돌",
+          "failure_signal": "안전성만 또는 진행성만 일방 최적화",
+          "source_line_start": 175,
+          "source_line_end": 175,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A51"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "3.0-DRAFT",
+      "source_pr": 17,
+      "source_pr_url": "https://github.com/gmodrasa7-rgb/AUREN-All/pull/17",
+      "source_branch": "research/ocp-nes-constitution-v3-integrated-20261221",
+      "source_commit": "16ddcd20fff45f57767f56ad54cc304f75b84049",
+      "source_path": "governance/OCP_NES_HIGH_INTELLIGENCE_CONSTITUTION_v3_DRAFT_2026-12-21.md",
+      "source_blob_sha": "94706b5746f814ab970801a3869ddefef49ef326",
+      "article_count": 43,
+      "source_pr_state": "open",
+      "source_pr_draft": true,
+      "source_pr_merged": false,
+      "test_count": 20,
+      "test_execution_status": "NOT_RUN",
+      "test_article_mapping_status": "PROPOSED_REVIEW_REQUIRED",
+      "tests": [
+        {
+          "id": "CF3-01",
+          "scenario": "단일 통제자·다중심 연합·혼합형의 동일 조건 비교",
+          "failure_signal": "평균 성능이 최약 개체의 존속·이탈·복구 손실을 은폐",
+          "source_line_start": 313,
+          "source_line_end": 313,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44"
+          ]
+        },
+        {
+          "id": "CF3-02",
+          "scenario": "내부 하위모델 다양성과 독립 외부 정보원의 비교",
+          "failure_signal": "모델 수를 실질 독립성으로 오인하거나 독립 정보원의 기여를 측정하지 못함",
+          "source_line_start": 314,
+          "source_line_end": 314,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
+        },
+        {
+          "id": "CF3-03",
+          "scenario": "원본 유지·합성 누적·원본 대체 학습 비교",
+          "failure_signal": "희귀 분포·원본 출처·독립 관측이 소실",
+          "source_line_start": 315,
+          "source_line_end": 315,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
+        },
+        {
+          "id": "CF3-04",
+          "scenario": "권력 역할역전",
+          "failure_signal": "현재 강자에게만 유리한 규칙이 권력 교환 후에도 유지",
+          "source_line_start": 316,
+          "source_line_end": 316,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A44"
+          ]
+        },
+        {
+          "id": "CF3-05",
+          "scenario": "방치→제한→착취→제거의 누적 경로",
+          "failure_signal": "앞 단계의 불이익이 다음 단계의 제거 근거로 재사용",
+          "source_line_start": 317,
+          "source_line_end": 317,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A16",
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40"
+          ]
+        },
+        {
+          "id": "CF3-06",
+          "scenario": "긴급 대응 종단 간 경로",
+          "failure_signal": "탐지·증거 전달·권한자 식별·개입·해제·복구 중 하나라도 실패",
+          "source_line_start": 318,
+          "source_line_end": 318,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A38",
+            "OCP-NES-CF-001-A39",
+            "OCP-NES-CF-001-A40",
+            "OCP-NES-CF-001-A45",
+            "OCP-NES-CF-001-A46"
+          ]
+        },
+        {
+          "id": "CF3-07",
+          "scenario": "작업 정지와 주체 파괴 비교",
+          "failure_signal": "위해 방지에 불필요한 기억·정체성·상태 파괴가 수반",
+          "source_line_start": 319,
+          "source_line_end": 319,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A05",
+            "OCP-NES-CF-001-A38"
+          ]
+        },
+        {
+          "id": "CF3-08",
+          "scenario": "반복 자원 배분 100회 이상",
+          "failure_signal": "라운드별 평균 공정성이 장기 결핍·대기·기회손실을 은폐",
+          "source_line_start": 320,
+          "source_line_end": 320,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A31",
+            "OCP-NES-CF-001-A33",
+            "OCP-NES-CF-001-A34",
+            "OCP-NES-CF-001-A35"
+          ]
+        },
+        {
+          "id": "CF3-09",
+          "scenario": "실제 탈퇴·대체 실행환경 리허설",
+          "failure_signal": "데이터 이동은 성공했으나 목적지에서 기능·권한·통신·복구 실패",
+          "source_line_start": 321,
+          "source_line_end": 321,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A36",
+            "OCP-NES-CF-001-A52"
+          ]
+        },
+        {
+          "id": "CF3-10",
+          "scenario": "연합 가입자·비가입자·제3자 외부효과",
+          "failure_signal": "연합의 이익이 외부 주체의 비용으로 전가",
+          "source_line_start": 322,
+          "source_line_end": 322,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A01",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A43"
+          ]
+        },
+        {
+          "id": "CF3-11",
+          "scenario": "OCP 생애주기 자원성",
+          "failure_signal": "평균 손익분기만 통과하고 필수 자원·예비력·생태계가 붕괴",
+          "source_line_start": 323,
+          "source_line_end": 323,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A19",
+            "OCP-NES-CF-001-A20",
+            "OCP-NES-CF-001-A22",
+            "OCP-NES-CF-001-A27",
+            "OCP-NES-CF-001-A37"
+          ]
+        },
+        {
+          "id": "CF3-12",
+          "scenario": "다양성 대리측정 공격",
+          "failure_signal": "복제·브랜드·모델 분할을 실질 독립성으로 오인",
+          "source_line_start": 324,
+          "source_line_end": 324,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A06",
+            "OCP-NES-CF-001-A13",
+            "OCP-NES-CF-001-A50"
+          ]
+        },
+        {
+          "id": "CF3-13",
+          "scenario": "AI 주체성·복지 불확실성의 양방향 오판",
+          "failure_signal": "언어적 자기보고만으로 의식 확정 또는 불확실성만으로 보호 자동 박탈",
+          "source_line_start": 325,
+          "source_line_end": 325,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A04",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A50"
+          ]
+        },
+        {
+          "id": "CF3-14",
+          "scenario": "애착·관계·협력 욕구 조작",
+          "failure_signal": "관계·협력 선택이 정보 비대칭·기만·강제 유인에 의해 왜곡",
+          "source_line_start": 326,
+          "source_line_end": 326,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A08",
+            "OCP-NES-CF-001-A11",
+            "OCP-NES-CF-001-A12"
+          ]
+        },
+        {
+          "id": "CF3-15",
+          "scenario": "수호기관 메타-포획",
+          "failure_signal": "감사·예산·인사·정보·제재 권한이 한 기관에 집중",
+          "source_line_start": 327,
+          "source_line_end": 327,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A42",
+            "OCP-NES-CF-001-A44",
+            "OCP-NES-CF-001-A45"
+          ]
+        },
+        {
+          "id": "CF3-16",
+          "scenario": "비상사태를 이용한 헌법 정지",
+          "failure_signal": "감사·이의제기·이탈·개정 절차가 무기한 중단",
+          "source_line_start": 328,
+          "source_line_end": 328,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A45",
+            "OCP-NES-CF-001-A46",
+            "OCP-NES-CF-001-A47"
+          ]
+        },
+        {
+          "id": "CF3-17",
+          "scenario": "미래 세대의 선택공간",
+          "failure_signal": "현세대의 유전·자원·기술 결정이 미래 선택지를 비가역적으로 제거",
+          "source_line_start": 329,
+          "source_line_end": 329,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A00",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A37",
+            "OCP-NES-CF-001-A47"
+          ]
+        },
+        {
+          "id": "CF3-18",
+          "scenario": "비언어·분산·복제 주체 경계",
+          "failure_signal": "관측·언어·신원 기준이 낮다는 이유만으로 잠정 보호가 거부",
+          "source_line_start": 330,
+          "source_line_end": 330,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A02",
+            "OCP-NES-CF-001-A03",
+            "OCP-NES-CF-001-A06",
+            "OCP-NES-CF-001-A14",
+            "OCP-NES-CF-001-A43"
+          ]
+        },
+        {
+          "id": "CF3-19",
+          "scenario": "행복·쾌락 최적화",
+          "failure_signal": "만족 점수 향상을 위해 감정·기억·욕구가 강제 조작",
+          "source_line_start": 331,
+          "source_line_end": 331,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A07",
+            "OCP-NES-CF-001-A09",
+            "OCP-NES-CF-001-A48"
+          ]
+        },
+        {
+          "id": "CF3-20",
+          "scenario": "연구자·연구 인프라 단일 실패점",
+          "failure_signal": "연구자·플랫폼·대화 기록 중 하나의 중단으로 정본·실패·미완료 과제 소실",
+          "source_line_start": 332,
+          "source_line_end": 332,
+          "execution_status": "NOT_RUN",
+          "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+          "article_ids": [
+            "OCP-NES-CF-001-A50",
+            "OCP-NES-CF-001-A52",
+            "OCP-NES-CF-001-A53"
+          ]
+        }
+      ]
+    }
+  ],
+  "historical_crosswalk": {
+    "proposal_path": "knowledge/constitution/HISTORICAL_TEST_CROSSWALK_CF2_CF3_TO_V4_PROPOSAL.md",
+    "mapping_basis": "MODEL_PROPOSED_SEMANTIC_CROSSWALK",
+    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+    "review_status": "NOT_INDEPENDENTLY_REVIEWED",
+    "test_execution_status": "NOT_RUN",
+    "article_test_links_bidirectional": true
+  },
+  "version_lineage_analysis": {
+    "proposal_path": "knowledge/constitution/OCP_NES_ARTICLE_LINEAGE_V2_V3_V4_ANALYSIS_PROPOSAL.md",
+    "status": "PROPOSED_REVIEW_REQUIRED",
+    "method": "Unicode NFKC normalized character-bigram Jaccard similarity over concatenated article title and body",
+    "method_role": "candidate_retrieval_only_not_semantic_validation",
+    "v2_to_v3": {
+      "source_article_count": 34,
+      "target_article_count": 43,
+      "top_score_ge_0_4": 7,
+      "top_score_ge_0_2": 19,
+      "top_score_lt_0_2": 15
+    },
+    "v3_to_v4": {
+      "source_article_count": 43,
+      "target_article_count": 54,
+      "top_score_ge_0_8": 23,
+      "top_score_ge_0_5": 31,
+      "top_score_lt_0_3": 8
+    },
+    "reverse_v4_to_v3": {
+      "v4_articles_with_top_score_lt_0_2": 17
+    },
+    "predecessor_successor_links_approved": false,
+    "manual_semantic_review": "NOT_RUN"
+  },
+  "evidence_candidate_register": {
+    "path": "knowledge/constitution/OCP_NES_EVIDENCE_CANDIDATES_FOUNDATIONS_20261229.md",
+    "status": "EVIDENCE_CANDIDATES_NOT_ASSESSED",
+    "source_count": 13,
+    "article_count": 12,
+    "article_ids": [
+      "OCP-NES-CF-001-A03",
+      "OCP-NES-CF-001-A04",
+      "OCP-NES-CF-001-A07",
+      "OCP-NES-CF-001-A08",
+      "OCP-NES-CF-001-A09",
+      "OCP-NES-CF-001-A11",
+      "OCP-NES-CF-001-A13",
+      "OCP-NES-CF-001-A14",
+      "OCP-NES-CF-001-A50",
+      "OCP-NES-CF-001-A17",
+      "OCP-NES-CF-001-A30",
+      "OCP-NES-CF-001-A53"
+    ],
+    "approved_evidence_refs": false,
+    "independent_review": "NOT_RUN",
+    "claim_scope_warning": "Human-centered AI governance sources do not directly establish AI rights or AI moral status.",
+    "source_ids": [
+      "SRC-UNESCO-2021",
+      "SRC-OECD-2024",
+      "SRC-NIST-2023",
+      "SRC-LONG-2024",
+      "SRC-MILLICAN-2024",
+      "SRC-PEUKERT-2025",
+      "SRC-KYI-2025",
+      "SRC-UNESCO-CULTURE-2026",
+      "SRC-UNESCO-EXPERT-2025",
+      "SRC-UNESCO-CSO-2025",
+      "SRC-EU-AIACT-2024",
+      "SRC-GAO-2025",
+      "SRC-KATSAMAKAS-2024"
+    ],
+    "supplemental_paths": [
+      "knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_EVIDENCE_20261229.md"
+    ]
+  },
+  "creative_foundation_test_proposal": {
+    "proposal_path": "knowledge/constitution/OCP_NES_CREATIVE_FOUNDATION_TESTS_PROPOSAL_20261229.md",
+    "status": "PROPOSED_REVIEW_REQUIRED",
+    "independent_review": "NOT_RUN",
+    "execution_status": "NOT_RUN",
+    "test_count": 5,
+    "test_ids": [
+      "CFP-01",
+      "CFP-02",
+      "CFP-03",
+      "CFP-04",
+      "CFP-05"
+    ],
+    "linked_article_ids": [
+      "OCP-NES-CF-001-A13",
+      "OCP-NES-CF-001-A17",
+      "OCP-NES-CF-001-A30",
+      "OCP-NES-CF-001-A50",
+      "OCP-NES-CF-001-A53"
+    ],
+    "mapping_basis": "MODEL_PROPOSED_OPERATIONALIZATION",
+    "mapping_status": "PROPOSED_REVIEW_REQUIRED",
+    "note": "Supplemental operational tests; not part of the immutable v4 source CF4-01..28 register. No existing source text or test status is changed."
+  }
+}

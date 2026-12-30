@@ -9,5 +9,11 @@ description = "Privacy-minimizing, evidence-led local primitives for AUREN"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+docs = [
+  "Markdown>=3.7,<4",
+  "bleach>=6.2,<7",
+]
+
 [tool.setuptools]
-packages = ["auren_core"]
+packages = ["auren_core", "tools"]
