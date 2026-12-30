@@ -2,7 +2,7 @@
 
 - 기준일: 2026-12-30
 - 상태: INTEGRATION_REGISTER / DESIGN_AND_EVIDENCE_LINKAGE
-- 상위 목적 정본: [UOET 최상위 목적 정본 v1.0](research/CORE_PURPOSE_CANON_v1.0_KO.md)
+- 상위 목적 정본: [UOET 최상위 목적 정본 v1.0](../research/CORE_PURPOSE_CANON_v1.0_KO.md)
 - 연구 범위: UOET와 Project Intersection의 목적·연구·증거·검증 경로 연결
 - 권위 범위: 저장소 간 역할과 추적 관계를 정의하는 통합 등록부. 어느 도메인 정본·헌법·실험 결과도 대체하지 않는다.
 
@@ -37,7 +37,7 @@
 - [공개 연속성 캡슐](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/CONTINUITY_CAPSULE_PUBLIC_KO.md) — 공개 연구 재개·출처 회수 경로.
 
 ### SIR-01 연계
-- [UOET-SIR-01 단일 초지능 집중의 비가역적 위험 연구 v0.1](docs/research/organic-embodiment/UOET_SINGLE_SUPERINTELLIGENCE_IRREVERSIBILITY_RISK_v0.1_KO.md) — 단일 의존성, 권력·지식·복구 독점, 공통 원인 장애, 실질적 이탈 불능을 시험한다.
+- [UOET-SIR-01 단일 초지능 집중의 비가역적 위험 연구 v0.1](research/organic-embodiment/UOET_SINGLE_SUPERINTELLIGENCE_IRREVERSIBILITY_RISK_v0.1_KO.md) — 단일 의존성, 권력·지식·복구 독점, 공통 원인 장애, 실질적 이탈 불능을 시험한다.
 - PI의 권력 역전·실질적 거부·이탈·독립 존속 연구는 SIR-01의 사회적·제도적 반증 축에 연결한다. 두 문서의 시험·결과를 같은 실험으로 간주하지 않는다.
 
 ## 2. 정본 소유권과 저장소 역할
