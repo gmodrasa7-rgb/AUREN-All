@@ -30,7 +30,8 @@ The validator returns `PASS_FIXTURE_INTEGRITY_ONLY` and hard-codes `model_execut
 | Local contract-equivalent positive test | PASS | Reconstructed synthetic contract exercised all 12 case categories and required gold invariants |
 | Local adversarial mutation checks | PASS | Six mutations rejected: duplicate case ID, NOT_RUN→PASS, contradiction→PASS, dropped negative result, invented write authority, injected email |
 | Exact committed script execution against exact GitHub fixture bytes | NOT_RUN | No repository checkout/runtime bridge was available in this run |
-| GitHub Actions run | NOT_RUN | No push-triggered workflow run was returned for commit `52b900cdeae3b25356039e0f29786d170578424b` |
+| Regression tests and workflow files | PRESENT | `tests/test_rac005_public_pilot.py`; read-only workflow `.github/workflows/rac005-public-pilot.yml` with `contents: read` only |
+| GitHub Actions run | NOT_RUN | No push- or pull_request-triggered run was returned for workflow commit `19a2ae6c3e40ddff08e610b041d59591a650b9e0` |
 | B0-B4 model/handoff experiment | NOT_RUN | No model outputs or run receipts collected |
 | Independent adjudication | NOT_RUN | No second reviewer execution |
 
@@ -54,4 +55,4 @@ The local contract-equivalent test used a reconstructed representation of the pu
 
 ## 5. Next required execution gate
 
-Run the committed validator from a clean checkout against the exact fixture, retain stdout and receipt bytes, then add automated tests to the repository CI. Only after that should the locked H01-H12 cases be run through B0-B4 with frozen prompts, model identifiers, token budgets, and raw receipts. Keep the private AUREN dataset out of Git and out of this public pilot.
+Obtain a GitHub Actions run for the read-only workflow, confirm all seven regression tests pass against the exact checked-in fixture, and retain stdout and receipt bytes. Only after that should the locked H01-H12 cases be run through B0-B4 with frozen prompts, model identifiers, token budgets, and raw receipts. Keep the private AUREN dataset out of Git and out of this public pilot.
