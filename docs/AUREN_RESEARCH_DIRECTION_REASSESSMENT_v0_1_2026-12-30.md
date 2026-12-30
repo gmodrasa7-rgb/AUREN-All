@@ -199,3 +199,82 @@ A further exact read-back changed the integration diagnosis:
 - PR #147 does preserve the current main task ledger by referencing `execution_tasks`, which is an important compatibility advantage. PR #4/#60/#9 were developed on older/different base schemas and cannot simply replace current main's task schema.
 
 The previously recorded PR #60 vs PR #9 v6-v8 collision remains valid, but is incomplete without PR #147's separate v6. The canonical base must be current main v5 unless a separately reviewed migration proves otherwise. Do not choose an ordering solely by branch age or number of tests.
+
+
+## 11. Independent reinspection and corrections — 2026-12-30
+
+This section supersedes any broader interpretation in Sections 9–10. The earlier audit was useful for locating conflicts but did not fully establish branch ancestry or runtime schema compatibility.
+
+### 11.1 Branch ancestry correction
+
+The selected PRs do **not** all descend from one current main snapshot:
+
+- Current main is at commit `b524ce8e5d067b6e7455ded3961a6a5d8358e81f` in the compare response.
+- PR #4 and #9 share merge base `620af350d18fb4d3b9c56804882759644bc138a2`; their compare responses show main 41 commits ahead.
+- PR #60 has merge base `d51f0e4a203d049c41e5e4df16df0cb72bd739b3`; main is 35 commits ahead.
+- PR #140 and #145 have merge base `65ae3a43aa59941c95e5112b1934bb85ec96fbfe`; main is 11 commits ahead.
+- PR #147 targets PR #140's branch, not main. Its compare against the current #140 head reports 17 commits ahead and 2 behind; it is a stacked PR whose base has moved since its recorded base SHA.
+- PR #146 and #148 also have the older `65ae3a...` merge base; PR #150 has a different recorded base SHA and needs its own ancestry check.
+
+Therefore a single global merge order cannot be inferred from PR numbers or changed-file overlap. Rebase/ancestry reconciliation is a prerequisite. GitHub's current mergeable flag is not a substitute for semantic compatibility or test evidence.
+
+### 11.2 Confirmed runtime schema incompatibility: PR #9 vs PR #147
+
+The incompatibility is stronger than a migration-number collision.
+
+PR #9 schema v4 defines `research_sessions` without `task_id` and with `stop_reason`. PR #147's bridge expects `task_id` and inserts it, but its `CREATE TABLE IF NOT EXISTS` cannot add that column to a table already created by PR #9.
+
+PR #9 `research_queries` has `executed_at` and a constrained `query_role`, but no `query_fingerprint`. PR #147 expects and inserts `query_fingerprint`, and adds a uniqueness constraint on (session_id, query_fingerprint). Again, `CREATE TABLE IF NOT EXISTS` does not alter an existing table.
+
+Consequently:
+- If PR #9 schema is applied first, PR #147's `link_task` attempts to read/insert a missing `task_id` column and insert a missing `query_fingerprint` column. This is a direct runtime incompatibility.
+- If PR #147 bridge schema is applied first, PR #9's `CREATE TABLE IF NOT EXISTS` will not add `stop_reason`, `executed_at`, or the stronger role constraint. PR #9 consumers may then encounter missing-column or weakened-invariant behaviour.
+- The bridge's sync tables are also weaker than PR #9 v10 in specific ways: PR #9 checks 64-character payload/receipt hashes and adds a lease index; PR #147's runtime DDL omits some of those checks and the lease index. If bridge-created tables exist first, later `CREATE TABLE IF NOT EXISTS` statements do not retrofit them.
+
+This is a confirmed blocking incompatibility based on exact source definitions and SQL statements, not a hypothetical table-name collision.
+
+### 11.3 Test coverage gap
+
+PR #147's bridge tests initialize a fresh temporary database using the current v5 task schema and then call the bridge's `ensure_schema`. The inspected tests do not initialize the database from PR #9 v10 or PR #60 v8 and then run the bridge, nor do they exercise both migration orders. Therefore the reported bridge tests do not cover the incompatibility above.
+
+Required new disposable-database tests:
+1. v5 main -> PR #147 bridge.
+2. PR #9 v10 -> PR #147 bridge.
+3. PR #147 bridge -> PR #9 v10.
+4. PR #60 v8 -> reconciled schema.
+5. Both orders of PR #60 and PR #9 migrations.
+6. Existing-data preservation and exact table/index/trigger inventory.
+
+### 11.4 Event worker permission/security correction
+
+Exact workflow and worker source reads show:
+
+- PR #140 and #147 event-worker workflows declare `contents: write`, six-hour schedules, and issue/PR/comment triggers. Their workflow job filter and worker code include OWNER/MEMBER/COLLABORATOR checks. This is a mitigation, not approval to enable the worker.
+- PR #145 also contains an event-worker workflow with `contents: write`, six-hour schedule, `issues` and `issue_comment` triggers. Its job condition excludes pull_request and successful workflow_run, but does not filter untrusted issue/comment authors. The inspected PR #145 worker source does not contain the trusted-author-association check present in #140/#147.
+- Thus PR #145's worker workflow/code pair has an authorization-filter gap for issue/comment-triggered execution. This is a security blocker; do not copy or activate its worker workflow/code as-is. This finding does not establish arbitrary code execution; it establishes that the documented trusted-actor gate is absent on those trigger paths while the workflow has write permission.
+- PR #145's event worker is not a safe substitute for #140/#147's trusted-actor-gated version.
+
+### 11.5 Backup format correction
+
+PR #145's signed-backup implementation declares format v1 and its verifier requires exactly that format. PR #60's backup v2 records the actual maximum `schema_migrations.version` separately from SQLite `PRAGMA user_version` and accepts both v1 and v2 manifests. Porting PR #145 wholesale would regress v2 manifest compatibility. The correct candidate is a narrowly scoped Ed25519 signing change rebased onto the v2 backup implementation, followed by legacy-v1/v2, tamper, wrong-key and restore tests.
+
+### 11.6 Updated disposition
+
+- **Block direct integration** of PR #9 and PR #147 until research-session/query schemas and sync-table constraints are reconciled by explicit additive migrations.
+- **Block direct integration** of PR #60 and PR #9 until their v6-v8 migration meanings are renumbered/rebased and replay-tested.
+- **Keep PR #147 stacked on #140**, but refresh its base and test the resulting exact head.
+- **Reject PR #145 worker workflow as-is** due missing trusted-author filter; separately port signing onto backup v2.
+- **Keep PR #4 isolated** until its v4-era schema and harness are tested against the chosen current-main schema.
+- **Keep PR #140/#147 write-capable workflows disabled** pending independent permission and trigger review and explicit authorization.
+- **No merge, workflow activation, production DB mutation, or external model action occurred during this reinspection.**
+
+### 11.7 Revised status
+
+- PR metadata and compare/merge-base inspection: PASS for the selected refs at inspection time.
+- Migration-number collision: CONFIRMED.
+- PR #9/#147 runtime schema incompatibility: CONFIRMED by source-level column/DDL mismatch.
+- PR #147 tests cover fresh v5->bridge path: CONFIRMED by inspected test setup.
+- PR #9/#147 migration-order tests: NOT_PRESENT in inspected test file.
+- PR #145 trusted-author gate: ABSENT in inspected workflow/worker pair.
+- Actual migration replay, production DB restore, security execution test, and full independent review: NOT_RUN.
+- Overall P0 audit: **PARTIAL / BLOCKED**.
