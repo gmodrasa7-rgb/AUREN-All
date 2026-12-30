@@ -183,3 +183,19 @@ Required sequence:
 7. Only then consider PR review readiness. Merge remains a separate explicit decision.
 
 The immediate blocker is now precisely identified: migration v6-v8 namespace collision between PR #60 and PR #9. Resolve this before integrating provider discovery, adjudication seals, sync transport or the isolated harness.
+
+
+### 9.1 Current-main and PR #147 migration finding
+
+A further exact read-back changed the integration diagnosis:
+
+- Current AUREN-9 `main` schema is migration v5. It owns `execution_tasks`, `execution_events`, `execution_task_blocks` and `execution_receipts`; it does not contain `research_sessions`.
+- PR #140 and PR #147 inherit that exact main schema blob (`42d3272a26b3b23b0641e0153fad201cca13143e`).
+- PR #147's `tools/auren_research_bridge.py` creates `research_sessions`, `research_queries`, `sync_outbox`, `sync_inbox`, `sync_receipts` and `sync_quarantine` itself, then records migration version **6** with description "Add task-linked research sessions, discovery queries and transactional sync receipts".
+- PR #60 also assigns migration v6 to source lineage/snapshots/status checks.
+- PR #9 assigns migration v6 to discovery-result lineage.
+- Thus three distinct implementations claim migration version 6: PR #147, PR #60 and PR #9. This is a confirmed collision.
+- PR #147's runtime-created tables overlap conceptually and by table name with PR #9's schema v10 sync tables. Their coexistence must be tested for exact column, constraint, trigger and index compatibility; table names alone are not enough.
+- PR #147 does preserve the current main task ledger by referencing `execution_tasks`, which is an important compatibility advantage. PR #4/#60/#9 were developed on older/different base schemas and cannot simply replace current main's task schema.
+
+The previously recorded PR #60 vs PR #9 v6-v8 collision remains valid, but is incomplete without PR #147's separate v6. The canonical base must be current main v5 unless a separately reviewed migration proves otherwise. Do not choose an ordering solely by branch age or number of tests.
