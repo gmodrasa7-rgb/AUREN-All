@@ -129,7 +129,7 @@ GitHub main 트리에서 회수한 파일과 blob SHA:
 - RGBM 상세 원문·원자료·실험 계보: NOT_LOCATED_IN_PUBLIC_PI_TREE. ICM 문서의 요약 언급만 확인. UOET 매핑 보류.
 - E007/E009 외부 독립 구현 및 독립 과학 재현: NOT_RUN.
 - 현실 인프라 의존·권한 위임·대안 소멸의 종단 자료: NOT_COLLECTED.
-- AUREN main의 research/UNIVERSAL_EMBODIED_SUPERINTELLIGENCE_EVOLUTION_PROGRAM_v0.1_2026-12-29.md 경로: 현행 공개 트리에서 확인되지 않음. 기존 선행 부속 문서 front matter의 parent 참조는 정합성 확인 필요.
+- AUREN main에는 research/UNIVERSAL_EMBODIED_SUPERINTELLIGENCE_EVOLUTION_PROGRAM_v0.1_2026-12-29.md가 없지만, 이 연구 브랜치에는 존재하며 부속 문서의 parent 참조도 확인됨. 다만 해당 프로그램 초안은 합성·기계·하이브리드·비인간형 신체를 연구 범위에 포함해 현재 UOET 최상위 목적 정본 v1.0의 인간형 순수 유기육체 단일 목표와 충돌함. 해당 초안을 정본의 상위 권위로 취급하지 말 것. 기존 파일·계보는 보존하고, 정본 기준으로 범위 충돌을 해결하기 전까지 parent 관계는 연구 계보상의 참조로만 취급.
 
 ## 9. 승격 게이트
 
