@@ -56,8 +56,8 @@ The local contract-equivalent test used a reconstructed representation of the pu
 - Exact-fixture CLI receipt generation and artifact upload: PASS (run #10).
 - Receipt generation and artifact upload in the enhanced workflow: PASS.
 - Model execution and answer-quality evaluation: NOT_RUN.
-- Overall: PARTIAL PASS. No performance improvement, reliable handoff, or production readiness is claimed.
+- Phase 0 overall: PASS for fixture integrity, privacy-pattern screening, exact CLI execution, and seven regression tests. The wider RAC-005 benchmark remains PARTIAL PASS because model transfer, answer-quality scoring, retrieval evaluation, and independent reproduction have not run. No performance improvement or production readiness is claimed.
 
 ## 5. Next required execution gate
 
-Restore a runtime path to GitHub or obtain a GitHub Actions run for the read-only workflow; confirm all seven regression tests pass against the exact checked-in fixture, and retain stdout and receipt bytes. The present execution environment cannot resolve github.com, and the connected GitHub tools expose run lookup but no workflow-dispatch action. Only after that should the locked H01-H12 cases be run through B0-B4 with frozen prompts, model identifiers, token budgets, and raw receipts. Keep the private AUREN dataset out of Git and out of this public pilot.
+Phase 1 remains blocked on access to the private AUREN SQLite database and approved labelled qrels; these were intentionally not opened. Phase 2 requires a second independent model/provider and a separate adjudicator. No such external model execution interface was available in this run, so B0-B4 cross-model execution remains NOT_RUN. The prepared public protocol and fixture are ready for that experiment. Keep private qrels and conversations out of Git.
