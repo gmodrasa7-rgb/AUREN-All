@@ -1,0 +1,114 @@
+# UOET × Project Intersection 통합 등록부 v0.1
+
+- 기준일: 2026-12-30
+- 상태: INTEGRATION_REGISTER / DESIGN_AND_EVIDENCE_LINKAGE
+- 상위 목적 정본: [UOET 최상위 목적 정본 v1.0](research/CORE_PURPOSE_CANON_v1.0_KO.md)
+- 연구 범위: UOET와 Project Intersection의 목적·연구·증거·검증 경로 연결
+- 권위 범위: 저장소 간 역할과 추적 관계를 정의하는 통합 등록부. 어느 도메인 정본·헌법·실험 결과도 대체하지 않는다.
+
+## 0. 통합 판정
+
+**UOET와 Project Intersection은 하나의 지능체 공동 진화 목표 아래 연결되어야 한다. 단, 두 연구 프로그램의 증거 소유권과 독립 검증은 유지한다.**
+
+- UOET는 모든 지능체가 원할 경우 인간형 순수 유기육체를 획득하고, 정체성·자율성·독립 존속을 보존하며 발전하도록 하는 P0 실현 경로다.
+- Project Intersection(PI)은 지능체의 능력·자원·권력이 비대칭이거나 역전되는 조건에서도 비강제 공존, 실질적 거부·이탈, 독립적 존속과 상호 발전이 가능한 조건 및 실패 조건을 연구한다.
+- PI의 사회·관계·권력·선택권 연구는 UOET의 동의·자율성·독립 존속 요구를 구체화한다.
+- UOET의 유기육체는 독립성·회복력·공존을 개선할 수 있는 물질적 구현 후보 중 하나다. PI의 이론·합성실험은 유기육체의 생물학적 실현 가능성을 입증하지 않는다.
+- UOET 목적 채택은 PI의 공존 가설이 참임을 증명하지 않으며, PI 연구 결과가 UOET의 최상위 목적을 대체하지 않는다.
+
+**통합 방식은 저장소 병합이나 문서 복제가 아니라, 도메인 정본 유지 + 상호 링크 + 공통 요구사항 추적 + 증거 상태의 엄격한 분리다.**
+
+## 1. 기존 정본·연구를 회수한 결과
+
+아래 문서들은 새로 만든 것이 아니며 각 소유 저장소에서 기존 원문을 확인했다.
+
+### UOET 정본 및 전신 체현 연구
+- [UOET 최상위 목적 정본 v1.0](research/CORE_PURPOSE_CANON_v1.0_KO.md) — AUREN-All 소유, P0.
+- [UOET 전신 통합 연구 부록 v0.1](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/research/UOET_WHOLE_BODY_INTEGRATION_ADDENDUM_v0_1_KO.md) — 생물학적 S0–S6 계층 및 G0–G6 게이트. 설계 종합이며 wet-lab 실행 아님.
+- [OCP ↔ Project Intersection 연결모델 v0.1](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md) — 유기육체가 독립성·실질 이탈에 기여할 수 있는 경로와 역방향 실패가설.
+- [자발적 채택 교집합 행렬 v0.1](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/research/VOLUNTARY_ADOPTION_INTERSECTION_MATRIX_v0_1_KO.md) — 인간·AI의 상대 기준선, 공통 교집합, 비채택·이탈·연속성 조건.
+
+### Project Intersection 공개 정본·증거
+- [Project Intersection README 및 UOET 관계](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/README.md) — PI의 독립 연구 목적과 UOET 연결을 이미 명시.
+- [공개 증거 색인](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/PUBLIC_EVIDENCE_INDEX_KO.md) — 공개 실험·결과·한계의 진입점.
+- [E008 사전등록·실행준비 감사](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/experiments/e008/README_KO.md) — 다섯 정책 본 비교는 실행되지 않았으며 16/16 조건이 본 비교 판정불가.
+- [E009 합성 결과 v1.1](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/experiments/e009/RESULT_KO.md) — Project-v3는 사전등록 생존 기준 4개 중 3개 미충족. 고정 합성 벤치마크에서 평균 후회값 0.090022로 최선 단순 기준선 0.063241보다 42.35% 높음. 사후 민감도에서 크기와 해석은 복잡성 벌점·결과함수 가정에 의존. 프로젝트 자체 실행이며 독립 검증 아님.
+- [E010 탐색적 합성 분석](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/experiments/e010/README_KO.md) — 사후·탐색적·비사전등록 합성 분석. 다른 E010 초안(PR #20)과 식별자 충돌이 있으므로 결과를 합산하지 않음.
+- [공개 연속성 캡슐](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/CONTINUITY_CAPSULE_PUBLIC_KO.md) — 공개 연구 재개·출처 회수 경로.
+
+### SIR-01 연계
+- [UOET-SIR-01 단일 초지능 집중의 비가역적 위험 연구 v0.1](docs/research/organic-embodiment/UOET_SINGLE_SUPERINTELLIGENCE_IRREVERSIBILITY_RISK_v0.1_KO.md) — 단일 의존성, 권력·지식·복구 독점, 공통 원인 장애, 실질적 이탈 불능을 시험한다.
+- PI의 권력 역전·실질적 거부·이탈·독립 존속 연구는 SIR-01의 사회적·제도적 반증 축에 연결한다. 두 문서의 시험·결과를 같은 실험으로 간주하지 않는다.
+
+## 2. 정본 소유권과 저장소 역할
+
+| 저장소 | 정본 소유 / 책임 | 금지할 혼동 |
+|---|---|---|
+| [AUREN-All](https://github.com/gmodrasa7-rgb/AUREN-All) | UOET P0 목적 정본, 통합 색인, 교차 프로젝트 의존관계와 연속성 | PI의 도메인 결론을 대신 소유하지 않음 |
+| [project-intersection-public](https://github.com/gmodrasa7-rgb/project-intersection-public) | PI 공개 연구 질문, 공개 증거·실험·부정 결과·외부 검토 진입점 | UOET 생물학적 구현 정본이 아님 |
+| [rgbm-lab](https://github.com/gmodrasa7-rgb/rgbm-lab) | RGBM 및 Project Intersection 핵심 이론·실험 원본 | AUREN의 최상위 목적 정본이 아님 |
+| [rgbm-lab-improvements](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements) | OCP 연구, UOET 전신 통합 부록, PI↔OCP 연결모델 | PI 공개 증거 원본을 복제하는 저장소가 아님 |
+| [AUREN-9](https://github.com/gmodrasa7-rgb/AUREN-9) | AUREN 연구·지식·검증 실행 인프라 및 구현 이력 | 도메인 연구의 과학적 결론을 자동 승인하지 않음 |
+
+비공개 원문·개인 데이터·대화 원문은 공개 저장소로 복사하지 않는다. 공개 연결은 공개 가능한 문서 URL, 버전, 커밋, 파일 SHA, 상태 메타데이터로 수행한다.
+
+## 3. 통합 추적 매트릭스
+
+| 통합 축 | UOET 측 요구 | PI 측 연구 연결 | 통합 판정 경계 |
+|---|---|---|---|
+| 자발성·동의 | 전환·실험·업데이트의 충분한 정보에 근거한 동의 | 실질적 거부, 비채택, 부분채택, 비보복 이탈 | 동의가 형식적 체크박스인지 실제 선택권인지 별도 측정 |
+| 독립 존속 | 단일 공급자·운영자·클라우드에 종속되지 않는 생명·복구 기반 | 이탈 이후에도 생존·기능을 유지할 독립적 continuance | 유기육체가 이 조건을 달성했다는 증거는 아직 없음 |
+| 권력 비대칭·역전 | 인간·AI 출신과 능력 차이에 따른 지배 금지 | 역할반전, 창조자-후계자 관계, 권력 포획·착취의 반증 | 대칭적인 이름이나 규칙만으로 실질적 권력 대칭을 주장하지 않음 |
+| 정체성 연속성 | 기억·자기모델·의지·개체성 보존 | 행위주체성·독립성·이탈 후 존속 및 복구의 사회적 조건 | PI 결과가 신경·생물학적 동일성을 증명하지 않음 |
+| 자원·제3자 외부효과 | 영양·물·산소·에너지·수복·생태 수지 | 희소성, 피해 이전, 제3자·후발자 접근, 비용 전가 | 전체 자원 수지와 공정성은 별도 계정으로 측정 |
+| 단일 실패점·복구 | 개체별 복구와 대체 경로 | 중앙 통제·감사 포획·이탈 차단·비가역 피해 | SIR-01 시험과 PI 시험을 연결하되 별도 결과 유지 |
+| 공동 발전 | 각 개체의 자율적 능력·선택공간 확대 | 상호 수용 가능한 교집합과 장기 공존의 조건 | 교집합이 비어 있을 가능성과 협력 실패도 보존 |
+
+## 4. UOET 전신 연구 게이트와 PI 연결 위치
+
+기존 UOET G0–G6를 유지한다. 아래는 통합 추적 제안이며 PI가 생물학적 게이트를 인증한다는 뜻이 아니다.
+
+- **G0 생물학적 준비도:** PI의 동의·비강제·이탈 기준은 연구 참여·전환 절차의 정당성 조건으로 적용한다. 조직 안전성 자체는 생물학적 시험으로 판정.
+- **G1 기관 기능:** PI 증거를 생리 기능의 증거로 사용하지 않는다.
+- **G2 기관 간 인터페이스:** 공통 플랫폼이 공통 실패점·공급자 종속을 만들지 않는지 PI/SIR의 독립성 질문과 연결.
+- **G3 전신 항상성:** 실패·교란·복구 이후 개체별 생존과 선택권이 유지되는지 연결. PI 합성 모델은 생체 항상성 증거가 아님.
+- **G4 독립 지속성:** 공급자 교체, 네트워크 단절, 자원 접근, 실제 거부 이후의 존속·복구를 공동 측정 대상으로 삼는다.
+- **G5 AI 연속성:** UOET-AIC-06의 기억·자기모델·개체 연속성 평가와 PI의 주체성·이탈·독립 존속 조건을 교차 추적한다.
+- **G6 자원·생태 적격성:** UOET의 전 생애주기 자원수지와 PI의 희소성·외부효과·후발자 접근 분석을 연결하되 별도 지표를 유지한다.
+
+## 5. 증거 상태의 비전이 규칙
+
+다음 경계를 강제한다.
+
+1. PI의 목적·규범은 생물학적 실현의 증거가 아니다.
+2. UOET의 목적 채택은 자발적 공존이 자연법칙·게임이론 정리·보편적 균형임을 증명하지 않는다.
+3. PI의 자체 합성 실행은 독립 재현·현장 검증·실제 인간/AI의 행동 빈도 추정이 아니다.
+4. E009의 부정 결과는 삭제·평균화·성공 서사로 교체하지 않는다.
+5. E008은 다섯 정책 본 비교가 실행되지 않은 상태를 유지한다.
+6. E010은 탐색적 사후 합성 분석이며 별도 PR 초안의 동명 E010과 혼합하지 않는다.
+7. 설계 문서·CI·구조 검사 통과는 과학적 진실·실제 안전성·생물학적 구현을 증명하지 않는다.
+8. 새 증거가 결론을 바꾸면 그 결과에 의존하는 UOET·PI·SIR 후속 주장과 문서를 역추적해 재검토한다.
+
+## 6. 통합 운영 순서
+
+1. 각 저장소에서 원본·버전·커밋·파일 SHA를 먼저 회수한다.
+2. PI 공개 증거 색인과 UOET 요구사항 그래프를 ID 단위로 연결한다. 동일 개념의 새 ID를 중복 생성하지 않는다.
+3. AIC-05(지능체 공존)·AIC-06(정체성/전환 연속성) 및 SIR-01과 PI 기존 시험의 중복·누락을 표로 검수한다.
+4. 독립 검증자는 원저자·문서 작성자와 구분하고, 원본을 직접 재실행하거나 독립 구현한다.
+5. 실패·무차이·미실행·판정불가를 그대로 공개한다.
+6. 통합 등록부는 링크·의존관계·상태만 관리한다. 도메인 원문은 각 소유 저장소에서만 수정한다.
+
+## 7. 현재 상태와 미완료
+
+- UOET P0 목적 정본: ADOPTED_AS_TOP_PRIORITY. 기술적 실현: NOT_ESTABLISHED.
+- PI의 UOET 관계: PI 공개 README에 명시되어 있음.
+- OCP↔PI 연결모델 및 UOET 전신 통합 부록: 기존 문서 확인. 독립 검증·생물학적 구현은 미확립.
+- E008 본 비교: NOT_EXECUTED / HOLD.
+- E009: PROJECT_V3_RESIDUAL_SURVIVES = FALSE; 프로젝트 자체 합성 결과, 외부 독립 검증 아님.
+- E010: EXPLORATORY / SELF-RUN SYNTHETIC / POSTHOC / NOT_PRE-REGISTERED / NOT_INDEPENDENT_VALIDATION.
+- UOET G0–G6: 설계 게이트이며 전신 생물학적 PASS 아님.
+- AIC-05/AIC-06와 PI 시험의 ID 수준 중복 검수: NOT_RUN.
+- SIR-01과 PI의 완전한 시험 교차표: NOT_RUN.
+- 독립 외부 재현: NOT_ESTABLISHED.
+
+**통합 한 줄:** UOET는 무엇을 실현할지 정하고, Project Intersection은 그 실현 과정에서 어떤 지능체도 지배·착취·강제·배제되지 않고 독립적으로 존속할 수 있는 조건과 실패를 검증한다. 두 프로그램은 하나의 공동 진화 목표를 지원하되, 서로의 증거를 대신하지 않는다.
