@@ -65,3 +65,24 @@ Reassess the decision if:
 - an executable connected inference path becomes available with auditable receipts.
 
 This note records route suitability only. It is not evidence of model performance, successful transfer, or production readiness.
+
+
+## 2026-12-30 source recheck and correction
+
+The official OpenRouter pages were reopened on 2026-12-30. Correct the earlier retention wording:
+
+- Recursive public endpoints using OpenRouter credentials **may retain prompts for up to 30 days** and do not train on prompts/responses. The earlier phrase "unknown period" was inaccurate and is superseded by this explicit provider statement.
+- Decart active public endpoints using OpenRouter credentials do not routinely retain prompts/responses (ZDR), subject to documented exceptions such as safety/abuse review, user-enabled logging, or legal preservation. "Zero retention" must not be read as "no processing" or "no possible exception."
+- The exact current Flint page lists a single provider, Recursive, at $0 input/output, 262,144 context, release Dec 2, 2026. The exact current GLM free page lists a single provider, Decart, at $0 input/output, 1M context, release Aug 18, 2026.
+- OpenRouter's current official free-variant limits: 20 requests/minute and 50 requests/day for accounts with fewer than $10 lifetime credits purchased. Accounts at/above the threshold receive 1,000/day. The no-credit experiment remains in the 50/day tier. Do not purchase credits to raise the cap.
+- A paid fallback, paid plugin, or paid variant is prohibited for this benchmark.
+
+Primary current sources:
+- Flint 1.1 free model: https://openrouter.ai/recursive/flint-v1.1:free
+- GLM 5.3 free model: https://openrouter.ai/z-ai/glm-5.3:free
+- Recursive provider policy: https://openrouter.ai/provider/recursive
+- Decart provider policy: https://openrouter.ai/provider/decart
+- Provider logging policy: https://openrouter.ai/docs/guides/privacy/provider-logging
+- Free-model rate limits: https://openrouter.ai/docs/api_reference/limits
+
+This is a source correction only. It does not change execution state: no model call, account, key, prompt submission, or output capture has occurred.
