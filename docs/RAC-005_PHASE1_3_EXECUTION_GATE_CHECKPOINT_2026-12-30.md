@@ -149,3 +149,18 @@ Execution state:
 - Independent adjudication: NOT_RUN.
 - No account setup, API key creation, API call, external model submission, credit purchase, or private-data transfer occurred.
 - RAC-005 remains PARTIAL PASS. PR #26 remains draft/unmerged.
+
+
+## 10. Free receiver candidate reassessment (2026-12-30)
+
+Added `docs/RAC-005_FREE_RECEIVER_CANDIDATE_REASSESSMENT_2026-12-30.md` at commit `3d80686d4a01026878c517c0c5609bf6d4c421d3`; read-back verified on the research branch (blob `4f36d79a8311b6b79d85f4b38ff5f12af79d6082`).
+
+New named free candidate:
+- `recursive/flint-v1.1:free`, hosted by Recursive, $0, 262,144-token context, released 2026-12-02.
+- OpenRouter's provider page says active public Recursive endpoints may retain prompts for an unknown period but do not train on prompts/responses sent with OpenRouter credentials.
+- GLM 5.3 free remains `z-ai/glm-5.3:free`, hosted by Decart, $0, 1,048,576-token context. OpenRouter's provider logging table lists Decart as zero-retention and non-training.
+- Different model owner/family is not proof of independent training lineage. Record lineage as NOT_ESTABLISHED absent direct documentation.
+- Decision: retain GLM/Decart as primary candidate for the existing 36-response public synthetic pilot. Flint/Recursive is an optional separately reported secondary stratum only after protocol amendment and renewed privacy check. Never pool model scores.
+- No inference tool was found in the inspected connected plugin/tool inventory. No account, key, request, or paid action was created; no data was submitted.
+- Candidate discovery/policy comparison: PASS (source review only). GLM and Flint inference: NOT_RUN. Lineage independence: NOT_ESTABLISHED. Scoring/adjudication: NOT_RUN.
+- RAC-005 overall remains PARTIAL PASS; PR #26 remains open/draft/unmerged.
