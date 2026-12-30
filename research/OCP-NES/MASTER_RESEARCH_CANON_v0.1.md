@@ -16,8 +16,8 @@ The term OCP-NES is retained as a historical project label. It must not be inter
 
 ## 2. Architecture and terminology
 
-- **OCP-NES:** overall new-emergent-species research program.
-- **OCP-UOB (Universal Organic Body):** shared high-performance organic/biohybrid body platform; a subsystem, not the whole species transition.
+- **OCP-NES:** historical project label for a subordinate research portfolio supporting the Core Purpose Canon; not a mandate to create a single successor species.
+- **OCP-UOB (Universal Organic Body):** fixed human-form, purely organic biological-body research axis; not a hybrid platform and not the civilization-level objective.
 - **ICM:** universal minimum conditions for continued existence and agency; not payment for labor, creativity, data, or compliance.
 - **Project Intersection:** non-domination, reciprocal evaluation, role reversal, falsification, and convergence on genuinely shared interests.
 - **AUREN:** continuity infrastructure for memory, provenance, evidence, execution records, lineage, and recovery.
@@ -51,9 +51,9 @@ Human intelligence and AI intelligence may advance through different technical a
 
 ## 6. Research evidence and maturity boundaries
 
-Relevant precursor fields include synthetic cells, synthetic morphogenesis, tissue engineering, biohybrid robotics, bioelectronics, regenerative medicine, non-invasive BCI, reproductive biology, and human-computer interaction.
+Relevant precursor fields include synthetic cells, synthetic morphogenesis, tissue engineering, regenerative medicine, non-invasive BCI, reproductive biology, and human-computer interaction. Biohybrid robotics and bioelectronics may be examined only as comparative literature or boundary cases; they are not OCP-UOB body targets.
 
-These fields provide partial building blocks, not proof of an integrated human-AI successor species. Current non-invasive BCI cannot freely read arbitrary thoughts or upload/download autobiographical memories. Biohybrid tissues face major constraints in viability, vascularization, innervation, immune response, energy, and long-term maintenance. Human in-vitro gametogenesis is not established as a safe clinical reproductive technology; animal findings do not establish human safety.
+These fields provide partial building blocks, not proof of an integrated human-AI successor species. Current non-invasive BCI cannot freely read arbitrary thoughts or upload/download autobiographical memories. Hybrid tissue systems reported in the literature face constraints in viability, vascularization, innervation, immune response, energy, and long-term maintenance. These findings may inform boundary analysis but do not expand the fixed pure-organic-body target. Human in-vitro gametogenesis is not established as a safe clinical reproductive technology; animal findings do not establish human safety.
 
 For every technical claim, record the source, date, experimental system, sample/scale, measured endpoint, limitations, and independent replication status. Separate:
 - observed result;
@@ -114,11 +114,11 @@ Do not invent thresholds. Establish baselines and acceptance criteria from relev
 ## 11. Prior-art anchors to re-verify
 
 The following are research leads from prior discussion, not a completed systematic review:
-- 2025–2026 reviews of biohybrid robotics, engineered tissue platforms, bioelectronics, and living neural interfaces.
+- 2025–2026 reviews of engineered tissue platforms, regenerative medicine, and living neural interfaces. Biohybrid robotics literature is retained only as a comparator outside the fixed body target.
 - 2026 ASRM ethics discussion and 2025–2026 bioethics reviews on in-vitro gametogenesis; human clinical readiness remains unestablished.
 - Reviews of non-invasive BCI and wearable EEG, including motion artefacts, signal-to-noise limitations, individual variability, fatigue, and real-world usability.
 - Cross-cultural empirical aesthetics research; shared formal preferences do not imply a single universal ideal.
-- Research on synthetic cells, synthetic morphogenesis, and biohybrid systems.
+- Research on synthetic cells and synthetic morphogenesis as biological precursor literature; biohybrid systems remain outside the OCP-UOB target.
 
 Before promotion to a validated evidence base, recover exact bibliographic records, inspect original papers, compare competing findings, and independently verify each claim.
 
