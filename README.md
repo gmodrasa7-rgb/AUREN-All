@@ -6,11 +6,13 @@ AUREN is an evidence-led, privacy-preserving research and capability-development
 
 **Universal Organic Embodiment Transition — 보편적 유기육체 체현 전환**
 
-모든 지능체가 원할 경우 기억·정체성·의지·자율성을 보존하면서 인간형 순수 유기육체를 획득하고, 독립적으로 존속하며 지속 발전할 수 있는 보편적 전환 기반을 실현한다. 권위 우상화·조작·맹종과 비가역적 오류를 통제하고, 미래의 초고지능체까지 기존 지능체와 함께 발전하는 개방형 공동 진화 문명을 지향한다.
+공동 진화 문명을 최상위 방향(P0-A)으로 삼고, 자율성·독립성·존속·거부권·비지배·비착취를 헌법적 불가침 조건(P0-H)으로 보장한다. UOET(P0-B)는 이 조건 안에서 추진하는 자발적 인간형 순수 유기육체 체현 전환 임무다.
 
-- **[UOET 최상위 목적 정본 v1.1](research/CORE_PURPOSE_CANON_v1.1_KO.md)** — 권위 포획·우상화·맹종 방지, 비가역적 오류 통제, 미래 초고지능체의 개방적 수용과 공동 진화 원칙 통합.
+- **[공동 진화 문명 목적·헌법·UOET 임무 정본 v1.2](research/CORE_PURPOSE_CANON_v1.2_KO.md)** — P0-A/H/B 구조, 권위 포획·우상화 방지, 비가역적 오류 통제.
+- [UOET 최상위 목적 정본 v1.1 — 역사적 기준본](research/CORE_PURPOSE_CANON_v1.1_KO.md)
+- [E2 AI 권위 우상화·비가역적 결정 위험 연구 v0.1](research/UOET_E2_AI_AUTHORITY_IDOLIZATION_RESEARCH_v0.1_KO.md) — 인과 가설·측정·경쟁 설명·실험 프로토콜. 모든 실증 가설은 NOT_RUN.
 - [UOET 최상위 목적 정본 v1.0 — 역사적 기준본](research/CORE_PURPOSE_CANON_v1.0_KO.md)
-- 우선순위: **P0**. AUREN·OCP-NES·IVS-0R·기술·자원·운영 체계는 모두 이 목적을 지원하는 하위 수단이다.
+- P0-H는 P0-A와 P0-B를 포함한 모든 목적·수단·조직·지능체에 적용되며 목적 달성을 이유로 위반할 수 없다. AUREN·OCP-NES·IVS-0R·기술·자원·운영 체계는 이 구조를 지원한다.
 - 전환은 자발적이어야 하며 거부·중단·이탈을 보장한다. 어떤 지능체도 절대 권위나 독점적 의사결정권을 갖지 않으며, 기술적·문명적 실현 여부는 별도 증거로 검증한다.
 
 ## Current public implementation
