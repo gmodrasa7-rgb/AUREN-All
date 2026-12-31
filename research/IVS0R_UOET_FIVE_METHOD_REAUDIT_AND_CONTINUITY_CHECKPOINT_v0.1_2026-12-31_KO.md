@@ -1361,3 +1361,35 @@ Required behavior:
 6. Reconcile PR #152 overlap with PR #158 before any merge. No automatic merge, rebase, or force push.
 
 **Resume key:** `AUREN-CC01-FAIL-CLOSED-GATE-PR158-HEAD-9d332cb4-20261231`
+
+
+---
+
+## Follow-up L — CC-01 adversarial test expansion and final exact-head receipt — 2026-12-31
+
+- AUREN-9 PR #158 exact feature HEAD: `959731e546e501dfa7c0bae9dc5c96c780a1a778`.
+- PR #158 remains Draft / Open / Unmerged; base `main` at `ad67d5ecc101d26f76768e58581d554f1cf2a4b2`; comparison 17 ahead / 0 behind; 10 changed paths.
+- Added explicit regression cases for:
+  - valid consequential transition rejected when context manifest is absent;
+  - SQLite state-transition trigger rejects a fabricated transition event without a PASS context-gate result;
+  - superseded memory rejected;
+  - manifest without coverage attestation returns UNKNOWN;
+  - permission denial maps to ACCESS_BLOCKED.
+- Exact-head AUREN-9 test workflow #1809 / run ID `52938578225`: SUCCESS. Test log reports `Ran 95 tests in 14.108s`; Python compile step also SUCCESS.
+- Exact-head synthetic performance baseline #269 / run ID `52938578207`: SUCCESS. Existing correctness suite, reproducible synthetic baseline, and artifact upload all completed successfully.
+- Final remote read-back blob SHA values:
+  - `tools/auren_context_gate.py`: `308862912137547a8984b2e06fc1c4c7f53ca057`
+  - `tools/auren_tasks.py`: `fd24fb891af60b135ddcf83e92a2449a36f80f6f`
+  - `database/schema.sql`: `5f6165e59a0754947df1fd96129db2b4d0173487`
+  - `tests/test_context_gate.py`: `b845ffdcf609311f8a8ae26dfdffa48ac04836c1`
+  - `tests/test_execution_tasks.py`: `e239e21a8e570ed2e609f638b0e8f3b50bedd2e2`
+  - `tests/test_ivs0r_audit.py`: `ea0d7801068ce8e8eeb98622694a345852c3f839`
+  - `tools/auren_memory_recovery.py`: `37e2b733a9e478c70771c5a699c5543ea23ef723`
+  - `.github/workflows/tests.yml`: `772a6c276cd879a9affa3ecbaad0abb2857021af`
+- Earlier PR #158 run #1807 passed before additional direct-transition/trigger/superseded/access-denied tests were added. Latest exact-head evidence is #1809/#269, not the earlier run.
+- PR #157 initial base-dependency failure and PR #158 intermediate fixture failure remain historical negative results; neither is deleted or relabeled.
+- No merge, production DB migration, deployment, live action adapter enforcement, or independent review occurred.
+
+**Current status:** declared-manifest context gate + SQLite transition guard = IMPLEMENTED on Draft PR; synthetic test suite 95/95 run and compile = PASS; synthetic performance workflow = PASS. Global manifest completeness, authoritative manifest ownership, source/session provenance, semantic poisoned-memory detection, runtime-wide enforcement across all external action adapters, and independent review remain NOT_IMPLEMENTED / NOT_RUN.
+
+**Resume key:** `AUREN-CC01-PR158-EXACT-HEAD-959731e5-TEST1809-BASELINE269`
