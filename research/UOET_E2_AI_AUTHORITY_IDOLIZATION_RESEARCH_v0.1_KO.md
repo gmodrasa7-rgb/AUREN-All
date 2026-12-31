@@ -84,6 +84,9 @@
 - Human-machine collaboration in governance: https://www.cambridge.org/core/journals/data-and-policy/article/humanmachine-collaboration-for-enhanced-decisionmaking-in-governance/0503282B5F04A6C52DDDCFAA883DEC31 — 감독 구조에 관한 연구 맥락.
 - Sycophancy in AI responses (2023): https://arxiv.org/abs/2310.13548 — 아첨형 응답의 모델 학습·평가 메커니즘에 관한 연구. 프리프린트임을 구분한다.
 - Human-in-the-loop oversight review (2026): https://www.sciencedirect.com/science/article/pii/S0001691826019487 — 형식적 감독과 실질적 검증의 차이를 검토하는 연구 맥락.
+- Alon-Barkat & Busuioc, “Human–AI Interactions in Public Sector Decision Making: Automation Bias and Selective Adherence” (Journal of Public Administration Research and Theory, 2022): https://doi.org/10.1093/jopart/muac007 — 네덜란드 3개 실험, 총 N=2,854. 첫 두 연구와 공무원 표본 연구에서 단순 자동화 편향을 일관되게 확인하지 못했고, 일부 조건에서는 기존 집단 고정관념과 일치하는 조언에 대한 선택적 수용이 관찰됐다. 자동화 편향이 모든 맥락에서 필연적이라는 주장을 반박하는 핵심 자료다.
+- Tedone et al., “See something, say something: A meta-analytic review of safety voice” (International Journal of Management Reviews, 2025): https://doi.org/10.1111/ijmr.12401 — 49개 독립 연구, 50,856명 메타분석. 안전 발언은 안전 지원적 환경에서 더 흔하고 안전 준수 행동과 양의 관련성을 보였다. E2의 보호된 이의제기 변수를 뒷받침하지만 AI 우상화에 특화된 인과 증거는 아니다.
+- Burris, “The Risks and Rewards of Speaking Up: Managerial Responses to Employee Voice” (Academy of Management Journal, 2012): https://doi.org/10.5465/amj.2010.0562 — 현장 연구 1건과 실험 2건에서 도전적 발언을 하는 직원이 지지적 발언을 하는 직원보다 낮은 성과 평가와 아이디어 수용을 경험할 수 있음을 보고했다. 이의제기 보호를 선언이 아닌 실제 보복·평가·채택 결과로 측정할 근거다.
 
 ## 7. 공개 사례 연구의 재현 가능한 코딩 프로토콜
 
