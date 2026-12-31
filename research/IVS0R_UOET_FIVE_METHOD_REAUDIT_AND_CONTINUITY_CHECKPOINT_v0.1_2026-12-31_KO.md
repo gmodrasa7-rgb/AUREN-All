@@ -1284,3 +1284,80 @@ Required behavior:
 - Private real-conversation retrieval benchmark: NOT_RUN.
 - Independent reviewer/replication: NOT_RUN.
 - No AUREN-9 source files modified in this follow-up.
+
+
+---
+
+## Follow-up K — CC-01 fail-closed gate implementation and exact-head validation — 2026-12-31
+
+### 1. Current implementation candidate
+- Implementation repository: `gmodrasa7-rgb/AUREN-9`.
+- Combined integration PR: https://github.com/gmodrasa7-rgb/AUREN-9/pull/158
+- Branch: `feat/cc01-context-gate-stacked-on-pr152-20261231`.
+- Exact feature HEAD: `9d332cb4aab6f60ba3ddab19e0ec94ea9a2772bb`.
+- PR state: Draft / Open / Unmerged.
+- Base: `main` at `ad67d5ecc101d26f76768e58581d554f1cf2a4b2`.
+- Comparison: 14 commits ahead / 0 behind; 10 changed paths (includes the PR #152 recovery precursor paths and CC-01 gate integration).
+- The branch includes the existing PR #152 recovery implementation in its ancestry. The context gate calls that existing recovery API; it does not create a second retrieval engine.
+- PR #152 remains separately Draft/Open/Unmerged. PR #158 currently contains its retrieval code and tests as part of a combined integration candidate. Do not merge both independently without reconciling their overlapping commits/files.
+
+### 2. Implemented behavior (source read-back)
+- Added `tools/auren_context_gate.py`.
+- Modified `tools/auren_tasks.py` to require a non-empty declared context manifest before consequential transitions: INVESTIGATED, DESIGNED, IMPLEMENTED, TESTED, VERIFIED, COMMITTED, PERSISTED.
+- Each manifest reference must identify an existing memory/claim/source/decision/task record, provide a retrieval query and canonical content SHA-256, and be returned by the existing read-only recovery API.
+- The gate checks record status and validity interval; blocks expired/non-active memory and source records; rejects REFUTED/SUPERSEDED/UNVERIFIED claims; blocks claims with linked CONTRADICTS evidence; checks content digest mismatch as CONFLICT.
+- Typed results include UNKNOWN, NOT_RECOVERED, CONFLICT, ACCESS_BLOCKED, and PASS.
+- Gate result, manifest digest, and per-reference outcomes are attached to the existing append-only execution transition event and stage receipt.
+- Updated SQLite state-transition trigger to reject consequential state changes unless the matching append-only event contains `context_gate.status = PASS`.
+- Empty requirements always return UNKNOWN. A reason string or caller assertion cannot turn an empty manifest into evidence that no constraints exist.
+- Existing reversible retrieval and clarification tools are not blocked by this transition gate.
+
+### 3. Tests and actual CI results
+- Added synthetic context-gate tests for missing manifest, empty manifest, stored-but-not-retrieved, absent record, content digest conflict, contradictory claim evidence, expired memory, and positive control.
+- Updated existing execution-task and IVS-0R audit lifecycle fixtures to declare synthetic current context references.
+- Updated the AUREN-9 test workflow to compile the new module explicitly.
+- Exact feature HEAD `9d332cb4aab6f60ba3ddab19e0ec94ea9a2772bb`:
+  - AUREN-9 tests workflow run #1807 / run ID `52938143545`: SUCCESS. Unit test step and compile step both completed successfully.
+  - Synthetic performance baseline run #267 / run ID `52938143539`: SUCCESS. Existing correctness suite, synthetic baseline, and artifact upload all completed successfully.
+- Remote read-back verified the six CC-01 paths plus the inherited PR #152 recovery source/test/docs. Relevant blob SHAs at the exact feature head:
+  - `tools/auren_context_gate.py`: `308862912137547a8984b2e06fc1c4c7f53ca057`
+  - `tools/auren_tasks.py`: `fd24fb891af60b135ddcf83e92a2449a36f80f6f`
+  - `database/schema.sql`: `5f6165e59a0754947df1fd96129db2b4d0173487`
+  - `tests/test_context_gate.py`: `b1ce98aa5f2082e6fe1818c724028b7c1a8c2e06`
+  - `tests/test_execution_tasks.py`: `060ec94bbffaca5071b28256e33a06731e679bbe`
+  - `tests/test_ivs0r_audit.py`: `ea0d7801068ce8e8eeb98622694a345852c3f839`
+  - inherited `tools/auren_memory_recovery.py`: `37e2b733a9e478c70771c5a699c5543ea23ef723`
+- Failed negative runs retained:
+  - Initial PR #157 test run #1804 failed because its base did not contain PR #152's recovery module. PR #157 was closed as superseded; no merge.
+  - PR #158 intermediate test run #1806 failed because three existing IVS-0R audit fixtures did not yet supply context manifests. Those fixtures were updated; exact later head passed.
+- No production/private SQLite database was opened or modified. No deployment or merge occurred.
+
+### 4. Evidence boundary and unresolved requirements
+- PASS means only that every requirement explicitly listed in the caller-provided manifest was recovered and validated. It does not prove that the manifest is globally complete or that a caller has not omitted a relevant constraint.
+- Existing `memory_items` schema lacks originating conversation/file/session pointers. A matching content digest does not establish original-source provenance or author identity.
+- Retrieval remains lexical FTS5 + bounded LIKE. Paraphrases, synonyms, Korean morphology, and semantic equivalence may be missed.
+- Contradictory linked claim evidence is blocked, not adjudicated. Poisoned memory detection is limited to digest drift and explicit linked contradiction; semantic poisoning/false provenance is not solved.
+- Access-denied behavior is mapped to ACCESS_BLOCKED where the runtime exposes a permission/open error; deterministic permission-boundary integration tests remain NOT_RUN.
+- Manifest authority, trusted coverage review, supersession lineage for all entity classes, and global context-discovery coverage are not yet implemented.
+- Direct database writers with permission to insert arbitrary events/modify schema remain outside the Python CLI's trust boundary; the SQLite trigger is a defense-in-depth invariant, not a cryptographic authorization system.
+- Independent third-party code review, production DB migration rehearsal, live agent runtime/action integration, real conversation relevance benchmark, and independent replication remain NOT_RUN.
+
+### 5. Corrected CC-01 status
+- Cross-category retrieval: PARTIAL_IMPLEMENTATION on PR #152 and included in combined PR #158.
+- Declared-context validation and task-transition fail-closed gate: IMPLEMENTED on PR #158 branch.
+- Synthetic tests and exact-head CI: PASS.
+- Global manifest completeness / authoritative manifest governance: NOT_IMPLEMENTED.
+- End-to-end protection of every external or irreversible action in a live agent runtime: NOT_ESTABLISHED / NOT_RUN.
+- Production deployment: NOT_RUN.
+- Independent review: NOT_RUN.
+- Main merge: NOT_PERFORMED.
+
+### 6. Next actions
+1. Review PR #158's exact diff, especially manifest ownership/coverage, typed status semantics, and SQLite trigger bypass boundaries.
+2. Add deterministic permission-boundary tests and a source/session provenance design without duplicating the existing memory store.
+3. Define which real execution adapters are consequential and ensure every such adapter calls the same gate; CLI state transitions alone do not prove runtime-wide enforcement.
+4. Add a separately governed manifest-coverage process; caller-supplied `coverage_attestation=true` is not independent proof.
+5. Request independent review; retain Draft until review and exact-head CI remain green.
+6. Reconcile PR #152 overlap with PR #158 before any merge. No automatic merge, rebase, or force push.
+
+**Resume key:** `AUREN-CC01-FAIL-CLOSED-GATE-PR158-HEAD-9d332cb4-20261231`
