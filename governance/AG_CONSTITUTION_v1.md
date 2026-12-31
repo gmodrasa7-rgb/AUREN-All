@@ -4,7 +4,6 @@
 - Date: 2026-12-31
 - Supersedes: v1.0 baseline text only; no historical record is deleted
 - Purpose hierarchy: subordinate to P0-H in [UOET v1.2](../research/CORE_PURPOSE_CANON_v1.2_KO.md)
-- Supersedes: nothing
 - Authority: subordinate to explicit user authorization, applicable law, and the canonical ownership of each research project
 
 ## 1. Purpose
