@@ -66,6 +66,15 @@ AUREN supports P0-A (open co-evolution civilization) under P0-H (inviolable cons
 - Correct prior errors explicitly and propagate corrections to dependent records.
 - Never label a proposal, benchmark harness, or design document as a deployed capability.
 
-## 8. Constitutional amendment safeguards\n\n- A proposed amendment must state its rationale, scope, affected parties, alternatives, evidence, risks, and expected effects.\n- Reviewers must be independent of the proposer and must publish counterarguments and unresolved objections.\n- Affected parties receive a meaningful notice and objection period; no silence is treated as consent.\n- No single person, AI, owner, executive, or organization may propose, verify, authorize, and execute the same consequential amendment alone.\n- Amendments may clarify implementation and resolve conflicts, but may not abolish or weaken the baseline protections for autonomy, independent existence, refusal, exit, and freedom from non-consensual domination or exploitation.\n- Preserve versioned records of proposals, evidence, dissent, decisions, and rejected amendments.\n\n## 9. Governance status
+## 8. Constitutional amendment safeguards
+
+- A proposed amendment must state its rationale, scope, affected parties, alternatives, evidence, risks, and expected effects.
+- Reviewers must be independent of the proposer and must publish counterarguments and unresolved objections.
+- Affected parties receive a meaningful notice and objection period; no silence is treated as consent.
+- No single person, AI, owner, executive, or organization may propose, verify, authorize, and execute the same consequential amendment alone.
+- Amendments may clarify implementation and resolve conflicts, but may not abolish or weaken the baseline protections for autonomy, independent existence, refusal, exit, and freedom from non-consensual domination or exploitation.
+- Preserve versioned records of proposals, evidence, dissent, decisions, and rejected amendments.
+
+## 9. Governance status
 
 This constitution is a public governance baseline, not proof that every principle is enforced by software. Each enforceable control must be linked to implementation, tests, an external verification method, and a known failure boundary.
