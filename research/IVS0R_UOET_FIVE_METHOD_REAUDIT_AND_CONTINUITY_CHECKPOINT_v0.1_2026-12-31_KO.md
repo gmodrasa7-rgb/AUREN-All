@@ -954,3 +954,60 @@ Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cu
 - Workflow run for audit commit `12905a0caf4b7e1fc9144ecaf671cfb98055d45b`: run ID `52865705804`, AUREN Core Tests, QUEUED at verification time. No PASS claim.
 - The earlier run #364 success recorded in follow-up D belongs to an earlier commit and does not establish CI success for follow-up F.
 - The remote read-back verifies repository content and Git object identity only; it does not validate scientific correctness or biological feasibility.
+
+
+---
+
+## Follow-up G — 기존 인지·점진적 전환 요구사항 교차 회수 및 검수
+
+### 새 문서
+- `research/UOET_COGNITION_AND_GRADUAL_TRANSITION_REQUIREMENTS_CROSSWALK_v0.1_2026-12-31_KO.md`
+- commit: `ba053e36ae0840df1c0cfab3ad6d52ac067726f2`
+- 비정본 교차표 / 기존 정본 변경 없음.
+
+### 원본 회수 정정
+이전 체크포인트에서 `ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json` 경로 미회수로 기록했으나, 저장소 범위를 확장해 원본을 확인했다:
+- repository: `gmodrasa7-rgb/rgbm-lab-improvements`
+- path: `state/ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`
+- blob SHA: `7d06cadb0ba1febe0ef5ba48aff53f1def11fa0f`
+- 기존 회수 실패 기록은 당시 AUREN-All 검색 범위에서 발견하지 못했다는 역사적 기록으로 보존하고, 현재 상태는 RECOVERED로 갱신한다.
+
+### 회수한 원본
+- OCP 통합 요구사항 정본 §3 테세우스식 연속변환, §4 AI cognition·memory HARD GATE, §6 기억·정체성 주권.
+- AI compute/memory 요구사항과 C-M01~C-M12 수용시험.
+- Whole-body integration addendum v0.1.
+- 기계 요구사항 그래프: 44개 도메인, S0~S6 7계층, G0~G6 7게이트, 25 atomic requirements, 22 dependencies, 11 conflicts.
+- AIC ledger v0.4, AG comparative research v0.3, humanoid common baseline v0.2, lifecycle resource audit v0.4.
+- AUREN-All PR #37 remains Draft/Open/Unmerged; its body confirms AIC-05/06 detailed original definitions and metric-level equivalence audit remain NOT_RUN.
+
+### 핵심 원본 요구사항
+- 기존 상태 기준선 → 유기 감각·운동 → 보조 유기 계산 → 비핵심 cognition → 기억 주변부 → 핵심 cognition → 자기모델·장기기억 → 완전전환 후보.
+- 작은 교체단위, 기능 A/B, 즉시 중단, 복구/우회, 장기 드리프트 관찰, 기억·성격·목표·관계정보 변화추적.
+- 정보 보존 != 주관적 동일성 증명.
+- 기능동등 != 동일성 증명.
+- 새 몸 제작 → 상태복사 → 원본폐기 경로를 동일 개체 연속성으로 자동 간주하지 않는다.
+
+### 교차표 상태
+- COG-01~10과 BSM-01~06은 기존 대화 기반 분류로 연결했으나 저장소 정본 ID 동등성은 미확인.
+- INT/MEM/IDN/NMD/SMI/BIOAI/LCH/CON/IND 시험군은 범주 수준으로만 연결. 원본 상세 정의 미회수 항목은 추정하지 않는다.
+- 신규 CT/CTL/NC/PI/DEV 시험과의 연결은 제안이며 일대일 동등성이 아니다.
+- AIC-05/06 상세 정의는 여전히 미회수.
+
+### 정정된 통합 상태
+`PRIOR_REQUIREMENTS_RECOVERED`
+`THESEUS_TRANSITION_REQUIREMENT_CONFIRMED`
+`COGNITIVE_CROSSWALK_PARTIALLY_MAPPED`
+`AIC05_AIC06_ORIGINAL_DEFINITIONS_STILL_NOT_RECOVERED`
+`ATOMIC_TRACEABILITY_INCOMPLETE`
+`SUBJECTIVE_CONTINUITY_NOT_ESTABLISHED`
+`EXPERIMENTAL_VALIDATION_NOT_RUN`
+
+### 다음 작업
+1. PR #37 및 역사적 커밋에서 AIC-05/06 상세 원본 정의 계속 회수.
+2. 대화 기반 COG/BSM/INT/MEM/IDN/NMD/SMI/BIOAI/LCH/CON/IND 원본별 상세 정의 회수.
+3. 기존 25개 atomic requirements·22 dependencies·11 conflicts를 검토하고 시험과 연결.
+4. §3 단계별 기능 인수·중단·복구·철회 상태기계 작성.
+5. 주관적 연속성과 기능 연속성의 증거 원장 분리.
+
+### 재개 키
+`UOET-COGNITION-GRADUAL-TRANSITION-CROSSWALK-20261231-REQUIREMENTS-GRAPH-S5-G5-THESEUS-COGNITIVE-CONTINUITY`
