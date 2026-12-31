@@ -1011,3 +1011,66 @@ Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cu
 
 ### 재개 키
 `UOET-COGNITION-GRADUAL-TRANSITION-CROSSWALK-20261231-REQUIREMENTS-GRAPH-S5-G5-THESEUS-COGNITIVE-CONTINUITY`
+
+
+---
+
+## Follow-up H — 2026-12-24~31 AI 학습점의 별도 5방법 재검수
+
+### 새 문서
+- `research/AI_LEARNING_FROM_2026-12-24_TO_2026-12-31_FIVE_METHOD_INDEPENDENT_REAUDIT_v0.1_KO.md`
+- 생성 커밋: `d87378522ed32a9d54b218e3be3b2bc0439f1202`
+- 상태: 비정본 연구 기록. PR #39 브랜치에만 추가.
+- 이번 검수는 UOET 목적 감사의 시간논리·메커니즘 설계·인과 DAG·다중심 거버넌스·GSN 방법, 점진적 전환 감사의 생물학·제어·신경동역학·개인 동일성 방법을 반복하지 않았다.
+
+### 다섯 가지 독립 방법
+1. 측정·구성개념 타당도: 대화에서 관찰된 사실, AI 해석, 규범 제안을 분리.
+2. 출처·변경 계보: 사용자 원문, 정본, assistant 제안, 외부 문헌의 기원과 파생 관계 추적.
+3. 분산인지: 사용자·AI·문서·도구·GitHub가 구성하는 연구 연속성 분석.
+4. 결함 주입·적대적 교란: 맥락 누락, 출처 혼합, 오래된 체크포인트, CI 과잉해석 등의 실패 조건 식별.
+5. 정보가치: 다음 조사·검증이 실제 불확실성과 재작업을 얼마나 줄이는지에 따라 우선순위 평가.
+
+### 종합 판정
+`CONVERSATION_DERIVED_LEARNING_PARTIALLY_SUPPORTED`
+`CONSTRUCT_AND_SOURCE_SCOPE_CORRECTIONS_REQUIRED`
+`DISTRIBUTED_CONTINUITY_DESIGN_JUSTIFIED`
+`ROBUSTNESS_AND_GENERALIZATION_NOT_TESTED`
+`MODEL_WEIGHT_UPDATE_NOT_CLAIMED`
+`FULL_WEEK_TRANSCRIPT_COVERAGE_INCOMPLETE`
+
+### 핵심 정정
+- 직전 대화 요약에서 관찰·해석·규범이 일부 혼합되었음을 확인했다.
+- 'AI가 배웠다'는 표현은 대화 맥락에서 판단 기준을 수정했다는 범위로 제한한다. 모델 가중치의 영구 업데이트는 수행·주장하지 않는다.
+- '독립성은 구조적 능력' 등은 규범·설계 원칙으로 분류하고 보편적 경험법칙으로 승격하지 않는다.
+- 외형과 신뢰의 관계는 효과 방향·크기 미확정.
+- 2026-12-24~31 모든 원문 대화의 전수 검토는 아니며, 회수 가능한 요약과 현재 맥락에 근거한 부분 범위 감사다.
+
+### 선행 방법론
+- Adcock & Collier, Measurement Validity (2001/2002): https://doi.org/10.1017/S0003055401003100
+- Sjøberg & Bergersen, Construct Validity in Software Engineering (2023): https://doi.org/10.1109/TSE.2022.3176725
+- W3C PROV-DM: https://www.w3.org/TR/prov-dm/
+- Hutchins, Cognition in the Wild (1995): https://doi.org/10.7551/mitpress/1881.001.0001
+- Basiri et al., Chaos Engineering (2017): https://arxiv.org/abs/1702.05843
+- NIST AI RMF 1.0: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+- Jackson et al., Value of Information Analysis (2022): https://doi.org/10.1146/annurev-statistics-040120-010730
+- NASA Requirements Management: https://www.nasa.gov/reference/6-2-requirements-management/
+
+### 검증·실행 상태
+- 새 연구 문서 생성: 완료, commit `d87378522ed32a9d54b218e3be3b2bc0439f1202`.
+- 체크포인트 누적: 이번 업데이트에서 수행.
+- 원격 read-back / blob SHA / 최종 branch HEAD / CI: 후속 검증 필요.
+- 실제 fault injection: NOT_RUN.
+- 재개 정확도·출처 추적률·미완료 보존율 측정: NOT_RUN.
+- 다른 주제·모델·사용자에 대한 일반화: NOT_RUN.
+- 외부 독립 검토: NOT_RUN.
+- canonical 변경·PR 병합: 수행하지 않음.
+
+### 다음 우선순위
+1. 새 문서와 체크포인트를 원격 read-back하고 blob SHA 기록.
+2. 정확한 최종 branch head의 CI 상태 확인.
+3. 대화 원문 회수 범위를 확장해 주장별 source locator 보완.
+4. AUREN-9의 기존 memory/ledger/queue와 AI-CONTEXT 제안 규칙의 중복·적합성 검토.
+5. 비파괴 합성 재개 테스트 설계. 실험 실행 전까지 NOT_RUN 유지.
+
+### 재개 키
+`AI-LEARNING-WEEK-20261224-31-FIVE-METHOD-REAUDIT-PROVENANCE-DISTRIBUTED-CONTINUITY`
