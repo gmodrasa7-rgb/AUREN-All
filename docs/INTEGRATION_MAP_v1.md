@@ -15,8 +15,22 @@
 | AUREN-9 | Core software implementation and its implementation records | Private conversation content in public Git history |
 | IVS-0R | Evidence quality, verification status, and audit protocol | Scientific truth by assertion or reviewer identity without external proof |
 | Domain projects | Their own hypotheses, evidence, results, and canonical versions | AUREN's general governance unless explicitly delegated |
+| Project Intersection (`project-intersection-public` + `rgbm-lab`) | Independent research into voluntary coexistence, non-domination, effective refusal/exit, independent continuance, power reversal, and its own evidence/negative results | UOET biological feasibility, AUREN constitutional authority, or proof of universal coexistence |
 
 AUREN-All is the public index. AUREN-9 remains the private implementation source until a separately reviewed public-source release is approved.
+
+## 1A. UOET × Project Intersection
+
+UOET is the P0 objective in the [UOET purpose canon](../research/CORE_PURPOSE_CANON_v1.0_KO.md). Project Intersection is a connected but independent domain research program. Its public evidence and original research remain owned by [project-intersection-public](https://github.com/gmodrasa7-rgb/project-intersection-public) and [rgbm-lab](https://github.com/gmodrasa7-rgb/rgbm-lab); OCP-specific bridge work remains in [rgbm-lab-improvements](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements).
+
+The integration contract is recorded in [PROJECT_INTERSECTION_UOET_INTEGRATION_REGISTER_v0.1_KO.md](PROJECT_INTERSECTION_UOET_INTEGRATION_REGISTER_v0.1_KO.md).
+
+- UOET defines the intended embodiment and independent-continuance objective.
+- Project Intersection investigates social, relational, incentive, power-reversal, refusal, exit, and coexistence conditions.
+- The OCP↔Project Intersection link model proposes biological mechanisms that might improve practical independence; these remain hypotheses until measured.
+- Project Intersection results do not certify biological feasibility. UOET adoption does not prove a universal coexistence law.
+- Preserve Project Intersection's negative and incomplete evidence: E008 main policy comparison is NOT_EXECUTED; E009's self-run synthetic Project-v3 candidate failed 3 of 4 survival criteria; E010 is exploratory, post-hoc synthetic analysis, not independent validation.
+- AIC-05/AIC-06 × E-OCP-011 × SIR-01 crosswalk is recorded in the integration register. SIR-T01–T12 versus E-OCP-011 currently classify as EXACT 0 / PARTIAL 12 at the construct/specification level. Original AIC-05/AIC-06 detailed definitions, metric-level equivalence, and execution remain NOT_RUN; do not duplicate tests or amend canon.
 
 ## 2. Operating cycle
 
