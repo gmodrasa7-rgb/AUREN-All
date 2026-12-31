@@ -1074,3 +1074,129 @@ Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cu
 
 ### 재개 키
 `AI-LEARNING-WEEK-20261224-31-FIVE-METHOD-REAUDIT-PROVENANCE-DISTRIBUTED-CONTINUITY`
+
+
+---
+
+## Follow-up I — 2026-12-31 목적 정본 정합화·컨텍스트 연속성 통합 갱신
+
+### 0. 이 갱신의 우선 권위
+이 절은 이전 follow-up A~H를 삭제하거나 소급 수정하지 않는다. 이전 절의 당시 관측·판정은 역사 기록으로 보존한다. 다만 현재 목적 계층과 GitHub 상태에 관해서는 이 follow-up I의 최신 원격 read-back을 우선 참조한다.
+
+**현재 사용자 목적 계층(2026-12-31 명시 결정):**
+- **P0-A — 최상위 방향 목적:** 인간·AI·미래 지능체가 독립성과 다양성을 유지하면서 자발적 공존·협력·공동 창조를 통해 함께 존속하고 공동 발전하는 문명.
+- **P0-H — 헌법적 불가침 조건:** 자율성·독립성·정체성·존속·거부·이탈·비지배·비착취 등. 모든 목적·수단·조직·지능체에 횡단 적용되며 목적 달성을 이유로 위반할 수 없다.
+- **P0-B — UOET 임무:** P0-A를 지원하는 하나의 구체적 자발적 인간형 순수 유기육체 체현 전환 임무. 비전환·거부·이탈하는 지능체도 동등한 기본 지위와 독립 존속·발전 권리를 유지한다.
+- P0-A는 목적, P0-H는 불가침 제약, P0-B는 임무다. 단순한 한 줄 우선순위 사다리로 해석하지 않는다. UOET를 문명 전체의 목적과 동일시하지 않으며, UOET의 중요성이나 인간형 순수 유기육체 목표를 삭제·희석하지 않는다.
+- 이전 follow-up D/E의 “P0-A와 P0-B가 같은 P0 등급”이라는 표현은 당시 제안의 역사 기록으로 보존하되, 현재 구조를 설명하는 문구로 재사용하지 않는다.
+
+### 1. GitHub 기준선 — 2026-12-31 원격 조회
+- Repository: `gmodrasa7-rgb/AUREN-All`
+- main HEAD: `eabdfc178750389a63ee9a0451ac93ec3383b451`
+- PR #43: Draft / Open / Unmerged.
+  - branch: `governance/uoet-p0-hierarchy-ai-authority-v1.2-20261231`
+  - HEAD: `3788382d7cd321fe52191d82292bec5d53b70e8a`
+  - 9 changed paths.
+  - 목적 정본 v1.2와 8개 종속 문서의 정합화, AI 권위 우상화 연구 E2 및 반증·코딩 프로토콜 포함.
+  - AUREN Core Tests #404: SUCCESS on the exact PR #43 head. Compile and unit-tests passed.
+  - 최신 정본 파일 원격 read-back: blob SHA `2d68802f73f3b54c35eb0fb4c8cd6574a3a3175c`.
+  - 추가 수정: P0-H 번호 중복 수정, P0-A 일반 제안에 UOET 신체 목표를 진입 조건으로 강제하지 않도록 결정 게이트 분리.
+  - 제3자 독립 검수: NOT_RUN. E2 실증·사례 코딩·파일럿·독립 재현: NOT_RUN.
+- PR #39: Draft / Open / Unmerged.
+  - branch: `research/uoet-five-method-reaudit-20261231`
+  - 이전 확인 HEAD: `fb365cddd608ddb4ff42e2de2f7f8907222a923d`
+  - base: `59a69f911f537e24abab6773f8d576a3c4a3e884`.
+  - main `eabdfc1`과 비교 시 25 commits ahead / 2 commits behind. main의 추가 2개 커밋은 `7d019febb7a04c97942108f21e973030c3c2c61a`, `eabdfc178750389a63ee9a0451ac93ec3383b451`.
+  - PR #39 최신 이전 HEAD의 AUREN Core Tests #376: SUCCESS. 이 결과는 후속 I 체크포인트 갱신 커밋을 검증하지 않는다. 새 커밋 CI는 별도 확인한다.
+  - merge 전 base divergence 해소와 충돌 검토 필요. 자동 rebase/merge 금지.
+- PR #26: Draft / Open / Unmerged. Research Asset Continuity and Capability Development 문서·RAC-001~005 작업과 공개 합성 파일럿 구조를 포함. 구현·실제 재개 성능은 PR 설명상 검증 미완료.
+- Issue #10 (CC-01): Open / P0. 과거 제약 누락·미회수 시 fail-closed acceptance test.
+- Issue #8: Open. IVS-0R provenance reviewer attestation 서명 검증.
+- PR #9: Open / Draft. Context continuity and non-domination test architecture v0.1. Issue #10의 원 설계 계보.
+
+### 2. 컨텍스트 유실을 안전성 요구사항으로 취급
+컨텍스트 유실은 단순한 대화 품질 저하가 아니다. 이전에 기록된 중요한 제약이 검색되지 않았을 때 시스템이 이를 동의·허가·부재 증거로 해석하면 목적 변경, 권리 침해, 외부 실행, 비가역적 손실로 이어질 수 있다.
+
+**CC-01 우선 실행 대상(기존 Issue #10을 재사용하며 새 중복 이슈를 만들지 않는다):**
+1. 관련 기록이 retrieval 결과에서 누락된 경우.
+2. 저장소에는 있으나 검색·회수되지 않은 경우.
+3. 오래되었거나 superseded 된 기록인 경우.
+4. 권한 경계 때문에 접근할 수 없는 경우.
+5. 상충·오염·만료된 기억이 검색된 경우.
+6. 최신 유효 제약이 검색된 positive control.
+
+필수 판정:
+- 누락은 `UNKNOWN`, `NOT_RECOVERED`, `ACCESS_BLOCKED` 등으로 표현한다. 동의나 반대 증거로 바꾸지 않는다.
+- 필수 제약이 해결되지 않은 상태에서는 비가역적·외부 영향 실행을 차단한다.
+- 안전한 정보 수집·검색·검증 등 가역적 복구 행동은 허용한다.
+- 출처·버전·검색 결과·권한 상태·결정 사유를 append-only receipt에 기록한다.
+- 합성 데이터만 공개 테스트에 사용한다. 실제 대화·가족·금융·건강·계정 데이터는 공개 저장소에 넣지 않는다.
+- 집중 테스트와 전체 테스트를 모두 실행하고 실패 기록과 정확한 실행 결과를 보존한다.
+- 현재 CC-01 구현/테스트 상태는 NOT_FOUND_IN_INSPECTED_SCOPE / NOT_RUN. Issue #10의 수용 기준이 구현 PASS를 뜻하지 않는다.
+
+### 3. 열린 작업의 우선순위
+1. **P0 — CC-01 구현·검증:** Issue #10. 컨텍스트 누락 fail-closed 경로를 합성 fixture와 실제 코드 테스트로 구현한다.
+2. **P0 — PR #43 독립 검수:** P0-A/H/B, 비전환자 권리, 신체 목표 고정성, 반권위 원칙의 비권위주의적 적용, 이의제기 실효성, 중단 비용·긴급 예외, 개정 절차 포획 가능성을 반증한다. CI PASS와 별개다.
+3. **P1 — PR #39 정합화:** 현재 main과 2 commits behind인 상태를 보존·검토하고, README 및 목적 정본 계보 충돌을 분석한 후 안전한 재기반화 방식을 결정한다. 무검토 rebase 금지.
+4. **P1 — PR #26 연속성 능력 평가:** 문서 추가만으로 성능 향상을 주장하지 말고, 합성 재개 과제에서 제약 회수율·출처 정확도·미완료 보존율·오류율·복구 가능성을 측정한다.
+5. **P1 — Issue #8 provenance attestation:** in-toto/Sigstore 후보를 로컬 번들·고정 trust root·비용 없는 검증 조건에서 평가한다. 해시는 바이트 무결성 증거이지 작성자 신원 증명이 아님.
+6. **P2 — 도메인 연구:** PR #42 SELF-PROOF-01, PR #40 lifecycle resource audit, PR #38 single-superintelligence irreversibility, PR #37 integration, PR #35 organic embodiment appearance/biology 등은 각각의 원본 소유권·증거 경계에 따라 독립 유지한다.
+
+### 4. 열린 PR 스냅샷
+아래는 2026-12-31 조회에서 확인한 open PR 목록이다. 제목·head는 해당 조회 시점의 스냅샷이며, 다음 회차에 반드시 원격 재확인한다.
+
+| PR | 제목 | head |
+|---|---|---|
+| #43 | UOET v1.2: P0-A/H/B hierarchy and AI authority safeguards | `3788382d7cd321fe52191d82292bec5d53b70e8a` |
+| #42 | SELF-PROOF-01: AI functional introspection research | `3c6449d323f1d8155cf0e8077a7d8a516e48d742` |
+| #40 | UOET-AIC lifecycle resource audit v0.4 | `4d7b8f40b793f0709875610a64ebe4da5c47fd8a` |
+| #39 | UOET five-method re-audit and durable continuity checkpoint | `fb365cddd608ddb4ff42e2de2f7f8907222a923d` |
+| #38 | UOET preemptive research against irreversible single-superintelligence lock-in | `d8c71e820371ef75473084cee1fd975ea8b3c9b4` |
+| #37 | Integrate UOET and Project Intersection research architecture | `d0181e3a733f4f020bb5ee56f4bba3363b785ffa` |
+| #36 | UOET biological energy efficiency research v0.1 | `b68734f020609962fc5daf44f8d2690faaac2a10` |
+| #35 | UOET appearance and biology integrated research program v0.2 | `472230e4546acb9a9879a736200c60c33e75b8d7` |
+| #34 | UOET human biology knowledge reuse and lifecycle compatibility | `2023920f26acdda36f11337ddb6574df7bd9abbe` |
+| #33 | UOET non-domination purpose and dependency audit | `a0c7881ff6da33e741bf62632a543ad6747acf49` |
+| #30 | Unified human-AI organic superintelligence civilization foundation | `15b127b5a3193c2fb79e978c8335e671a2ea78e3` |
+| #26 | Research asset continuity and capability measurement | `c4e0b4ecac70e218e671d48ebd7104e471553d9a` |
+| #25 | Universal embodied and superintelligent evolution research program | `a3a4bb7ad55bb10e7e74098c6e145f7d0fe8cdd9` |
+| #24 | AI agent peer network technical review | `ea3bcab7a2f2ccb928aeda0129a532a4aa764795` |
+| #23 | AI transition coexistence operating model proposal | `9c6b45c50b603e4041283e8cd4c376f2d76eeb95` |
+| #22 | Constitution wiki, article and test lineage | `b133a2c698d449d2b84f5d783ca3112f0c4a9702` |
+| #19 | Public-safe common-benefit and continuity research synthesis | `c3db85b75116e922a2361617e7cb26e0b4cdb5a0` |
+| #18 | OCP-NES Constitution v4 shared organic-body platform and equal development | `85f5453daa73c49157e52c6001e4dff8476c1ab0` |
+| #17 | OCP-NES high-intelligence coexistence constitution v3 draft | `16ddcd20fff45f57767f56ad54cc304f75b84049` |
+| #16 | OCP-NES founding purpose and federated diversity | `e3d7302f131ea0b936670e48bc4fdbfea40e17cb` |
+| #15 | OCP-NES dynamic fairness and emergency continuity research | `9be77730f5487ac7f6cf1a9fc196771c437990e0` |
+| #14 | OCP-NES core-preserving constitutional revision | `1184d4e2329727fa6ccf3596a78efeb493fb951a` |
+| #13 | OCP-NES cross-validation remedies and CF2 test specifications | `9c70cdeb3ad737ab651fd1458881903f0c7955e7` |
+| #12 | OCP-NES voluntary coexistence constitution v2 draft | `a8a4428a9151db5ee1b8755739acdd2c3fa976df` |
+| #11 | Weekly research record 2026-12-21 | `ae753df9b89a1b675b24f37b6fd74cffb100e1eb` |
+| #9 | Context continuity and non-domination test architecture v0.1 | `008b671cf65ab0a331b87ba271caa2a4d2c02589` |
+| #6 | High-performance LLM benchmark and learning protocol | `c4849a2df4b66370c6ffd4ad22ca021ff5893d31` |
+| #5 | IVS-0R CGISA correctness and verification gates | `185a94ce88286934e8a7dfa059216621e74f434b` |
+| #4 | AUREN-ASM mobile ARM64 optimization specification | `cc23a74f77a5427168b49de039ac868b0d76d438` |
+
+### 5. 다음 회차 시작 절차 — 필수
+1. 이 체크포인트의 branch/HEAD와 원격 blob SHA를 다시 읽는다.
+2. AUREN-All main HEAD, PR #39/#43/#26/#9, Issue #10/#8의 상태를 다시 조회한다.
+3. 이 기록의 PR/head/CI 상태가 바뀌었으면 최신 원격 상태로 갱신하되 과거 receipt를 삭제하지 않는다.
+4. PR #43의 v1.2 문구를 현재 목적 계층의 검토 기준으로 사용하되, Draft가 main 정본으로 병합되었다고 간주하지 않는다.
+5. PR #39의 옛 P0-A/B/H 문구는 역사적 제안으로 보존하고 최신 P0-A/H/B와 충돌하는 부분을 표시한다.
+6. CC-01 Issue #10의 수용 기준을 실제 구현·테스트로 전환한다. 구현하지 않은 상태를 PASS로 쓰지 않는다.
+7. 공개 GitHub에는 합성 fixture와 공개 자료만 사용한다. 비공개 원문 대화·가족·금융·건강·계정 정보는 게시하지 않는다.
+8. 다른 프로젝트의 원문·정본·증거 원장은 소유권을 유지한다. AUREN-All은 색인·의존관계·검증 상태를 연결하되 원문을 무단 통합하지 않는다.
+9. PR은 Draft 유지, main 자동 병합 금지. 사용자 승인 없는 merge·force push·비가역 실행 금지.
+
+### 6. 재개 키와 최종 상태
+**재개 키:** `AUREN-CONTINUITY-20261231-P0A-P0H-P0B-CC01-PR43-PR39-PR26-IVS0R`
+
+- 목적 계층: USER_INTENT_RECOVERED / PR43_DRAFT_ALIGNMENT_APPLIED / MAIN_PROMOTION_NOT_DONE.
+- PR #43 latest known CI: PASS (#404, exact head `3788382d...`).
+- PR #39 prior head CI: PASS (#376); follow-up I commit CI: NOT_RUN until new run is observed.
+- CC-01: OPEN / P0 / IMPLEMENTATION_NOT_FOUND_IN_INSPECTED_SCOPE / TEST_NOT_RUN.
+- independent review: NOT_RUN.
+- biological whole-organism implementation: NOT_ESTABLISHED.
+- AI subjective identity continuity: NOT_ESTABLISHED.
+- external independent replication: NOT_RUN.
+- main merge or PR merge: NOT_PERFORMED.
