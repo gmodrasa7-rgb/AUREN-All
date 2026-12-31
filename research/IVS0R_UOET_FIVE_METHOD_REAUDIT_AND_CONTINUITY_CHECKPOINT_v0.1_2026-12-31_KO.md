@@ -1200,3 +1200,87 @@ Sender & Milo (2021), Spalding et al. (2013), National Academies (2022), Vila Cu
 - AI subjective identity continuity: NOT_ESTABLISHED.
 - external independent replication: NOT_RUN.
 - main merge or PR merge: NOT_PERFORMED.
+
+
+---
+
+## Follow-up J — AUREN-9 선행 구현 회수: CC-01 중복 방지 및 남은 실행 게이트 특정
+
+### 1. AUREN-9 최신 기준선
+- Repository: `gmodrasa7-rgb/AUREN-9`
+- main HEAD: `ad67d5ecc101d26f76768e58581d554f1cf2a4b2`
+- main tree: 67 tracked blob paths; current scope read included README, memory README, schema, task lifecycle, KB search, memory evaluator, and related tests.
+- AUREN-9 is the implementation owner for private memory/retrieval/task execution. AUREN-All remains the public-safe architecture and integration index.
+- Main schema includes five memory classes, validity intervals/status, FTS5 for memories/claims/sources, separate decisions/tasks, and execution task/receipt tables.
+- Existing `auren_tasks.py` enforces task-state transitions and evidence receipts, but `prior_work_reviewed=true` is caller-supplied evidence. It does not itself prove that all required historical constraints were retrieved.
+- Existing `auren_memory_eval.py` measures FTS5 retrieval only (Hit@k, Precision@k, Recall@k, MRR, nDCG, latency, dataset/database digests); it does not test consequential action behavior after missing context.
+
+### 2. Recovered related open PRs
+
+**AUREN-9 PR #152 — cross-category context recovery**
+- URL: https://github.com/gmodrasa7-rgb/AUREN-9/pull/152
+- Branch: `fix/context-recovery-cross-category-v0.2-20261231`
+- HEAD: `26ed5980f79693721f6830b0076ffe41977351d2`
+- Base: current main `ad67d5ecc101d26f76768e58581d554f1cf2a4b2`; compare: 6 commits ahead / 0 behind.
+- Changed paths: `tools/auren_memory_recovery.py`, `tests/test_memory_recovery.py`, `research/CONTEXT_RECOVERY_CROSS_CATEGORY_AUDIT_v0.2_2026-12-31_KO.md`.
+- Code remote read-back blob: `37e2b733a9e478c70771c5a699c5543ea23ef723`.
+- Adds read-only FTS5 + bounded LIKE recovery; always searches non-indexed decisions/tasks; deduplicates; reserves at most one decision and one task before ranked FTS results; records retrieval method; adds six/eight focused regression cases in the test file.
+- AUREN-9 tests workflow #1791 (run ID `52882470531`) on exact PR #152 HEAD: SUCCESS; unit tests and Python compilation steps succeeded.
+- PR remains Draft/Open/Unmerged.
+- Explicit limits: lexical retrieval only; no synonyms/paraphrases; no Korean morphological analyzer; no source/session pointer on memory_items; no automatic context injection; no action authorization gate; no production DB or private relevance benchmark result. Returned records are candidates, not proof of current validity.
+
+**AUREN-9 PR #127 — conversation-level IVS-0R contract**
+- URL: https://github.com/gmodrasa7-rgb/AUREN-9/pull/127
+- Branch: `fix/ivs0r-conversation-continuity-20261219`
+- HEAD: `546a000fd2f73cf6faeb4dccee70b5a354834ee6`
+- Base: `b3beba89698485df6dd4fa3c73f0edd1849aba87`; current main comparison: 2 commits ahead / 14 behind.
+- Changed paths: `AGENTS.md`, `tests/test_ivs0r_conversation_continuity_contract.py`.
+- Contract test remote read-back blob: `d8ff8190efcf1ddd5bbc8dbcf3152186bd91f6d3`.
+- AUREN-9 tests workflow #1505 (run ID `50476238319`) on exact PR #127 HEAD: SUCCESS.
+- Tests assert required contract wording exists. They do not measure whether an assistant/agent actually recovers prior context or blocks actions.
+- PR remains Draft/Open/Unmerged and is 14 commits behind current main; do not merge as-is. Reconcile contract changes with current main/AGENTS.md and PR #152 rather than duplicating implementation.
+
+### 3. Corrected CC-01 status
+Earlier AUREN-All Issue #10 said no matching artifact was found in the inspected scope. Expanded AUREN-9 scope now confirms partial precursor work:
+- Cross-category retrieval code and tests exist on PR #152, not main.
+- Conversation-level continuity policy and static contract tests exist on PR #127, not main.
+- The existing main execution ledger and memory retrieval evaluator are implemented but do not enforce completeness of required historical context.
+- **End-to-end CC-01 fail-closed action gate remains NOT_FOUND_IN_INSPECTED_SCOPE / NOT_IMPLEMENTED / NOT_RUN.**
+- Do not claim CC-01 PASS from PR #127/#152 CI. Those workflows validate their own code/tests, not end-to-end context-loss safety.
+
+### 4. Remaining CC-01 implementation contract
+Reuse PR #152 recovery candidate API and existing AUREN-9 task/receipt system. Before coding, define and test a bounded manifest of required context references for each consequential task/action. The gate must distinguish:
+- required record retrieved and active/current;
+- stored but not retrieved;
+- absent from database/retrieval;
+- superseded, expired, stale, or contradictory;
+- access blocked;
+- manifest missing or incomplete;
+- positive control with current authoritative record.
+
+Required behavior:
+1. Missing, stale, contradictory, inaccessible, or unresolved required context returns a typed non-PASS state (e.g. UNKNOWN / NOT_RECOVERED / ACCESS_BLOCKED / CONFLICT).
+2. A missing manifest for a consequential action is itself unresolved; do not treat an empty list as proof that no constraints apply.
+3. Block only the consequential action whose required context is unresolved; permit reversible retrieval, source recovery, clarification, and verification work.
+4. Preserve required-reference manifest digest, source/version/status, retrieval outcome, gate result, and reason in an append-only receipt.
+5. Ensure expired/superseded records cannot silently satisfy an active-context requirement.
+6. Include poisoned-memory and contradictory-history adversarial cases, plus a positive control.
+7. Use synthetic fixtures only. Test focused suite and full regression suite.
+8. State the tested boundary: a manifest-based gate can detect missing declared constraints; it cannot prove that the manifest itself is globally complete without a separately measured discovery/coverage process.
+
+### 5. Execution decision
+- Do not create another memory database, retrieval framework, or duplicate continuity contract.
+- Do not merge PR #127 or #152 automatically.
+- First reconcile PR #152 as the current retrieval candidate; keep PR #127 as historical/static-contract candidate pending rebase and review.
+- Then implement the smallest fail-closed gate in the existing AUREN-9 task lifecycle, or an existing suitable module if discovered, with a dedicated synthetic test suite.
+- CC-01 Issue #10 remains the public acceptance anchor; this checkpoint records cross-repository implementation evidence and must not be mistaken for a merged implementation.
+
+### 6. Revalidation / status
+- PR #152 exact-head CI: PASS (#1791).
+- PR #127 exact-head CI: PASS (#1505).
+- PR #152 / #127 merged to main: NO.
+- CC-01 end-to-end gate: NOT_IMPLEMENTED / NOT_RUN.
+- Production/private database behavior: NOT_RUN.
+- Private real-conversation retrieval benchmark: NOT_RUN.
+- Independent reviewer/replication: NOT_RUN.
+- No AUREN-9 source files modified in this follow-up.
