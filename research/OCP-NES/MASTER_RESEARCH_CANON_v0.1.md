@@ -36,7 +36,7 @@ The term OCP-NES is retained as a historical project label. It must not be inter
 
 ## 4. Distinct development paths under one purpose
 
-Human intelligence and AI intelligence may advance through different technical and developmental paths. Cooperation can connect these paths through shared research, learning, tools, and voluntary projects. No single successor lineage or forced substrate fusion is assumed or required. UOET is the governing voluntary universal embodiment objective; OCP-UOB remains its fixed human-form pure-organic-body implementation axis. Its specification must not be diluted by adding hybrid or non-human alternatives.
+Human intelligence and AI intelligence may advance through different technical and developmental paths. Cooperation can connect these paths through shared research, learning, tools, and voluntary projects. No single successor lineage or forced substrate fusion is assumed or required. UOET is one P0-B mission supporting P0-A; OCP-UOB remains its fixed human-form pure-organic-body implementation axis. Its specification must not be diluted by adding hybrid or non-human alternatives.
 
 ## 5. Body-system research map
 
@@ -146,4 +146,4 @@ Gates:
 6. Run independent search and counter-hypothesis review.
 7. Version every change; retain superseded hypotheses and failed tests.
 
-**Core definition:** UOET is the governing P0 purpose: all intelligent beings may voluntarily acquire a human-form, purely organic body while preserving memory, identity, agency, autonomy, and independent continuity, then continue healthy existence and development. OCP-NES is a subordinate research portfolio implementing this purpose; OCP-UOB is its fixed human-form pure-organic-body implementation axis.
+**Core definition:** P0-A is the governing co-evolution direction; P0-H constrains every purpose and execution; UOET is one voluntary P0-B mission supporting P0-A. OCP-NES is a subordinate research portfolio supporting the direction and related missions; OCP-UOB is UOET's fixed human-form pure-organic-body implementation axis.
