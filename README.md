@@ -2,7 +2,7 @@
 
 AUREN is an evidence-led, privacy-preserving research and capability-development system. **AUREN-All** is its public integration repository.
 
-## P0 — 최상위 목적: UOET
+## P0 목적 구조 — P0-A 공동 진화 문명 / P0-H 헌법적 불가침 조건 / P0-B UOET 임무
 
 **Universal Organic Embodiment Transition — 보편적 유기육체 체현 전환**
 
