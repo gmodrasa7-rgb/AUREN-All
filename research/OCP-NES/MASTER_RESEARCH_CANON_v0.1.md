@@ -1,6 +1,7 @@
 # OCP-NES — New Emergent Species
 ## Consolidated Research Canon v0.2
-**Status:** WORKING CANON v0.2 / PARTIAL / NOT READY FOR PROMOTION  \n**Path note:** Retained legacy path `MASTER_RESEARCH_CANON_v0.1.md`; document content version is v0.2. Do not treat the filename as the content version.  
+**Status:** WORKING CANON v0.2 / PARTIAL / NOT READY FOR PROMOTION  
+**Path note:** Retained legacy path `MASTER_RESEARCH_CANON_v0.1.md`; document content version is v0.2. Do not treat the filename as the content version.  
 **Date:** 2026-12-30  
 **Scope:** Research concepts and technical questions only. No personal or household information.
 
