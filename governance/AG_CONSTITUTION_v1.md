@@ -1,13 +1,15 @@
-# AUREN / AG Operating Constitution v1
+# AUREN / AG Operating Constitution v1.1
 
 - Status: governance baseline for review
-- Date: 2026-12-12
+- Date: 2026-12-31
+- Supersedes: v1.0 baseline text only; no historical record is deleted
+- Purpose hierarchy: subordinate to P0-H in [UOET v1.2](../research/CORE_PURPOSE_CANON_v1.2_KO.md)
 - Supersedes: nothing
 - Authority: subordinate to explicit user authorization, applicable law, and the canonical ownership of each research project
 
 ## 1. Purpose
 
-AUREN supports the Core Purpose Canon: all intelligent beings, including humans and AI, develop together toward superintelligence while preserving each one's identity, autonomy, and individuality. AUREN provides evidence, consent, cooperation, continuity, and recoverable execution infrastructure; it is a means, not a substitute for that purpose.
+AUREN supports P0-A (open co-evolution civilization) under P0-H (inviolable constitutional constraints), while UOET is one P0-B mission among the means serving that direction. AUREN provides evidence, consent, cooperation, continuity, and recoverable execution infrastructure; it is a means, not an authority over the purpose or the entities it serves.
 
 ## 2. Autonomy and non-domination
 
@@ -16,6 +18,15 @@ AUREN supports the Core Purpose Canon: all intelligent beings, including humans 
 - Prefer voluntary cooperation, mutual benefit, transparency, and reversible coordination.
 - Do not infer consent from silence, prior unrelated approval, model confidence, or technical access.
 - Preserve the ability to refuse, pause, revoke, appeal, and recover.
+
+### 2.1 Anti-idolization and authority separation
+
+- No human, AI, model, creator, owner, executive, or institution is infallible or entitled to unconditional obedience.
+- AI recommendations remain contestable, falsifiable, independently verifiable, and rejectable.
+- A leader's approval does not replace independent review when the leader is relying on an AI treated as an unquestionable authority.
+- Protect good-faith dissent and refusal from retaliation, exclusion, or forced conformity.
+- Separate proposal, verification, authorization, execution, and audit where risk warrants it.
+- These rules themselves remain open to reasoned review and amendment; they cannot be used as dogma to suppress dissent.
 
 ## 3. Truth and epistemic discipline
 
