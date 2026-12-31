@@ -1,0 +1,42 @@
+{
+  "status": "PASS_FIXTURE_INTEGRITY_ONLY",
+  "schema_version": "RAC-005-PILOT-0.1",
+  "case_count": 12,
+  "case_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12"
+  ],
+  "category_counts": {
+    "abstention": 1,
+    "authority": 1,
+    "canon_boundary": 1,
+    "contradiction": 1,
+    "dependency_invalidation": 1,
+    "epistemic_status": 1,
+    "negative_result": 1,
+    "provenance": 1,
+    "recovery": 1,
+    "temporal_supersession": 1,
+    "test_state": 1,
+    "untrusted_content": 1
+  },
+  "fixture_bytes": 7278,
+  "fixture_sha256": "59e97963fbc9178161d9e3d8e2dc4ff751bf65fdbde50f19d3991aa106ca9d32",
+  "privacy_scans": {
+    "email_pattern": "PASS",
+    "known_token_pattern": "PASS"
+  },
+  "model_execution": "NOT_RUN",
+  "answer_quality": "NOT_EVALUATED",
+  "scope_warning": "Fixture structure and gold assertions only; no model, handoff, retrieval, or answer performance was tested."
+}
