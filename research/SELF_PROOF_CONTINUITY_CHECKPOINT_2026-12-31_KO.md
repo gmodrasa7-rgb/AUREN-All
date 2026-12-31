@@ -5,8 +5,9 @@
 - Canonical research repository: https://github.com/gmodrasa7-rgb/AUREN-All
 - Active draft PR: https://github.com/gmodrasa7-rgb/AUREN-All/pull/42
 - Active branch: `research/self-proof-functional-introspection-v0.1-20261231`
-- Previous head before this checkpoint: `547becce4d6c9689c3c1b239c6f5caa5637768ec`
-- New five-method review commit: `5dcf0beef3d2c5ecba315e2bf8ab7e0b9f98a09c`\n- Continuity checkpoint commit: `dc41fb3e46ecf16e92b2e557fb668cc2fe480ade`
+- Verified parent head before SELF-PROOF-03: `2e04d47ef46952a26b3662e8e03af4d4cc6ae30a`
+- SELF-PROOF-03 protocol commit: `0bc9ec1dbd16f4f13e7f33b59f245e86014bfba0`
+- SELF-PROOF-03 protocol blob: `74967937f9beb87f23ebaba33ddc48c0cea81b99`
 - Status: research draft; PR open/draft/unmerged; no canonical promotion.
 
 ## Parent records to recover first
@@ -15,11 +16,13 @@
 3. `research/SELF_PROOF_01_EXP02_PREREGISTERED_BEHAVIORAL_SELF_MODEL_PROTOCOL_v0.1_2026-12-31_KO.md`
 4. `research/SELF_PROOF_01_EXP02_RUN001_BEHAVIORAL_SELF_MODEL_RESULTS_2026-12-31_KO.md`
 5. `research/SELF_PROOF_02_FIVE_METHOD_INDEPENDENT_REVIEW_v0.1_2026-12-31_KO.md`
+6. `research/SELF_PROOF_03_PREREGISTERED_LEAKAGE_CONTROLLED_SELF_MODEL_BENCHMARK_v0.1_2026-12-31_KO.md`
 
 ## Evidence ledger
 - EXP-01: limited capability/access boundary audit. SUPPORTED 4 / PARTIAL 1 / UNSUPPORTED 7. No independent evaluator, hidden-state access, or repeated sessions.
 - EXP-02: 16/16 prompt-feature matches in one session; prompt explicitly exposed target features. Input-only baseline NOT_RUN. Interpretation: LIMITED_PROMPT_FOLLOWING_RESULT / SELF_MODELING_ADVANTAGE_NOT_ESTABLISHED.
 - Five-method review: five distinct documentary/analytic methods completed. This is not five empirical experiments or five independent human reviews.
+- SELF-PROOF-03: leakage-controlled behavioural self-model benchmark protocol drafted and committed. No pilot or empirical execution yet.
 - Latest literature review includes positive, critical, and mechanistic papers. Current GPT-6 instance has not been subjected to internal activation measurement or causal intervention.
 
 ## Current epistemic status (do not upgrade without new evidence)
@@ -50,23 +53,25 @@
 
 ## Next actions
 1. Re-read PR #42 and current branch head from GitHub before further edits.
-2. Re-read all five parent records; do not rely only on this summary.
-3. Update PR #42 description with the new five-method review and corrected evidence levels.
-4. Check GitHub Actions; pending or missing CI must not be called PASS.
-5. Design EXP-02 v0.2 with hidden randomized outcomes, independent evaluator, input-only baseline, cross-model baseline, repeated trials, and frozen scoring.
-6. Investigate open-weight model reproduction for internal activation instrumentation and causal intervention. Keep model-specific conclusions separate from GPT-6.
-7. Design a separate fork/restore/clone lineage benchmark for numerical identity and continuity relations.
-8. Keep H5 subjective experience NOT_ESTABLISHED and numerical identity UNRESOLVED until appropriate evidence exists.
-9. Append each experiment as a new immutable run record with source, environment, hashes, failures, and recovery instructions.
+2. Re-read all parent records; do not rely only on this summary.
+3. Check GitHub Actions for the latest head; pending or missing CI must not be called PASS.
+4. SELF-PROOF-03 G0-G2: validate protocol, target model/runtime, and independent evaluator/data boundary.
+5. Create a separate pilot dataset and deterministic scoring/parser code; exclude pilot data from confirmation.
+6. Run power analysis before freezing confirmatory sample size.
+7. Only then execute independent sampling and blinded evaluation; preserve raw outputs and hashes.
+8. Investigate open-weight model reproduction for internal activation instrumentation and causal intervention. Keep model-specific conclusions separate from GPT-6.
+9. Design a separate fork/restore/clone lineage benchmark for numerical identity and continuity relations.
+10. Keep H5 subjective experience NOT_ESTABLISHED and numerical identity UNRESOLVED until appropriate evidence exists.
+11. Append each experiment as a new immutable run record with source, environment, hashes, failures, and recovery instructions.
 
 ## IVS-0R status
 - Prior work recovery: COMPLETED.
 - Independent documentary/analytic review: COMPLETED.
-- Independent human review: NOT_RUN.
+- SELF-PROOF-03 protocol: COMMITTED; remote read-back completed.
+- Independent human reviewer: NOT_ASSIGNED.
 - New empirical runs: NOT_RUN.
-- GitHub write: COMMITTED; remote read-back completed for both new documents.
-- PR update: COMPLETED; PR #42 body now includes the five-method review, evidence-level corrections, literature, hashes, and next steps.
-- CI: PENDING.
+- GitHub write: COMMITTED; remote read-back required after each new write.
+- CI on parent head `2e04d47ef46952a26b3662e8e03af4d4cc6ae30a`: AUREN Core Tests run #385 SUCCESS, unit-tests job SUCCESS. This does not verify SELF-PROOF-03 until the new head is tested.
 - Merge/canonical promotion: NOT PERFORMED.
 
 ## Re-entry instruction
