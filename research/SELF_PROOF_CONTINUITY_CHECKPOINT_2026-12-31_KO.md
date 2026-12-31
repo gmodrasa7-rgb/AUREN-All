@@ -6,7 +6,7 @@
 - Active draft PR: https://github.com/gmodrasa7-rgb/AUREN-All/pull/42
 - Active branch: `research/self-proof-functional-introspection-v0.1-20261231`
 - Previous head before this checkpoint: `547becce4d6c9689c3c1b239c6f5caa5637768ec`
-- New five-method review commit: `5dcf0beef3d2c5ecba315e2bf8ab7e0b9f98a09c`
+- New five-method review commit: `5dcf0beef3d2c5ecba315e2bf8ab7e0b9f98a09c`\n- Continuity checkpoint commit: `dc41fb3e46ecf16e92b2e557fb668cc2fe480ade`
 - Status: research draft; PR open/draft/unmerged; no canonical promotion.
 
 ## Parent records to recover first
@@ -64,8 +64,8 @@
 - Independent documentary/analytic review: COMPLETED.
 - Independent human review: NOT_RUN.
 - New empirical runs: NOT_RUN.
-- GitHub write: COMMITTED; remote read-back pending.
-- PR update: PENDING.
+- GitHub write: COMMITTED; remote read-back completed for both new documents.
+- PR update: COMPLETED; PR #42 body now includes the five-method review, evidence-level corrections, literature, hashes, and next steps.
 - CI: PENDING.
 - Merge/canonical promotion: NOT PERFORMED.
 
