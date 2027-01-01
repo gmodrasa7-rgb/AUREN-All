@@ -50,6 +50,39 @@ parent_document: docs/research/organic-embodiment/UOET_GENOME_MAINTENANCE_ALPHAF
 
 이 버전은 경로 기반 후보 패널이다. 개별 단백질의 최신 UniProt/NCBI 레코드와 조직별 발현값을 전수 대조하는 작업은 후속 단계로 남긴다.
 
+## 1.3 공식 식별자 read-back 완료 표본
+
+다음은 이번 조사에서 NCBI Gene 또는 UniProt 공식 레코드의 인간 종·유전자 심볼·식별자를 직접 확인한 표본이다. 이 표본만 VERIFIED_IDENTIFIER로 표시한다. 나머지 패널 구성원의 ID는 아직 미확인이다.
+
+| Gene symbol | NCBI Gene ID | UniProt accession | 이번 확인 범위 |
+|---|---:|---|---|
+| OGG1 | 4968 | O15527 | 인간 단백질 코딩 유전자, 8-oxoguanine 손상 염기 제거 기능, reviewed UniProt |
+| APEX1 | 328 | P27695 | 인간 단백질 코딩 유전자, AP site 절개 및 BER 기능, reviewed UniProt |
+| XRCC1 | 7515 | P18887 | 인간 단백질 코딩 유전자, 단일가닥 절단 복구 scaffold 및 BER 관련 기능, reviewed UniProt |
+| MSH2 | 4436 | P43246 | 인간 단백질 코딩 유전자, MMR 단백질, reviewed UniProt |
+| MLH1 | 4292 | 미확인 | 인간 단백질 코딩 유전자, PMS2와 MutL-alpha 복합체 형성 |
+| TERF1 | 미확인 | P54274 | 인간 reviewed UniProt, shelterin 구성요소 및 텔로미어 결합 |
+| TERF2 | 7014 | 미확인 | 인간 NCBI Gene 레코드, 텔로미어 보호 단백질 |
+| TERT | 7015 | 미확인 | 인간 NCBI Gene 레코드, 텔로머레이스 촉매 구성요소 |
+| PINK1 | 65018 | Q9BXM7 | 인간 UniProt/Reactome 교차 참조, PINK1-PRKN 미토파지 경로 |
+
+1차 레코드:
+- NCBI Gene OGG1: https://www.ncbi.nlm.nih.gov/gene/4968
+- UniProt OGG1: https://www.uniprot.org/uniprot/O15527
+- NCBI Gene APEX1: https://www.ncbi.nlm.nih.gov/gene/328
+- UniProt APEX1: https://www.uniprot.org/uniprotkb/P27695
+- NCBI Gene XRCC1: https://www.ncbi.nlm.nih.gov/gene/7515
+- UniProt XRCC1: https://www.uniprot.org/uniprotkb/P18887
+- NCBI Gene MSH2: https://www.ncbi.nlm.nih.gov/gene/4436
+- UniProt MSH2: https://www.uniprot.org/uniprot/P43246
+- NCBI Gene MLH1: https://www.ncbi.nlm.nih.gov/gene/4292
+- UniProt TERF1: https://www.uniprot.org/uniprotkb/TERF1_HUMAN/entry
+- NCBI Gene TERF2: https://www.ncbi.nlm.nih.gov/gene/7014
+- NCBI Gene TERT: https://www.ncbi.nlm.nih.gov/gene/7015
+- Reactome PINK1: https://reactome.org/content/detail/R-HSA-5205637
+
+주의: 확인된 Gene ID와 UniProt accession이 동일한 수준의 증거를 뜻하지 않는다. Gene ID는 유전자 레코드, UniProt accession은 단백질 레코드를 가리킨다. isoform별 단백질 accession과 AlphaFold 모델 accession은 별도 대조가 필요하다.
+
 ## 2. 패널 A — DNA 복구와 유전체 안정성
 
 DNA 복구는 손상 유형에 따라 다른 경로를 사용한다. 하나의 "DNA 복구 능력" 점수로 통합하면 경로별 결함과 오류 유발 가능성을 숨길 수 있다.
