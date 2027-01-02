@@ -61,7 +61,7 @@ parent_document: docs/research/organic-embodiment/UOET_GENOME_MAINTENANCE_ALPHAF
 | XRCC1 | 7515 | P18887 | 인간 단백질 코딩 유전자, 단일가닥 절단 복구 scaffold 및 BER 관련 기능, reviewed UniProt |
 | MSH2 | 4436 | P43246 | 인간 단백질 코딩 유전자, MMR 단백질, reviewed UniProt |
 | MLH1 | 4292 | 미확인 | 인간 단백질 코딩 유전자, PMS2와 MutL-alpha 복합체 형성 |
-| TERF1 | 미확인 | P54274 | 인간 reviewed UniProt, shelterin 구성요소 및 텔로미어 결합 |
+| TERF1 | 7013 | P54274 | 인간 NCBI Gene 및 reviewed UniProt, shelterin 구성요소 및 텔로미어 결합 |
 | TERF2 | 7014 | 미확인 | 인간 NCBI Gene 레코드, 텔로미어 보호 단백질 |
 | TERT | 7015 | 미확인 | 인간 NCBI Gene 레코드, 텔로머레이스 촉매 구성요소 |
 | PINK1 | 65018 | Q9BXM7 | 인간 UniProt/Reactome 교차 참조, PINK1-PRKN 미토파지 경로 |
@@ -130,7 +130,7 @@ DNA 복구는 손상 유형에 따라 다른 경로를 사용한다. 하나의 "
 | NER: 절개·복구 | ERCC1, ERCC4, ERCC5, XPA, ERCC2, ERCC3, GTF2H1, GTF2H5, PCNA, RFC1, LIG1 | 손상 부위 주변 절개, TFIIH 기능, DNA 재합성·봉합 | 손상 종류와 전사 상태에 따라 복구 완결성이 유지되는가? |
 | MMR | MSH2, MSH6, MSH3, MLH1, PMS2, PMS1, EXO1, PCNA | 복제 중 염기 불일치와 삽입·결실 루프 교정 | 복제 오류·미소부수체 불안정성이 실제 감소하는가? |
 | HR | BRCA1, BRCA2, PALB2, RAD51, RAD51C, RAD51D, BRIP1, BARD1, ATM, ATR, CHEK1 | 주형을 활용한 이중가닥 절단 복구와 복제 스트레스 대응 | 세포주기·조직별로 정확한 HR이 유지되는가? |
-| c-NHEJ | XRCC5, XRCC6, PRKDC, XRCC4, LIG4, NHEJ1, DCLRE1C | 이중가닥 절단 말단 인식·가공·연결 | 말단 연결의 오류·전좌·염색체 재배열은 어떻게 변하는가? |
+| c-NHEJ | MRE11A, RAD50, NBN, TP53BP1, RIF1, XRCC5, XRCC6, PRKDC, DCLRE1C, TDP1, TDP2, XRCC4, LIG4, NHEJ1, POLL, POLM | 손상 인식, 말단 가공, Ku/DNA-PKcs 조립, 말단 연결 및 gap filling | 말단 연결의 오류·전좌·염색체 재배열은 어떻게 변하는가? |
 | Fanconi/교차결합 | FANCA, FANCC, FANCD2, FANCI, FANCL, FANCM, BRCA2, PALB2 | DNA 가닥 간 교차결합과 복제 포크 스트레스 대응 | 복제 포크 붕괴와 염색체 불안정성이 억제되는가? |
 | 손상 신호·체크포인트 | ATM, ATR, CHEK1, CHEK2, TP53, MDC1, H2AFX | 손상 감지, 세포주기 정지, 복구·세포사멸 신호 | 손상 세포가 무조건 생존하는 것이 아니라 적절히 정지·복구·제거되는가? |
 
@@ -146,6 +146,18 @@ DNA 복구는 손상 유형에 따라 다른 경로를 사용한다. 하나의 "
 - Reactome NER, R-HSA-5696398: https://reactome.org/content/detail/R-HSA-5696398
 - Panier, Wang & Schumacher (2024), Genome Instability and DNA Repair in Somatic and Reproductive Aging, Annual Review of Pathology. DOI: https://doi.org/10.1146/annurev-pathmechdis-051122-093128
 - Tissue Specificity of DNA Damage and Repair, Physiological Reviews (2024): https://journals.physiology.org/doi/full/10.1152/physiol.00006.2023
+
+### 2.1 Reactome DNA repair 경로 구조 재대조
+
+Reactome의 인간 DNA Repair 상위 경로(R-HSA-73894)는 BER, MMR, NER뿐 아니라 HRR, NHEJ, SSA, MMEJ, Fanconi 경로를 포함하는 다중 경로 체계로 설명된다. 따라서 기존 표의 HR/NHEJ 구분은 주요 축을 보여주는 요약이며, 완전한 이중가닥 절단 복구 지도로 간주하지 않는다.
+
+Reactome의 NHEJ 하위 경로(R-HSA-5693571) 설명에서 확인되는 구성·사건에는 MRN 복합체(MRE11A, RAD50, NBN), ATM, TP53BP1, RIF1, Ku 이종이량체(XRCC5/XRCC6), PRKDC(DNA-PKcs), DCLRE1C(Artemis), TDP1/TDP2, XRCC4-LIG4, NHEJ1, POLL 또는 POLM이 포함된다. 이에 따라 c-NHEJ 후보 패널을 확장했다.
+
+- Reactome DNA Repair: https://www.reactome.org/content/detail/R-HSA-73894
+- Reactome NHEJ: https://www.reactome.org/content/detail/R-HSA-5693571
+- Reactome NER: https://www.reactome.org/content/detail/R-HSA-5696398
+
+이것은 큐레이션된 경로 설명의 확인이지, 모든 세포·손상 조건에서 동일한 단백질 조합이 필수라는 뜻은 아니다. 각 반응의 세부 참여자와 조건은 Reactome event 단위로 별도 추적한다.
 
 ## 3. 패널 B — 텔로미어와 염색체 말단 보호
 
