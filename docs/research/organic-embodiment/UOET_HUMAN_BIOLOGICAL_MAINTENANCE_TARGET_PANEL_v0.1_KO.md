@@ -300,6 +300,32 @@ AlphaFold 구조 신뢰도는 구조 모델의 국소·상대 신뢰도이지 �
 
 AlphaFold DB 기본 자료와 AlphaFold Kinome 주석은 서로 다른 라이선스가 적용될 수 있다. Kinome 주석은 확인된 공식 안내상 CC BY-NC 4.0이므로 비상업 조건을 별도 추적한다. 데이터셋별 이용 조건을 확인하지 않고 재배포·상업적 활용을 가정하지 않는다.
 
+### 8.4 API·모델 식별 및 조직 발현 자료 운용 규칙
+
+**AlphaFold DB**
+- 최신 AlphaFold DB는 2억 6천만 개가 넘는 예측 모델을 제공한다. 이 숫자는 서로 다른 종·단백질·isoform·fragment·협력 데이터셋 항목을 포함하므로 인간 표적 패널의 커버리지 비율로 해석하지 않는다.
+- 한 UniProt accession에 여러 모델이 연결될 수 있다. isoform은 accession 뒤의 하이픈 번호, fragment는 -F1 등의 접미사로 구분될 수 있다. 각 모델에서 sequence length, UniProt accession, isoform, fragment 범위, 모델 버전을 함께 확인한다.
+- 최신 모델 파일의 정확한 다운로드 주소는 AlphaFold API를 통해 조회한다. 오래된 API 필드의 종료 공지가 있었으므로 현재 공식 API 문서의 필드 정의를 기준으로 구현한다.
+- pLDDT는 잔기별 국소 구조 신뢰도이며 단백질 기능·생물학적 타당성의 확률이 아니다. PAE는 잔기/도메인 간 상대 배치 불확실성을 나타낸다. 복합체의 사슬 간 배치, 리간드·금속·DNA/RNA·PTM 부재, 유연·무질서 영역을 별도로 검토한다.
+- AlphaFold Kinome의 kinase-site 순위는 생화학적 적합성 예측이지, 해당 세포에서 실제 인산화가 일어난다는 증거가 아니다. 발현·위치·효소 활성·부위 접근성 및 실험 검증이 필요하다.
+- AlphaFold 기본 구조 자료는 CC BY 4.0, AlphaFold Kinome 주석은 CC BY-NC 4.0이다. 두 자료를 같은 라이선스로 취급하지 않는다.
+
+**GTEx**
+- GTEx API V2를 사용한다. API V1은 중단되었다.
+- GTEx는 저처리량 조회 시 한 요청을 완료한 뒤 다음 요청을 보내도록 안내한다. 대량 분석은 공개 데이터 파일을 내려받아 로컬 처리하는 방법을 우선 검토한다.
+- GTEx 조직별 RNA 발현량은 단백질 양·활성·세포 유형별 기능과 동일하지 않다. bulk tissue의 세포 조성 편향을 별도 기록한다.
+
+**Reactome**
+- Reactome Content Service는 REST API를 제공하며 경로·event·physical entity 및 식별자-경로 매핑 기능을 제공한다.
+- Reactome의 전문가 큐레이션은 경로 구조를 검토하는 강한 근거지만, 경로 포함 여부만으로 특정 조직·조건에서의 인과성을 확정하지 않는다.
+
+운용 출처:
+- AlphaFold DB FAQ: https://alphafold.ebi.ac.uk/faq
+- AlphaFold DB API documentation: https://alphafold.ebi.ac.uk/api-doc
+- AlphaFold DB release notes: https://www.ebi.ac.uk/pdbe/news/alphafold-database-release-notes
+- GTEx API: https://gtexportal.org/home/apiPage
+- Reactome Content Service: https://reactome.org/dev/content-service
+
 ## 9. 다음 검증 단계
 
 ### T1 — 유전자 식별자 정규화
