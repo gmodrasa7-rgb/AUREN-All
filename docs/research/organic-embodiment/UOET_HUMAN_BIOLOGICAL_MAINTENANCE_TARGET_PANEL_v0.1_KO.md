@@ -83,6 +83,42 @@ parent_document: docs/research/organic-embodiment/UOET_GENOME_MAINTENANCE_ALPHAF
 
 주의: 확인된 Gene ID와 UniProt accession이 동일한 수준의 증거를 뜻하지 않는다. Gene ID는 유전자 레코드, UniProt accession은 단백질 레코드를 가리킨다. isoform별 단백질 accession과 AlphaFold 모델 accession은 별도 대조가 필요하다.
 
+## 1.4 추가 공식 유전자 레코드 대조
+
+다음 항목은 NCBI Gene의 Homo sapiens (TaxID 9606) 원본 레코드에서 심볼과 Gene ID를 대조했다. 이 표는 유전자 레코드 확인이며, 단백질 accession·isoform·구조 모델 검증을 대신하지 않는다.
+
+| Gene symbol | NCBI Gene ID | HGNC | Ensembl gene ID | 확인 범위 |
+|---|---:|---|---|---|
+| TERF1 | 7013 | HGNC:11728 | ENSG00000147601 | 인간 단백질 코딩 유전자 |
+| TERF2 | 7014 | HGNC:11729 | ENSG00000132604 | 인간 단백질 코딩 유전자 |
+| TERT | 7015 | HGNC:11730 | ENSG00000164362 | 인간 단백질 코딩 유전자 |
+| BRCA1 | 672 | HGNC:1100 | ENSG00000012048 | 인간 단백질 코딩 유전자 |
+| BRCA2 | 675 | HGNC:1101 | ENSG00000139618 | 인간 단백질 코딩 유전자 |
+| RAD51 | 5888 | HGNC:9817 | ENSG00000051180 | 인간 단백질 코딩 유전자 |
+| ATM | 472 | HGNC:795 | ENSG00000149311 | 인간 단백질 코딩 유전자 |
+| ATR | 545 | HGNC:882 | ENSG00000175054 | 인간 단백질 코딩 유전자 |
+| TP53 | 7157 | HGNC:11998 | ENSG00000141510 | 인간 단백질 코딩 유전자 |
+| PINK1 | 65018 | HGNC:14581 | ENSG00000158828 | 인간 단백질 코딩 유전자 |
+| MLH1 | 4292 | 미확인 | 미확인 | NCBI Gene ID 확인 |
+
+공식 NCBI 원본:
+- TERF1: https://www.ncbi.nlm.nih.gov/gene/7013
+- TERF2: https://www.ncbi.nlm.nih.gov/gene/7014
+- TERT: https://www.ncbi.nlm.nih.gov/gene/7015
+- BRCA1: https://www.ncbi.nlm.nih.gov/gene/672
+- BRCA2: https://www.ncbi.nlm.nih.gov/gene/675
+- RAD51: https://www.ncbi.nlm.nih.gov/gene/5888
+- ATM: https://www.ncbi.nlm.nih.gov/gene/472
+- ATR: https://www.ncbi.nlm.nih.gov/gene/545
+- TP53: https://www.ncbi.nlm.nih.gov/gene/7157
+- PINK1: https://www.ncbi.nlm.nih.gov/gene/65018
+- MLH1: https://www.ncbi.nlm.nih.gov/gene/4292
+
+### 식별자 검수 주의사항
+- 약어 충돌은 실제 검색 오류를 유발한다. NCBI 검색 결과에서 ATR을 검색했을 때 ANTXR1의 동의어 ATR이 함께 노출되는 사례를 확인했다. 따라서 gene symbol만으로 결과를 확정하지 않고, 종(TaxID 9606), 공식 심볼, HGNC 및 Ensembl 교차 식별자를 함께 검사한다.
+- NCBI Gene의 TERF1 ID는 7013이다. 앞선 표본의 TERF1 행은 NCBI Gene ID를 미확인으로 남겼으므로 이번에 보완한다.
+- UniProt accession, AlphaFold model ID는 위 Gene ID와 별도 검증 대상이다.
+
 ## 2. 패널 A — DNA 복구와 유전체 안정성
 
 DNA 복구는 손상 유형에 따라 다른 경로를 사용한다. 하나의 "DNA 복구 능력" 점수로 통합하면 경로별 결함과 오류 유발 가능성을 숨길 수 있다.
